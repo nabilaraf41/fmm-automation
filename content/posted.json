@@ -3124,5 +3124,13 @@
   "type": "statrank",
   "facebook": "1262271799683125",
   "youtube": "8DO78yNhBOI"
+ },
+ {
+  "at": "2026-11-29 20:02:36",
+  "kind": "long",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/recap/recap.mp4",
+  "type": "recap_week",
+  "youtube": "dstPFhsdZ04",
+  "facebook": "1091006747314064"
  }
 ]
