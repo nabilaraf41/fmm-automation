@@ -3083,5 +3083,31 @@
   "stop": "famous",
   "stop_id": "f24049502",
   "stop_name": "122 Vini Jr."
+ },
+ {
+  "at": "2026-11-29 17:01:52",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/slot/legends_reel.mp4",
+  "type": "legends",
+  "facebook": "2737113876758889",
+  "youtube": "3xfvAShTBhE"
+ },
+ {
+  "at": "2026-11-29 17:03:48",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/assets/goal_reels/special_9_09_hero_indonesia_reel.mp4",
+  "type": "goal_reel",
+  "facebook": "2400163114059964",
+  "youtube": "1kh0V9s8Hbc"
+ },
+ {
+  "at": "2026-11-29 17:04:40",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/ytextra/slot.mp4",
+  "type": "yt_stopgame",
+  "youtube": "WMqp-PKtokY",
+  "stop": "famous",
+  "stop_id": "f24053802",
+  "stop_name": "123 Haaland"
  }
 ]
