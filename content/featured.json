@@ -1682,6 +1682,16 @@
     "f24055757"
    ],
    "built": "2026-11-29T06:22"
+  },
+  {
+   "slot": "1300",
+   "kind": "photo",
+   "type": "xi",
+   "media": "slot.png",
+   "players": [
+    "f24055757"
+   ],
+   "built": "2026-11-29T11:51"
   }
  ],
  "force": {
@@ -1866,7 +1876,8 @@
   "2026-11-28-1700": "2026-11-28T15:50+06:00",
   "2026-11-28-1900": "2026-11-28T18:02+06:00",
   "2026-11-28-2200": "2026-11-28T20:55+06:00",
-  "2026-11-29-0700": "2026-11-29T06:21+06:00"
+  "2026-11-29-0700": "2026-11-29T06:21+06:00",
+  "2026-11-29-1300": "2026-11-29T11:50+06:00"
  },
  "slot_tries": {
   "2026-11-13-2100": 1
@@ -1897,7 +1908,7 @@
  "boost": "xi",
  "drop": null,
  "xi_week": {
-  "start": "2026-11-19",
+  "start": "2026-11-29",
   "team": [
    {
     "id": "s24051602",
@@ -2141,6 +2152,15 @@
     "shards": 12190,
     "img_player": "https://cdn.fcmobileforum.com/players/242511_RV27_ICON_77c6957b.png",
     "img_bg": "https://cdn.fcmobileforum.com/card-art/proto_PLAYERS:69/backgrounds_27_GERMANY_ICON_STATIC"
+   },
+   {
+    "id": "s24055244",
+    "name": "Casemiro",
+    "ovr": 121,
+    "pos": "CDM",
+    "shards": 6600,
+    "img_player": "https://cdn.fcmobileforum.com/players/200145_RV27_LIVE_c3a7fd85.png",
+    "img_bg": "https://cdn.fcmobileforum.com/card-art/proto_PLAYERS:39/backgrounds_27_BRAZIL_LIVE_STATIC"
    }
   ]
  },
