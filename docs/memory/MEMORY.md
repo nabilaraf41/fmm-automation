@@ -27,3 +27,4 @@
 - [Ponytail ultra](ponytail-ultra.md) — owner wants ponytail ULTRA in every chat (FMM + GTA6)
 - [Shortcut reminder](fmm-shortcut-reminder.md) — end every reply with the one-line shortcut list
 - [ATB meme auto](fmm-atb-auto.md) — empty queue: new card YES vs famous old same-position NO
+- [ekkobuild research](ekkobuild-research.md) — volume, repost winners, comment keywords, first frame

@@ -62,3 +62,9 @@ Weak parts we must NOT take: thin serif headlines, pink-on-purple low-contrast t
 - Photos: `brand.finish` = soft bloom on bright parts, vignette, fine mono grain (ideas from easy-pil and filmgrainer, written with numpy, no new package).
 - Reels: `motion.progress_bar` = gold bar filling along the bottom edge (idea from shortsmith, ffmpeg only), added once per file in `poster.post`.
 - Next candidates: word-by-word captions on clips with a voice (AI Video Captions: faster-whisper + ASS subtitles), only if we add voice-over Reels.
+
+## Reel ratio + safe zones (30 Nov, from @ekkobuild's ratio Reel + IG standard)
+- Reels are 1080×1920 (9:16). Instagram's buttons cover the top ~220 px, the bottom ~420 px and the right ~140 px.
+- Key text sits in the middle band (y 250–1500), near the face or chest, never at the very bottom where the caption covers it.
+- The profile grid crops Reels to the centre 1080×1440 (3:4): the cover's main text and face must fit inside it.
+- Exception: the sub badge stays where the owner placed it (next to Subscribe).
