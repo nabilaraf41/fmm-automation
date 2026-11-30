@@ -3246,5 +3246,16 @@
   "type": "recap_month",
   "youtube": "roOEfgiORL4",
   "facebook": "1138459939161915"
+ },
+ {
+  "at": "2026-11-30 22:01:38",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/slot/slot.mp4",
+  "type": "stopgame",
+  "stop": "famous",
+  "stop_id": "s24050804",
+  "stop_name": "117 Choudhury",
+  "facebook": "1017584104147161",
+  "youtube": "mU41uUYdcyo"
  }
 ]
