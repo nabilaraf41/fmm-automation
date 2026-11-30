@@ -51,7 +51,7 @@ def plan(start=None, days=None):
             lines.append("")
     finally:
         slots.dt = real_dt
-    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), 1 verified goal Reel max (scorer read from the game), concept-card specials.", ""]
+    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Tue teaser, Thu shard cost, leaks, ATB meme (auto), 2 extra YouTube stop-game Shorts.", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     return "\n".join(lines)
 
