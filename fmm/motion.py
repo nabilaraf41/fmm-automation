@@ -483,8 +483,8 @@ def sc_stopgame(s):
         headline(f, s["target"], 600, 120, GOLD, RED)
         i = min(n - 1, int(t / STEP))
         if seq[i] is not None:
-            paste_center(f, card_img(seq[i], 880), RW / 2, 1170)
-        headline(f, "COMMENT IF YOU GOT HIM", 1680, 60, WHITE, None)
+            paste_center(f, card_img(seq[i], 820), RW / 2, 1130)
+        headline(f, "COMMENT IF YOU GOT HIM", 1585, 60, WHITE, None)  # inside the IG safe box (ends y 1650)
         return f
     return dur, draw
 
