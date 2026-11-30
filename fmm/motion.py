@@ -467,10 +467,14 @@ def sc_outro(s):
 
 def sc_stopgame(s):
     """Flash cards in a clean loop, with one beat for the named player's card."""
-    STEP, dur = 0.18, s.get("dur", 9.0)
+    STEP, dur = 0.11, s.get("dur", 9.0)  # owner 30 Nov: faster switch, more players
     n = int(dur / STEP)
     target = s["target_card"]
-    others = [card for card in s["cards"] if card != target]
+    others = list(dict.fromkeys(c for c in s["cards"] if c and c != target and Path(c).exists()))
+    if len(others) < 30:  # owner 30 Nov: Zlatan Reel flashed only him -> fill with other real card images
+        import random
+        pool = [str(p) for p in (Path(__file__).resolve().parent.parent / "assets" / "cards" / "rz").glob("*.png") if str(p) != target and str(p) not in others]
+        others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
     seq[n // 2] = target
     def draw(t):

@@ -31,7 +31,7 @@ def post_due(now):
     fresh, db, _ = slots.latest_players()
     pool = sorted(fresh.values(), key=lambda x: -(x.get("ovr") or 0))
     target, kind_ = slots.stop_target(list(db.values()) + pool)  # owner 26 Nov: new 122-124 cards first, then famous (shared with 22:00)
-    others = [c["card"] for c in pool if c.get("card") and c["name"] != target["name"]][:14] or [target["card"]]
+    others = slots.stop_others(target, list(db.values()) + pool)  # owner 30 Nov: famous cards, never empty
     name = f"{target['ovr']} {slots.SAY.get(target['name'], target['name']).upper()}"
     if OUT.exists():
         shutil.rmtree(OUT)

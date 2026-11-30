@@ -496,7 +496,7 @@ def build(slot):
         target, kind_ = stop_target(list(pool) + list(players))  # all new cards of the week, not only the top 24
         state["_stop"] = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}  # logged with the post -> new vs famous report
 
-        others = [c["card"] for c in players if c["name"] != target["name"]] or [target["card"]]
+        others = stop_others(target, list(pool) + list(players))  # owner 30 Nov: famous cards, never empty
         name = f"{target['ovr']} {SAY.get(target['name'], target['name']).upper()}"
         reel = {"id": "slot", "outro": False, "voice": "stopgame",
                 "cover": {"subject": target["card"], "text": "CAN YOU\nSTOP ON HIM?", "sub": name, "color": "gold"},
@@ -560,6 +560,22 @@ def build(slot):
     if ctype.startswith("review"):
         state["featured"] += [str(p["id"]), f"{p.get('name')}|{p.get('ovr')}|{p.get('pos')}"]
     finish(slot, kind, ctype, media, caption, players, state)
+
+
+def stop_others(target, players):
+    """Owner 30 Nov: 30+ cards to flash, famous players' best-known cards first, never empty."""
+    from fmm import versions
+    cards = {**versions.library(), **{str(p.get("id")): p for p in players}}
+    stars = [s.lower() for s in STOP_GAME_STARS]
+    has = lambda p: (renderz.CARDS / f"{p['id']}.png").exists() and p.get("name") != target["name"]
+    famous = sorted([p for p in cards.values() if any(s in (p.get("name") or "").lower() for s in stars) and has(p)],
+                    key=lambda p: -(p.get("ovr") or 0))
+    rest = sorted([p for p in cards.values() if has(p) and p not in famous], key=lambda p: -(p.get("ovr") or 0))
+    seen, out = set(), []
+    for p in famous + rest:  # one card per player, so the loop shows 30+ different faces
+        if p["name"] not in seen:
+            seen.add(p["name"]); out.append(str(renderz.CARDS / f"{p['id']}.png"))
+    return out[:36]
 
 
 def stop_target(players):
