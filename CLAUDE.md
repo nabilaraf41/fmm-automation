@@ -22,6 +22,10 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   collab picks; fix what's broken, push, report. Never post from the PC.
 - **"STATS"** = fresh numbers: followers (IG, FB, YT), last 7 days per post type (fmm.growth.metrics, 2 s between
   calls), best/worst posts, YPP progress; short table + what to change.
+- **"RADAR"** = viral radar (idea from @thesanskaarsingh's guide, free version): YouTube API search of FC Mobile Shorts
+  from the last 7 days, views vs each channel's median -> top 10 outliers (creator, views, outlier x, hook = title,
+  length, why it worked), the 3 repeating patterns, then 5 ORIGINAL FMM ideas (hook + format). Borrow the pattern,
+  never copy. Save to docs/CREATOR_PLAYBOOK.md if the owner likes them.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
 New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).
