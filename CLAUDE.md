@@ -10,7 +10,7 @@ list names) and show its tables + extras (codes, Drive clips, leaks queued in co
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
 **Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
-`Shortcuts: Go · BU · CHK · STATS · YT · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
+`Shortcuts: Go · BU · CHK · STATS · IG · YT · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
 
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
@@ -29,6 +29,8 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   from the last 7 days, views vs each channel's median -> top 10 outliers (creator, views, outlier x, hook = title,
   length, why it worked), the 3 repeating patterns, then 5 ORIGINAL FMM ideas (hook + format). Borrow the pattern,
   never copy. Save to docs/CREATOR_PLAYBOOK.md if the owner likes them.
+- **"IG"** = Instagram collab partners: `collabs.refresh` (reads every post's invite status), then a table per partner:
+  accepted / pending / accept %, held or not-visible; say who to drop, keep or message.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
 New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).
