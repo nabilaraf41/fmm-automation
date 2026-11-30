@@ -125,7 +125,8 @@ def auto():
     fame = lambda p: next((i for i, s in enumerate(stars) if s in (p.get("name") or "").lower()), 99)
     out = []
     for p in new:
-        rivals = [o for o in old if o.get("pos") == p["pos"] and o.get("name") != p.get("name") and o.get("ovr")]
+        used = {x["top"].rsplit(" ", 2)[0] for x in out}  # a different "NO" player each time
+        rivals = [o for o in old if o.get("pos") == p["pos"] and o.get("name") not in used | {p.get("name")} and o.get("ovr")]
         if rivals:
             o = min(rivals, key=lambda o: (fame(o), -o["ovr"]))  # most famous, then best of that position
             out.append({"top": f"{o['name']} {o['ovr']} {o['pos']}", "bottom": f"{p['name']} {p['ovr']} {p['pos']}"})
