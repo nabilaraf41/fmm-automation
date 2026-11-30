@@ -9,6 +9,9 @@ Then keep working by all rules below. Everything posts from the cloud; nothing n
 list names) and show its tables + extras (codes, Drive clips, leaks queued in content/leaks.json, ATB memes queued).
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
+**Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
+`Shortcuts: Go · BU · CHK · STATS · YT · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
+
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
   content/posted.json entry from the last 4 days with a "youtube" id (skip "trial"), newest first, max 15. For each:

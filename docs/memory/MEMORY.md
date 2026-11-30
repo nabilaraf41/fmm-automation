@@ -23,4 +23,6 @@
 - [22 Nov upgrade](fmm-upgrade-22nov.md) — 6 strong posts/day, carousels, 1 extra/day 10-22h, stop game nightly
 - [No PC scheduled tasks](fmm-no-scheduled-tasks.md) — shared family PC; cloud only, no visible PC automations
 - [Sub badge](fmm-sub-badge.md) — fixed 1,499-style milestone badge on every post; final position, don't re-ask
+- [No Claude co-author](no-claude-coauthor.md) — never add Co-Authored-By: Claude to commits/PRs
 - [Ponytail ultra](ponytail-ultra.md) — owner wants ponytail ULTRA in every chat (FMM + GTA6)
+- [Shortcut reminder](fmm-shortcut-reminder.md) — end every reply with the one-line shortcut list
