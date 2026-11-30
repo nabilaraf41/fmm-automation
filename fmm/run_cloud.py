@@ -128,7 +128,7 @@ if __name__ == "__main__":
         print("collab stats skipped:", str(ex)[:150])
     try:  # goal Reels made on the PC from owner-confirmed goals (assets/goal_reels): one a day
         from fmm import goalreel
-        g = goalreel.post_due() if extra_ok() and now.hour >= 15 else None
+        g = None  # 30 Nov stats: goal Reels avg 796 views (weakest) -> off; the stop game extra takes the views
         if g:
             print("goal reel posted:", g)
     except Exception as ex:

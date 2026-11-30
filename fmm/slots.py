@@ -208,6 +208,8 @@ def pick(kind, fresh, db, state):
             cards = list(confirmed_only({c["id"]: c for c in cardstats.load()}).values())
             best = lambda n: max([c for c in cards if c["name"] == n], key=lambda c: c["ovr"])
             return "goat", [best("C. Ronaldo"), best("Messi")], pool
+        if slot_now() == "1900" and force is None and weekday == 0:  # 30 Nov stats: line-ups 17k vs Top 10 2.7k
+            return "frontthree", list(fresh.values()), pool
         if slot_now() in ("0700", "1900") and series_today():  # owner: Top 10 by stat at 19:00 (31-day series) + 07:00
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1700" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
