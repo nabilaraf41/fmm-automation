@@ -112,6 +112,26 @@ def caption(item, names):
             "Which one would you pick? 👇\n\n#FCMobile #FIFAMobile #EAFC #FCMobileMemes #FMM")
 
 
+def auto():
+    """Owner 30 Nov: queue empty -> YES = a new card this week, NO = a famous older card of the same position.
+    The logic doesn't have to be right: people comment either way. Best new cards first."""
+    from fmm import slots, versions
+    fresh, _, _ = slots.latest_players()
+    week_ago = (dt.datetime.now(dt.UTC) - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    new = sorted([p for p in slots.confirmed_only(fresh).values() if (p.get("added") or "") >= week_ago and p.get("pos")],
+                 key=lambda p: -(p.get("ovr") or 0))
+    old = [p for p in slots.confirmed_only({**versions.library(), **fresh}).values() if (p.get("added") or "") < week_ago]
+    stars = [s.lower() for s in slots.STOP_GAME_STARS]
+    fame = lambda p: next((i for i, s in enumerate(stars) if s in (p.get("name") or "").lower()), 99)
+    out = []
+    for p in new:
+        rivals = [o for o in old if o.get("pos") == p["pos"] and o.get("name") != p.get("name") and o.get("ovr")]
+        if rivals:
+            o = min(rivals, key=lambda o: (fame(o), -o["ovr"]))  # most famous, then best of that position
+            out.append({"top": f"{o['name']} {o['ovr']} {o['pos']}", "bottom": f"{p['name']} {p['ovr']} {p['pos']}"})
+    return out
+
+
 def post_due():
     """Next queued meme, once a day from 15:00 BDT. Returns the post ids or None."""
     from fmm import poster, slots
@@ -124,6 +144,7 @@ def post_due():
         return None
     key = lambda it: f"{it['top']}|{it['bottom']}|{it.get('label', '')}"
     todo = [it for it in json.loads(QUEUE.read_text(encoding="utf-8")).get("queue", []) if key(it) not in done]
+    todo = todo or [it for it in auto() if key(it) not in done]
     if not todo:
         return None
     it = todo[0]

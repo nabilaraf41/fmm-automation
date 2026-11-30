@@ -83,11 +83,11 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
 2. Reel slots: review Reel of next unreviewed confirmed card from this week (trending on YouTube first, then OVR).
 3. Photo slots rotate: review, 1v1 stats comparison, pick-one (3 cards + reactions), guess, top-4 stats table,
    budget XI, rate, hidden gem, "is the event worth it", meme. Design references: assets/references/.
-- ATB Meme (`fmm.atbmeme`): owner says what goes on the right; add {top, bottom, label} to content/atb_meme.json
+- ATB Meme (`fmm.atbmeme`): queue empty -> auto: YES = new card this week, NO = famous older card, same position (owner 30 Nov). Owner can still say what goes on the right; add {top, bottom, label} to content/atb_meme.json
   queue (cards as "Name OVR POS", confirmed only). Posts one a day at 15:00 BDT (photo + Reel). ATB images: assets/atb_meme.
 - Leaks / predictions (`fmm.leaks`): cards not out yet are made on the PC like FC Mobile Forum (old RenderZ render on
   the new event's bg); queue in content/leaks.json (2+ sources), `python -m fmm.leaks make`, commit; cloud posts 11:00 BDT.
-- Weekly growth loop (`fmm.growth`, Mondays): scores last week's posts (YT views, IG views/likes/comments, FB
+- Weekly growth loop (`fmm.growth`, Tuesday 20:00+ BDT, cloud; also followers, IG collab accept %, RADAR top 10 in content/weekly_report.md): scores last week's posts (YT views, IG views/likes/comments, FB
   likes/comments) → content/weekly_report.md; sets featured.json boost (extra turns) / drop (skipped) for photo formats.
 - Instagram collabs: fmm/collabs.py: up to 5 per post (fallback 3), best acceptors for that post type + 2 rotating; stats in content/collab_stats.json (weekly refresh); bad name -> posts without collab.
 - One-off overrides: `featured.json` → `force` keyed by date-slot (e.g. {"2026-11-05-0700": "countdown"}); undated keys are ignored.

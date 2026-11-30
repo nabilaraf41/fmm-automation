@@ -142,8 +142,53 @@ def run(force=False):
                                            for i, p in enumerate(sorted(posts, key=lambda p: -p["score"])[:5], 1)]
     lines += ["", f"More of: **{st['boost'] or '—'}** · less of: **{st['drop'] or '—'}**",
               "", "Score = views + 10 × (likes + comments), summed over Facebook, Instagram and YouTube."]
+    lines += weekly_check(log)  # owner 30 Nov: the full CHK/STATS/IG/RADAR cycle every Tuesday night
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+
+
+def weekly_check(log):
+    """Followers, IG collab accept %, and RADAR (last week's FC Mobile outlier Shorts) as report sections."""
+    import re, statistics, requests
+    from fmm import poster, youtube, collabs
+    out = []
+    try:
+        e, g = poster.env(), "https://graph.facebook.com/v21.0/"
+        f = lambda i: requests.get(g + i, params={"fields": "followers_count", "access_token": poster.TOKEN}, timeout=30).json().get("followers_count")
+        yt = youtube.service().channels().list(mine=True, part="statistics").execute()["items"][0]["statistics"]
+        out += ["", "## Followers", "", f"IG {f(e['IG_USER_ID'])} · FB {f(e['META_PAGE_ID'])} · "
+                f"YT {yt['subscriberCount']} subs, {int(yt['viewCount']):,} views"]
+    except Exception as ex:
+        out += ["", f"Followers skipped: {str(ex)[:100]}"]
+    try:
+        st = collabs.refresh(poster.TOKEN, log)
+        nv = json.loads((ROOT / "content" / "collaborators.json").read_text(encoding="utf-8")).get("not_visible", [])
+        out += ["", "## IG collab partners", "", "| Partner | Accepted | Pending | Accept % | Status |", "|---|---|---|---|---|"]
+        for n, x in sorted(st.get("_status", {}).items(), key=lambda kv: -kv[1].get("Accepted", 0)):
+            a, p = x.get("Accepted", 0), x.get("Pending", 0)
+            flag = "not visible" if n in nv else "held" if collabs.held(st, n) else "message him" if a + p >= 10 and a / (a + p) < .35 else "ok"
+            out.append(f"| {n} | {a} | {p} | {100 * a / max(1, a + p):.0f}% | {flag} |")
+    except Exception as ex:
+        out += ["", f"Collabs skipped: {str(ex)[:100]}"]
+    try:
+        yt = youtube.service()
+        after = (dt.datetime.now(dt.UTC) - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ids = {i["id"]["videoId"] for q in ("fc mobile", "fc mobile shorts", "ea fc mobile") for i in yt.search().list(
+            q=q, part="id", type="video", videoDuration="short", order="viewCount", publishedAfter=after, maxResults=25).execute()["items"]}
+        med, rows = {}, []
+        for v in yt.videos().list(id=",".join(list(ids)[:50]), part="snippet,statistics,contentDetails").execute()["items"]:
+            c = v["snippet"]["channelId"]
+            if c not in med:
+                vid = [i["contentDetails"]["videoId"] for i in yt.playlistItems().list(playlistId="UU" + c[2:], part="contentDetails", maxResults=30).execute()["items"]]
+                med[c] = statistics.median(int(x["statistics"].get("viewCount", 0)) for x in yt.videos().list(id=",".join(vid), part="statistics").execute()["items"]) or 1
+            n = int(v["statistics"].get("viewCount", 0))
+            m = re.match(r"PT(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"]["duration"])
+            rows.append((n / med[c], n, int(m.group(1) or 0) * 60 + int(m.group(2) or 0), v["snippet"]["channelTitle"], v["snippet"]["title"][:70]))
+        out += ["", "## RADAR: FC Mobile outlier Shorts (last 7 days)", "", "| x usual | Views | Length | Creator | Hook |", "|---|---|---|---|---|"]
+        out += [f"| {x:.0f}x | {n:,} | {s}s | {c} | {t.replace('|', '/')} |" for x, n, s, c, t in sorted(rows, reverse=True)[:10]]
+    except Exception as ex:
+        out += ["", f"RADAR skipped: {str(ex)[:100]}"]
+    return out
 
 
 def to_docx(folder=r"D:\FMM INFOS\DOCS"):

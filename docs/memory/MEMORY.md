@@ -26,3 +26,4 @@
 - [No Claude co-author](no-claude-coauthor.md) — never add Co-Authored-By: Claude to commits/PRs
 - [Ponytail ultra](ponytail-ultra.md) — owner wants ponytail ULTRA in every chat (FMM + GTA6)
 - [Shortcut reminder](fmm-shortcut-reminder.md) — end every reply with the one-line shortcut list
+- [ATB meme auto](fmm-atb-auto.md) — empty queue: new card YES vs famous old same-position NO

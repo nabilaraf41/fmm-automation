@@ -1,4 +1,4 @@
-"""Remove card/player backgrounds and upscale + sharpen to HD.
+r"""Remove card/player backgrounds and upscale + sharpen to HD.
 
 Needs the Python 3.12 env (rembg has no build for 3.15):
     .venv312\Scripts\python -m fmm.clean assets/cards            -> assets/cards_hd/*.png

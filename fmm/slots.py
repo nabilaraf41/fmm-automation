@@ -214,7 +214,9 @@ def pick(kind, fresh, db, state):
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1700" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
             return "legends", list(fresh.values()), pool
-        if slot_now() == "1700":  # owner: daily "Choose 1" at 17:00
+        if slot_now() == "1700" and force is None and weekday in (2, 5):  # 30 Nov RADAR: "Can you guess him?" 515k -> 14 s Reel
+            force = "guess"  # goes through the rotation below as a one-turn swap
+        elif slot_now() == "1700":  # owner: daily "Choose 1" at 17:00
             return "choose", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday == 4:  # owner 16 Nov: Fri = Shard Guide carousel
             return "shardguide", list(fresh.values()), pool
