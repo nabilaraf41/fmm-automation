@@ -163,7 +163,7 @@ def make(video, title="WHAT A GOAL!!", index=0, sub=None, music=None, card=None)
         f"[ga][ra]concat=n=2:v=0:a=1[game];"
         f"[3:a]adelay=0|0[w];[4:a]adelay={int(rel * 1000)}|{int(rel * 1000)},volume=1.2[i];"
         f"[6:a]volume=0.22[m];"  # copyright-safe library music (fmm.music), quiet under the game sound
-        f"[game][w][i][m]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+        f"[game][w][i][m]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-18:TP=-1.5:LRA=11[a]"
     )
     if not music:
         from fmm import music as lib

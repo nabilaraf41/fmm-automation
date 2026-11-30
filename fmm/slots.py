@@ -359,10 +359,10 @@ def build_pack(got=None, title=None, caption=None):
                                             "-of", "csv=p=0", str(top)], capture_output=True, text=True).stdout.strip()
         game = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip()
-        voice = "[5:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.5,apad[vo];" if has_voice else ""
+        voice = "[5:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.0,apad[vo];" if has_voice else ""
         ins = ("[g]" if game else "") + "[r][i][s]" + ("[vo]" if has_voice else "")
         af = (("[0:a]volume=0.5[g];" if game else "") + f"[2:a]volume=0.6[r];[3:a]adelay={ms}|{ms}[i];[4:a]adelay={ms}|{ms}[s];{voice}"
-              f"{ins}amix=inputs={ins.count('[')}:normalize=0,apad,atrim=0:{dur:.2f},loudnorm=I=-14:TP=-1.5[a]")
+              f"{ins}amix=inputs={ins.count('[')}:normalize=0,apad,atrim=0:{dur:.2f},loudnorm=I=-18:TP=-1.5[a]")
         r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.2f}", "-i", str(src), "-i", str(ov), "-i", str(sfx.OUT / "riser.wav"),
                             "-i", str(sfx.OUT / "impact.wav"), "-i", str(sfx.OUT / "sparkle.wav"),
                             *(["-stream_loop", "-1", "-i", str(top)] if top else []),

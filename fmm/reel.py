@@ -78,7 +78,7 @@ def make_reel(src, music=None, seconds=8, kind=None):
                                 "-of", "csv=p=0", str(top)], capture_output=True, text=True).stdout.strip()
         fc += f";[2:a]volume={0.3 if voice else 0.45},afade=t=in:d=0.5,afade=t=out:st={seconds - 1}:d=1[m]"
         if voice:  # voice once (not looped), then music only
-            fc += ";[1:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.6,apad[vo];[vo][m]amix=inputs=2:duration=longest:normalize=0[a]"
+            fc += ";[1:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.0,apad[vo];[vo][m]amix=inputs=2:duration=longest:normalize=0[a]"
         else:
             fc += ";[m]anull[a]"
         cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(seconds), "-c:v", "libx264", "-preset", "slow",
@@ -88,7 +88,7 @@ def make_reel(src, music=None, seconds=8, kind=None):
         return out
     cmd = ["ffmpeg", "-y", "-loop", "1", "-i", str(frame)]
     if music:
-        cmd += ["-ss", str(start), "-i", str(music), "-af", f"afade=t=in:d=0.5,afade=t=out:st={seconds - 1}:d=1,loudnorm=I=-16:TP=-1.5"]
+        cmd += ["-ss", str(start), "-i", str(music), "-af", f"afade=t=in:d=0.5,afade=t=out:st={seconds - 1}:d=1,loudnorm=I=-18:TP=-1.5"]
     else:
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
     cmd += ["-vf", vf, "-t", str(seconds), "-c:v", "libx264", "-preset", "slow", "-crf", "16",

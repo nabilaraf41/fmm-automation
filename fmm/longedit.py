@@ -99,7 +99,7 @@ def make(segments, title, out, sub="FC MOBILE GAMEPLAY"):
     fc.append(f"[{ws}:a]asplit={len(marks)}" + "".join(f"[s{m}]" for m in range(len(marks))))
     fc += [f"[s{m}]adelay={int(t * 1000)}|{int(t * 1000)}[d{m}]" for m, t in enumerate(marks)]
     fc.append(f"[{a}]" + "".join(f"[d{m}]" for m in range(len(marks))) +
-              f"amix=inputs={len(marks) + 1}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[aout]")
+              f"amix=inputs={len(marks) + 1}:duration=first:normalize=0,loudnorm=I=-18:TP=-1.5[aout]")
     _ff(*ins, "-filter_complex", ";".join(fc), "-map", f"[{v}]", "-map", "[aout]", "-c:v", "libx264",
         "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
         "-movflags", "+faststart", str(out))

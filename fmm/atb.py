@@ -88,7 +88,7 @@ def box(mp4, seed, y=140, pool=None, voice=None):
     fc = f"[1:v]scale=440:248,pad=452:260:6:6:color=0xE11D2E[p];[0:v][p]overlay=W-w-28:{y}:shortest=1[v]"
     amap, acodec = ["-map", "0:a?"], ["-c:a", "copy"]
     if (pool == "ea" or voice) and _has_audio(c):
-        voice = "[1:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.4,apad"
+        voice = "[1:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.0,apad"
         if _has_audio(mp4):
             fc += f";{voice}[vo];[0:a]volume=0.6[g];[g][vo]amix=inputs=2:duration=first:normalize=0[a]"
         else:

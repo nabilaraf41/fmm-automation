@@ -90,7 +90,7 @@ def highlight(video, goals, out, n=3):
               f"[b]scale=1080:-2:flags=lanczos,{LOOK}[fg];[bg][fg]overlay=(W-w)/2:1000[base];"
               "[1:v]scale=1350:760,crop=1080:760,fps=30,tpad=start_duration=4.5:start_mode=clone:stop_duration=4:stop_mode=clone[t];"
               "[base][t]overlay=0:0,fps=30,format=yuv420p[v];"
-              "[1:a]aresample=44100,adelay=4500|4500,volume=1.3,apad[vo]")
+              "[1:a]aresample=44100,adelay=4500|4500,volume=1.0,apad[vo]")
         fc += ";[0:a]aresample=44100,volume=0.7[g];[g][vo]amix=inputs=2:duration=longest:normalize=0[a]" if game_a else ";[vo]anull[a]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s:.2f}", "-t", "11", "-i", str(video), "-i", str(cam),
                         "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", "11", "-c:v", "libx264", "-crf", "20",
