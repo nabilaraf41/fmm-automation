@@ -3238,5 +3238,13 @@
   "type": "frontthree",
   "facebook": "3433317476871855",
   "youtube": "2vnvXA_A8AM"
+ },
+ {
+  "at": "2026-11-30 20:23:55",
+  "kind": "long",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/recap/recap.mp4",
+  "type": "recap_month",
+  "youtube": "roOEfgiORL4",
+  "facebook": "1138459939161915"
  }
 ]
