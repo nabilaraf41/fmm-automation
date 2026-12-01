@@ -27,6 +27,8 @@ def merge(theirs, ours):
             out[k] = merge(theirs[k], v) if k in theirs else v
         return out
     if isinstance(theirs, list) and isinstance(ours, list):
+        if all(isinstance(x, (int, float)) for x in theirs + ours):  # 2 Dec: [accepted, invited] counts are values, not sets
+            return ours
         seen = {json.dumps(x, sort_keys=True) for x in theirs}
         return theirs + [x for x in ours if json.dumps(x, sort_keys=True) not in seen]
     return ours
