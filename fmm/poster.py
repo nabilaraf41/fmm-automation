@@ -184,7 +184,11 @@ def yt_mentions():
 def ig_container(data):
     """Create a media container with the collab invite: try 5, then 3 (older API limit), then none.
     A bad/ineligible username never blocks the post."""
-    extra = collab_data()
+    try:
+        extra = collab_data()
+    except Exception as ex:  # 2 Dec: a collab bug blocked every IG post for 4 days -> collabs never block a post
+        print("collab pick failed, posting without collab:", str(ex)[:150])
+        extra = {}
     if extra:
         names = json.loads(extra["collaborators"])
         try:

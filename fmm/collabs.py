@@ -24,7 +24,7 @@ def _load(p, default):
 def score(stats, name, kind):
     """Chance this partner accepts this post type: their rate for the type, pulled toward their overall rate."""
     s = stats.get(name, {})
-    s = {k: v for k, v in s.items() if isinstance(v, list)}
+    s = {k: v[:2] for k, v in s.items() if isinstance(v, list) and len(v) >= 2}  # 2 Dec: a merged 4-item list broke IG
     acc = sum(a for a, _ in s.values()); inv = sum(i for _, i in s.values())
     overall = (acc + 1) / (inv + 2)            # new partner -> 0.5
     a, i = s.get(kind, [0, 0])
