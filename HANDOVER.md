@@ -131,3 +131,5 @@ Handbook = CLAUDE.md. Memory notes (~/.claude/projects/E--Claude-FMM/memory, bac
   Special posts queue = assets/goal_reels/special_N_*.png|mp4 + .txt (goalreel.post_due, max 2/day, N order):
   CR7 x Portugal 2003-2026, 130 Ronaldo tribute, 130 ATB mascot, follower-card call-out, 125 Hamza. Follower cards:
   owner collects names/photos from comments+DMs weekly -> make with cardmaker (photo cutout via fmm.clean) -> queue.
+
+- 2 Dec: IG posted NOTHING 28 Nov-2 Dec. Cause: savestate unioned collab_stats [accepted, invited] lists -> collabs.score crashed -> every IG post failed. Fixed: number lists replaced in merge, score tolerant, collab errors never block a post. CHK must check IG ids in posted.json.

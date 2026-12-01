@@ -20,7 +20,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   never the fake @ADDON-_-FCM7), D.E.L.E.T.E F.C (@delete-fc, ~27k): click the search box, type the handle, pick the
   exact channel, "Create link", close the share popup with X, then "Save" ("Changes saved"). If Studio asks to sign in,
   stop and tell the owner (never type passwords). Report a short table.
-- **"CHK"** = check + test everything: `gh run list -w codes.yml -L 10`, last 24 h of content/posted.json (anything
+- **"CHK"** = check + test everything: `gh run list -w codes.yml -L 10`, last 24 h of content/posted.json (every FB/IG/YT id present? anything
   posted at night, wrong type, fallbacks), dry-build every post type (slots.build_extra), `python -m fmm.weekplan`,
   collab picks; fix what's broken, push, report. Never post from the PC.
 - **"STATS"** = fresh numbers: followers (IG, FB, YT), last 7 days per post type (fmm.growth.metrics, 2 s between
