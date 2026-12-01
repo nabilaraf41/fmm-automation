@@ -37,6 +37,14 @@ def old_card(eid, club):
     return c
 
 
+def vs(img, cx=540, cy=660, r=78):
+    """Owner 2 Dec: big 'VS' badge between the two cards."""
+    from fmm.brand import font
+    d = ImageDraw.Draw(img)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(220, 30, 40), outline=(255, 255, 255), width=8)
+    d.text((cx, cy + 4), "VS", font=font("Anton-Regular.ttf", 92), fill="white", anchor="mm", stroke_width=4, stroke_fill="black")
+
+
 def battle(left, right, title, sub, lab_l, lab_r, out):
     from fmm.brand import font, LOGO
     W, H = 1080, 1350
@@ -51,6 +59,7 @@ def battle(left, right, title, sub, lab_l, lab_r, out):
         x = 5 + i * 540 + (530 - c.width) // 2
         img.paste(c, (x, 380 + (560 - c.height) // 2), c)
         d.text((5 + i * 540 + 265, 975), t, font=font("Anton-Regular.ttf", 40), fill="white", anchor="mm")
+    vs(img)
     d.rounded_rectangle((W // 2 - 330, 1080, W // 2 + 330, 1170), 20, fill=(40, 120, 255))
     d.text((W // 2, 1125), "COMMENT: THEN OR NOW?", font=font("Anton-Regular.ttf", 58), fill="white", anchor="mm")
     img.save(out, quality=95)
