@@ -61,7 +61,8 @@
   "photo:goal_reel": [
    2,
    5,
-   6
+   6,
+   3
   ],
   "reel:xi": [
    3,
@@ -90,7 +91,8 @@
   ],
   "carousel:statrank": [
    4,
-   10
+   10,
+   5
   ],
   "photo:legends": [
    0,
@@ -143,16 +145,16 @@
  },
  "_status": {
   "theeliteelastico": {
-   "Pending": 38,
-   "Accepted": 87
+   "Pending": 35,
+   "Accepted": 90
   },
   "newcomer_fm": {
    "Pending": 49,
    "Accepted": 6
   },
   "tazeafc": {
-   "Accepted": 8,
-   "Pending": 34
+   "Accepted": 9,
+   "Pending": 33
   },
   "hatedsurvivorsfcm": {
    "Accepted": 3,
@@ -163,8 +165,8 @@
    "Pending": 2
   },
   "goat_editv": {
-   "Accepted": 47,
-   "Pending": 51
+   "Accepted": 85,
+   "Pending": 13
   },
   "fc_highlightss": {
    "Pending": 13,
@@ -190,12 +192,12 @@
    "Pending": 5
   },
   "elite_fc.710": {
-   "Accepted": 21,
-   "Pending": 47
+   "Accepted": 31,
+   "Pending": 37
   },
   "elite_fc.02": {
-   "Accepted": 30,
-   "Pending": 5
+   "Accepted": 31,
+   "Pending": 4
   },
   "dfx_eafc": {
    "Accepted": 16,
@@ -552,7 +554,8 @@
   "reel:statrank": [
    6,
    8,
-   13
+   13,
+   11
   ],
   "reel:xi": [
    2,
@@ -560,7 +563,8 @@
   ],
   "photo:statrank": [
    3,
-   8
+   8,
+   6
   ],
   "reel:clip": [
    5,
@@ -578,7 +582,8 @@
   ],
   "photo:choose": [
    0,
-   5
+   5,
+   3
   ],
   "reel:choose": [
    4,
@@ -605,7 +610,8 @@
   ],
   "photo:xi": [
    0,
-   3
+   3,
+   2
   ],
   "reel:review_reel": [
    1,
@@ -924,11 +930,13 @@
    1,
    1,
    5,
-   11
+   11,
+   6
   ],
   "carousel:statrank": [
    0,
-   10
+   10,
+   6
   ],
   "reel:xi": [
    1,
@@ -956,11 +964,13 @@
   ],
   "photo:goal_reel": [
    0,
-   2
+   2,
+   1
   ],
   "reel:stopgame": [
    0,
-   4
+   4,
+   1
   ],
   "photo:other": [
    0,
@@ -1139,5 +1149,5 @@
    1
   ]
  },
- "_updated": 1795808912.5138783
+ "_updated": 1796134268.2385895
 }

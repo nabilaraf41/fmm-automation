@@ -2060,8 +2060,8 @@
   "Campbell|Ferdinand",
   "Pelé|Zico"
  ],
- "growth_week": "2026-W48",
- "boost": "xi",
+ "growth_week": "2026-W49",
+ "boost": null,
  "drop": null,
  "xi_week": {
   "start": "2026-11-29",
