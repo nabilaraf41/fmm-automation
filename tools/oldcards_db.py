@@ -27,7 +27,13 @@ SEARCH_TS = {}
 def get(url, f):
     if f.exists():
         return True
-    r = requests.get(url, timeout=60)
+    m = re.search(r"((?:players|backgrounds|clubLogos)_\d\d/[^?]+\.png)", url)  # dead hosts -> the live card CDN
+    if m:
+        url = CDN + m.group(1)
+    try:
+        r = requests.get(url, timeout=60)
+    except Exception:
+        return False
     if r.status_code != 200 or len(r.content) < 500 or not r.content[:4] == b"\x89PNG":
         return False
     f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(r.content); return True
