@@ -140,6 +140,13 @@ if __name__ == "__main__":
             print("youtube extra short:", y)
     except Exception as ex:
         print("youtube extra skipped:", str(ex)[:150])
+    try:  # owner 2 Dec: "CR7 vs CR7 JR" silhouette concept, own slot Sat 20:30 (not the daily extra)
+        from fmm import family
+        fm = family.post_due(now)
+        if fm:
+            print("family concept posted:", fm)
+    except Exception as ex:
+        print("family concept skipped:", str(ex)[:150])
     try:  # owner's "ATB Meme" (content/atb_meme.json queue): one a day from 15:00 BDT, photo + Reel
         from fmm import atbmeme
         m = atbmeme.post_due() if extra_ok() else None
