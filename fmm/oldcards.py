@@ -1,6 +1,6 @@
 """Old card battles (owner 2 Dec): real FIFA Mobile 18/19 card art from the archived FIFARenderZ CDN.
 Made on the PC (`python -m fmm.oldcards make`) into assets/oldcards/ + content/oldcards.json (the cloud may not
-reach the CDN); the cloud posts the next one Wednesdays from 20:30 BDT as a 6 s Reel, its own slot.
+reach the CDN); the cloud posts the next one Wed + Sun from 20:30 BDT (owner 2 Dec: twice a week) as a 6 s Reel, its own slot.
 Old cards show year + club only (their ratings can't be cross-checked); the 'now' card is a confirmed FC Mobile card."""
 import datetime as dt, json, requests
 from pathlib import Path
@@ -125,7 +125,7 @@ def make():
 
 def post_due(now):
     from fmm import poster, slots
-    if now.weekday() != 2 or (now.hour, now.minute) < (20, 30) or now.hour >= 23 or not QUEUE.exists():
+    if now.weekday() not in (2, 6) or (now.hour, now.minute) < (20, 30) or now.hour >= 23 or not QUEUE.exists():
         return None
     st = slots.load_state()
     done = st.setdefault("oldcards_done", {})
