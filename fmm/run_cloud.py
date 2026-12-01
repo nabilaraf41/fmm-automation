@@ -147,6 +147,13 @@ if __name__ == "__main__":
             print("family concept posted:", fm)
     except Exception as ex:
         print("family concept skipped:", str(ex)[:150])
+    try:  # owner 2 Dec: old FIFA Mobile card battles (made on the PC), own slot Wed 20:30
+        from fmm import oldcards
+        oc = oldcards.post_due(now)
+        if oc:
+            print("old card battle posted:", oc)
+    except Exception as ex:
+        print("old card battle skipped:", str(ex)[:150])
     try:  # owner's "ATB Meme" (content/atb_meme.json queue): one a day from 15:00 BDT, photo + Reel
         from fmm import atbmeme
         m = atbmeme.post_due() if extra_ok() else None
