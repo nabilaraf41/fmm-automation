@@ -6,7 +6,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-PAIRS = [("C. Ronaldo 122 ST", "CR7 JR")]  # (real confirmed card, concept name)
+PAIRS = [("C. Ronaldo 122 ST", "CR7", "CR7 JR"), ("Messi 122 RW", "MESSI", "THIAGO MESSI"),
+         ("Zidane 124 CM", "ZIDANE", "ENZO ZIDANE"),
+         ("Maldini 120 CB", "MALDINI", "DANIEL MALDINI"), ("Ronaldinho 120 LW", "DINHO", "JOAO MENDES")]
+# (real confirmed card, dad's short name, son's name) - one pair a week, Saturdays
 
 
 def silhouette(card):
@@ -22,7 +25,7 @@ def silhouette(card):
     return out
 
 
-def render(spec, name, out):
+def render(spec, dad, name, out):
     from fmm import atbmeme
     from fmm.brand import font, load_card, LOGO
     c = atbmeme.find_card(spec)
@@ -31,7 +34,7 @@ def render(spec, name, out):
     W, H = 1080, 1350
     img = Image.new("RGB", (W, H), (8, 10, 16))
     d = ImageDraw.Draw(img)
-    d.text((W // 2, 120), f"CR7 vs {name}", font=font("Anton-Regular.ttf", 120), fill=(255, 215, 0), anchor="mm",
+    d.text((W // 2, 120), f"{dad} vs {name}", font=font("Anton-Regular.ttf", 120 if len(dad + name) < 12 else 84), fill=(255, 215, 0), anchor="mm",
            stroke_width=6, stroke_fill=(0, 0, 0))
     d.text((W // 2, 235), "WHO WINS IN 10 YEARS?", font=font("Anton-Regular.ttf", 70), fill=(255, 255, 255), anchor="mm")
     card = load_card(c["card"]); card.thumbnail((480, 700), Image.LANCZOS)
@@ -56,15 +59,20 @@ def post_due(now):
         return None
     st = slots.load_state()
     done = st.setdefault("family_done", {})
-    todo = [p for p in PAIRS if p[1] not in done]
+    todo = [p for p in PAIRS if p[2] not in done]
     if not todo:
         return None
-    spec, name = todo[0]
+    spec, dad, name = todo[0]
     out = ROOT / "output" / "family.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    path, c = render(spec, name, out)
-    cap = (f"CR7 vs {name}: who wins in 10 years? 🤔\n\nNo FC Mobile card for him yet, this one is our concept 👀\n"
-           f"What OVR would his first card be? 👇\n\n#FCMobile #CR7 #Ronaldo #FCMobileMemes #FMM")
+    try:
+        path, c = render(spec, dad, name, out)
+    except ValueError as ex:  # card not confirmed / no image: skip this pair for good, next Saturday tries the next
+        st["family_done"][name] = "skipped: " + str(ex)[:60]
+        slots.STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
+        return None
+    cap = (f"{dad} vs {name}: who wins in 10 years? 🤔\n\nHis card here is our concept 👀\n"
+           f"What OVR would his first card be? 👇\n\n#FCMobile #{dad.title()} #FCMobileMemes #FMM")
     res = poster.post("photo", path, cap, "both", "family")
     st = slots.load_state()
     st.setdefault("family_done", {})[name] = now.date().isoformat()
@@ -73,4 +81,5 @@ def post_due(now):
 
 
 if __name__ == "__main__":
-    print(render(*PAIRS[0], ROOT / "output" / "family_test.png"))
+    for i, pr in enumerate(PAIRS):
+        print(render(*pr, ROOT / "output" / f"family_test{i}.png")[0])
