@@ -17,6 +17,18 @@ OLD = [(158023, "Messi", "MESSI", "BARCELONA", 241), (190871, "Neymar Jr", "NEYM
        (188545, "Lewandowski", "LEWANDOWSKI", "BAYERN", 21), (177003, "Modrić", "MODRIĆ", "REAL MADRID", 243)]
 
 
+# owner 2 Dec: 2018 legend vs 2026 star, same position: (EA id, short, 2018 club, logo id, now name, now short)
+LEGEND_VS = [(158023, "MESSI", "BARCELONA", 241, "Lamine Yamal", "YAMAL"),
+             (20801, "CR7", "REAL MADRID", 243, "Mbappé", "MBAPPÉ"),
+             (190871, "NEYMAR", "PSG", 73, "Vini Jr.", "VINI JR"),
+             (188545, "LEWANDOWSKI", "BAYERN", 21, "Haaland", "HAALAND"),
+             (177003, "MODRIĆ", "REAL MADRID", 243, "Pedri", "PEDRI"),
+             (192985, "DE BRUYNE", "MAN CITY", 10, "Bellingham", "BELLINGHAM"),
+             (209331, "SALAH", "LIVERPOOL", 9, "Olise", "OLISE"),
+             (155862, "RAMOS", "REAL MADRID", 243, "van Dijk", "VAN DIJK"),
+             (192119, "COURTOIS", "CHELSEA", 5, "Donnarumma", "DONNARUMMA")]
+
+
 def get(path):
     f = OUT / "_src" / path.replace("/", "_")
     if not f.exists():
@@ -88,6 +100,25 @@ def make():
                "WHICH CARD WAS BETTER?", f"FIFA MOBILE 18 · {club_name}", f"FC MOBILE · {n['ovr']} OVR", OUT / f)
         q["queue"].append({"file": f, "title": f"{short.title()} 2018 vs {short.title()} now",
                            "tag": short.title().replace(" ", "")})
+        print("made", f)
+    for eid, short, club_name, club, now_name, now_short in LEGEND_VS:
+        import unicodedata
+        f = unicodedata.normalize("NFKD", f"{short}_vs_{now_short}".lower().replace(" ", "_")).encode("ascii", "ignore").decode() + ".png"
+        if f in have:
+            continue
+        now = sorted([p for p in lib.values() if p.get("name") == now_name and (slots.renderz.CARDS / f"{p['id']}.png").exists()],
+                     key=lambda p: -p["ovr"])
+        if not now:
+            print("no confirmed card image for", now_name); continue
+        n = now[0]
+        try:
+            old = old_card(eid, club)
+        except Exception as ex:
+            print("no 2018 card for", short, str(ex)[:60]); continue
+        battle(old, load_card(str(slots.renderz.CARDS / f"{n['id']}.png")), f"{short} 2018 vs {now_short} NOW",
+               "WHO WAS BETTER?", f"FIFA MOBILE 18 · {club_name}", f"FC MOBILE · {n['ovr']} OVR", OUT / f)
+        q["queue"].append({"file": f, "title": f"{short.title()} 2018 vs {now_short.title()} now",
+                           "tag": now_short.title().replace(" ", "")})
         print("made", f)
     QUEUE.write_text(json.dumps(q, indent=1, ensure_ascii=False), encoding="utf-8")
 
