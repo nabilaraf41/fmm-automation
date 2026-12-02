@@ -30,7 +30,7 @@ def make_frame_atb(src: Path) -> Path:
     post = Image.open(src).convert("RGB")
     canvas = post.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(40))
     canvas = Image.blend(canvas, Image.new("RGB", canvas.size, (5, 5, 5)), 0.55)
-    h = 1650 - TOP - 10  # 30 Nov: bottom ends above IG's caption/buttons (safe box ends y 1650)
+    h = 1464 - TOP - 12  # 3 Dec: post ends ABOVE the sub badge (y 1464), so no hint/row is ever hidden; badge never moves
     w = round(post.width * h / post.height)
     if w > 1000:  # very wide posts: fit the width instead
         w, h = 1000, round(post.height * 1000 / post.width)
