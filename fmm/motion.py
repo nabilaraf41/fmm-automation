@@ -477,6 +477,7 @@ def sc_stopgame(s):
         others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
     seq[n // 2] = target
+    seq[:9] = [target] * 9  # 2 Dec: Shorts shelf uses a video frame, not the cover -> the named player fills the 1st second
     def draw(t):
         f = background(s.get("theme", "event"))
         headline(f, "CAN YOU STOP ON", 480, 92, WHITE, BLUE)  # below the ATB box (y 140-400)
@@ -675,7 +676,7 @@ def render_reel(reel, out_dir=OUT, music=None, stills=None):
         lead_with_cover(out, cover)
     atb.box(out, reel["id"], voice=reel.get("voice", "default"))  # ATB's voice in every animated Reel
     if not cover.exists():  # never a black/empty cover: take a full, settled frame
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.6", "-i", str(out), "-frames:v", "1", "-q:v", "2",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.15" if specs[0]["scene"] == "stopgame" else "1.6", "-i", str(out), "-frames:v", "1", "-q:v", "2",
                         str(cover)], check=True)
     return out
 

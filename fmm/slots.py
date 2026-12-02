@@ -587,6 +587,19 @@ def stop_target(players):
     used = {e.get("stop_id") for e in log if e.get("stop_id")}
     week_ago = (dt.datetime.now(dt.UTC) - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
     used_names = {e.get("stop_name") for e in log if e.get("stop_name")}
+    # owner 2 Dec: stop games from 28 Nov had the wrong cover / missed Instagram -> post them again first, everywhere
+    redo_file = ROOT / "content" / "stop_redo.json"
+    if redo_file.exists():
+        redone = {e.get("stop_id") for e in log if e.get("stop") == "redo"}
+        byid = {str(p.get("id")): p for p in players}
+        for r in json.loads(redo_file.read_text(encoding="utf-8")).get("queue", []):
+            path = renderz.CARDS / f"{r['stop_id']}.png"
+            if r["stop_id"] in redone or not path.exists():
+                continue
+            ovr, name = r["stop_name"].split(" ", 1)
+            p = dict(byid.get(r["stop_id"]) or {"id": r["stop_id"], "name": name, "ovr": int(ovr)})
+            p["card"] = str(path)
+            return p, "redo"
     new = sorted((p for p in players if 122 <= (p.get("ovr") or 0) <= 124 and (p.get("added") or "") >= week_ago
                   and str(p["id"]) not in used and f"{p['ovr']} {p['name']}" not in used_names),
                  key=lambda p: -(p.get("ovr") or 0))

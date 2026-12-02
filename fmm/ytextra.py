@@ -43,6 +43,9 @@ def post_due(now):
     say = slots.SAY.get(target["name"], target["name"])
     caption = (f"Can you stop on {say} {target['ovr']}? 🤔\n\nPause on him and comment how many tries it took 👇\n\n"
                "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
+    stop = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}
+    if kind_ == "redo":  # owner 2 Dec: the missed / wrong-cover stop games go out again on every platform
+        return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
     vid = youtube.upload(media, caption)[0]
     try:
         youtube.add_to_playlist(vid, "stopgame")
