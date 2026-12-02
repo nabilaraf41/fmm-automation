@@ -1,6 +1,6 @@
 """Owner runs this: short user token + app secret -> never-expiring Page token, checked, saved in secrets/ (gitignored).
 Changes nothing else: posting keeps the old token until the GitHub secret is replaced.   python tools/new_page_token.py"""
-import subprocess, sys
+import subprocess, sys, time
 from pathlib import Path
 import requests
 
@@ -17,17 +17,19 @@ def get(path, **q):
 
 
 
-def copied(what):  # reads the clipboard, so nothing is pasted or shown
-    input(f"Copy the {what} in Chrome, come back here, press Enter (do not paste)... ")
-    return subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard"], capture_output=True, text=True).stdout.strip()
+def copied(what, ok):  # waits until the right thing is on the clipboard: nothing to paste or press
+    print(f"WAITING: copy the {what} in Chrome now...", flush=True)
+    for _ in range(600):
+        c = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard"], capture_output=True, text=True).stdout.strip()
+        if ok(c):
+            print("   got it", flush=True)
+            return c
+        time.sleep(1)
+    sys.exit("STOPPED: waited too long")
 
 
-secret = copied("APP SECRET")
-if len(secret) != 32 or set(secret.lower()) - set("0123456789abcdef"):
-    sys.exit(f"STOPPED: got {len(secret)} characters, an app secret is 32 (0-9, a-f). Copy it again.")
-user = copied("USER TOKEN")
-if not user.startswith("EAA"):
-    sys.exit(f"STOPPED: got {len(user)} characters, a user token starts with EAA. Copy it again.")
+secret = copied("APP SECRET (press Show, then copy)", lambda c: len(c) == 32 and not set(c.lower()) - set("0123456789abcdef"))
+user = copied("USER TOKEN (from the Explorer)", lambda c: c.startswith("EAA") and len(c) > 100 and not any(x.isspace() for x in c))
 long = get("oauth/access_token", grant_type="fb_exchange_token", client_id=APP, client_secret=secret, fb_exchange_token=user)
 page = get(PAGE, fields="name,access_token", access_token=long["access_token"])
 if not page.get("access_token"):
