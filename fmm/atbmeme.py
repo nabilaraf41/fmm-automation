@@ -107,7 +107,7 @@ def render(top, bottom, label=None, out=None):
 def caption(item, names):
     if item.get("caption"):
         return item["caption"]
-    who = f"{item['label']} " if item.get("label") else ""
+    who = f"{item['label']} " if item.get("label") else "FC Mobile players "
     return (f"{who}be like 🤡\n\n❌ {names[0]}\n✅ {names[1]}\n\n"
             "Which one would you pick? 👇\n\n#FCMobile #FIFAMobile #EAFC #FCMobileMemes #FMM")
 

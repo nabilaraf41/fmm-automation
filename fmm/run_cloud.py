@@ -31,6 +31,20 @@ def due_slot(now, done):
     return None
 
 
+def may_post_extra(t, log, done):
+    """Extras: 10:00-21:29 BDT, 40+ min after the last post and 40+ min before the next slot."""
+    if not (10, 0) <= (t.hour, t.minute) < (21, 30):
+        return False
+    since = (t - dt.timedelta(minutes=40)).strftime("%Y-%m-%d %H:%M:%S")
+    if any(e.get("at", "") >= since for e in log[-30:]):
+        return False
+    due = due_slot(t, done)
+    if not due:
+        return True
+    s = dt.datetime.combine(dt.date.fromisoformat(due[0][:10]), dt.time(int(due[1][:2]), int(due[1][2:])), BDT)
+    return s - t >= dt.timedelta(minutes=40)
+
+
 def run_slot(now):
     st = slots.load_state()
     done = st.setdefault("done_slots", {})
@@ -76,6 +90,14 @@ if __name__ == "__main__":
     assert due_slot(dt.datetime(2026, 11, 1, 15, 0, tzinfo=BDT), {"2026-11-01-1300": 1}) is None
     assert due_slot(dt.datetime(2026, 11, 24, 11, 52, tzinfo=BDT), {}) == ("2026-11-24-0700", "0700")  # missed first
 
+    _d = {"2026-12-02-1700": 1, "2026-12-02-1900": 1, "2026-12-02-1300": 1}
+    _t = lambda h, m: dt.datetime(2026, 12, 2, h, m, tzinfo=BDT)
+    assert not may_post_extra(_t(17, 3), [{"at": "2026-12-02 17:01:45"}], _d)
+    assert may_post_extra(_t(20, 52), [{"at": "2026-12-02 19:02:23"}], _d)
+    assert not may_post_extra(_t(22, 2), [], _d) and not may_post_extra(_t(1, 20), [], _d)
+    assert may_post_extra(_t(15, 45), [{"at": "2026-12-02 13:02:28"}], {"2026-12-02-1300": 1})
+    assert not may_post_extra(_t(16, 30), [], {"2026-12-02-1300": 1})
+
     # owner rule: only the cloud posts. A PC run (even "--help") posted the 8 Nov leak by mistake, so refuse here.
     if os.environ.get("GITHUB_ACTIONS") != "true":
         sys.exit("run_cloud posts for real: it only runs on GitHub Actions (owner rule: never post from the PC)")
@@ -88,15 +110,16 @@ if __name__ == "__main__":
             print("long video uploaded:", v)
     except Exception as ex:
         print("long video skipped:", str(ex)[:150])
-    try:
-        run_slot(now)
-    except Exception as ex:
-        print("slot failed (next hourly run retries):", str(ex)[:200])
+    def quiet():  # owner 3 Dec: no weird times, no bunches (17:01/17:03/17:05): extras only 10:00-21:29, 40+ min from any other post
+        t = dt.datetime.now(BDT)
+        lg = json.loads(poster.LOG.read_text(encoding="utf-8")) if poster.LOG.exists() else []
+        return may_post_extra(t, lg, slots.load_state().get("done_slots", {}))
+
     def extra_ok():  # owner 22 Nov upgrade: ONE extra post a day (leak / goal / special / meme), 10:00-21:59 BDT only
         from fmm import poster as _p
         today = now.strftime("%Y-%m-%d")
         lg = json.loads(_p.LOG.read_text(encoding="utf-8")) if _p.LOG.exists() else []
-        return 10 <= now.hour < 22 and not any(e.get("type") in ("leak", "goal_reel", "atb_meme", "shardcost", "teaser") and e.get("at", "")[:10] == today for e in lg)
+        return quiet() and not any(e.get("type") in ("leak", "goal_reel", "atb_meme", "shardcost", "teaser") and e.get("at", "")[:10] == today for e in lg)
 
     try:  # Tuesday (or Wednesday): EA's teaser of next week's players -> "Guess who's coming?" (the day's extra post)
         from fmm import teaser
@@ -135,21 +158,21 @@ if __name__ == "__main__":
         print("goal reel skipped:", str(ex)[:150])
     try:  # 22 Nov: 2 extra YouTube-only stop-game Shorts a day (10:00 + 15:00) for the 10M Shorts views goal
         from fmm import ytextra
-        y = ytextra.post_due(now)
+        y = ytextra.post_due(now) if quiet() else None
         if y:
             print("youtube extra short:", y)
     except Exception as ex:
         print("youtube extra skipped:", str(ex)[:150])
     try:  # owner 2 Dec: "CR7 vs CR7 JR" silhouette concept, own slot Sat 20:30 (not the daily extra)
         from fmm import family
-        fm = family.post_due(now)
+        fm = family.post_due(now) if quiet() else None
         if fm:
             print("family concept posted:", fm)
     except Exception as ex:
         print("family concept skipped:", str(ex)[:150])
     try:  # owner 2 Dec: old FIFA Mobile card battles (made on the PC), own slot Wed 20:30
         from fmm import oldcards
-        oc = oldcards.post_due(now)
+        oc = oldcards.post_due(now) if quiet() else None
         if oc:
             print("old card battle posted:", oc)
     except Exception as ex:
@@ -161,6 +184,10 @@ if __name__ == "__main__":
             print("atb meme posted:", m)
     except Exception as ex:
         print("atb meme skipped:", str(ex)[:150])
+    try:  # after the extras: it may wait 75 min for its time, and extras must not come out right behind it
+        run_slot(now)
+    except Exception as ex:
+        print("slot failed (next hourly run retries):", str(ex)[:200])
     try:  # comment 🙌 -> DM with the codes page (our own ManyChat); before replies so DMs go first
         from fmm import dm
         dm.run()
@@ -168,7 +195,7 @@ if __name__ == "__main__":
         print("dm skipped:", str(ex)[:150])
     try:  # Sunday "Top 5 of the week" / month-end "Best of" long video from our best Reels (from 20:00 BDT)
         from fmm import recap
-        r = recap.run()
+        r = recap.run() if dt.datetime.now(BDT).hour >= 7 else None
         if r:
             print("recap posted:", r)
     except Exception as ex:
@@ -194,7 +221,8 @@ if __name__ == "__main__":
         print("growth report skipped:", str(ex)[:150])
     try:  # new-player drops (Thursday 07:00 BDT, or any surprise batch) -> extra posts
         from fmm import newplayers
-        newplayers.run()
+        if dt.datetime.now(BDT).hour >= 7:  # never at night (owner 3 Dec)
+            newplayers.run()
     except Exception as ex:
         print("new-player check skipped:", str(ex)[:150])
     try:  # Thursday afternoon (after the drop): next 7 days' plan -> content/week_plan.md -> owner's Google Doc
@@ -207,6 +235,9 @@ if __name__ == "__main__":
             slots.STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
     except Exception as ex:
         print("week plan skipped:", str(ex)[:150])
+    if not 7 <= dt.datetime.now(BDT).hour < 23:  # owner 3 Dec: no posts at weird times; the code goes out at 07:00
+        print("night: codes wait until 07:00")
+        sys.exit(0)  # 0: the run is fine
     codes.run()
     today = codes.QUEUE / dt.date.today().isoformat()
     if today.exists():

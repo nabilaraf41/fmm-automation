@@ -249,8 +249,16 @@ def fb_carousel(paths, caption):
     return call("POST", f"{PAGE}/feed", data=data)["id"]
 
 
+def no_night():
+    """Last fuse (owner 3 Dec: never post at weird times): nothing goes out 00:00-05:59 BDT."""
+    import datetime as dt
+    if dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).hour < 6:
+        raise RuntimeError("night (00:00-05:59 BDT): not posting")
+
+
 def post_carousel(paths, caption, ctype=None):
     """Swipe post on Facebook + Instagram; each platform on its own, logged once any succeeds."""
+    no_night()
     from fmm.captions import polish
     caption = polish(caption)
     try:  # owner 25 Nov: milestone badge on the cover slide
@@ -378,6 +386,7 @@ def cta_comment(done):
 def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, _stamp=True):
     """Post to each platform independently. One platform failing never re-posts the others:
     the result is logged as soon as any platform succeeds; it raises only if all of them failed."""
+    no_night()
     media = str(media)
     if _stamp and ctype:  # duplicate guard (owner 16 Nov: stop-game posted twice 3 min apart on 13 Nov)
         since = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - 45 * 60))

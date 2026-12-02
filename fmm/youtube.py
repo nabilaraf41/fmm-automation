@@ -8,6 +8,7 @@ Until Google approves the API audit, YouTube forces API uploads to PRIVATE; flip
 Cloud: set secret YOUTUBE_TOKEN_JSON to the contents of secrets/youtube_token.json.
 """
 import json, os, sys
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,6 +103,8 @@ def latest_long():
 def upload(path, caption, privacy="public", short=True):
     from googleapiclient.http import MediaFileUpload
     title, desc = title_and_description(caption, short)
+    if re.search(r"answer\s*:", title, re.I) or len(re.sub(r"\W", "", title)) < 5:  # last fuse: a wrong title is never uploaded
+        raise RuntimeError(f"bad YouTube title, not uploaded: {title}")
     if short and (lv := latest_long()):  # every Short points to the newest full match (watch hours for YPP)
         desc = desc.replace("\n\n#Shorts", f"\n\nFull match: https://youtu.be/{lv}\n\n#Shorts")
     body = {"snippet": {"title": title, "description": desc, "categoryId": "20",  # Gaming
