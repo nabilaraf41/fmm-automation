@@ -17,7 +17,7 @@
 - [ATB Meme format](fmm-atb-meme.md) — NO/YES template; owner names the right side, add to content/atb_meme.json queue
 - [Leak posts](fmm-leaks.md) — unreleased cards made like FC Forum; FMF + MadridistaaFC sources; 2-source rule
 - [Creator playbook](fmm-creator-playbook.md) — docs/CREATOR_PLAYBOOK.md rules every post; YPP doubles 1 Feb 2027
-- [No phone notifications](fmm-no-notifications.md) — owner refused alerts; FB monetization already approved
+- [No phone notifications](fmm-no-notifications.md) — old rule; since 2 Dec problem alerts by email are wanted (fmm-monitor); FB monetization approved
 - [ATB voice in every Reel](fmm-atb-voice.md) — relevant voice line per post type + light bg music
 - [No H2H Reels, correct names](fmm-no-h2h-reels.md) — owner 15 Nov: H2H = long video only; stop-game name correct
 - [22 Nov upgrade](fmm-upgrade-22nov.md) — 6 strong posts/day, carousels, 1 extra/day 10-22h, stop game nightly
@@ -29,3 +29,4 @@
 - [ATB meme auto](fmm-atb-auto.md) — empty queue: new card YES vs famous old same-position NO
 - [ekkobuild research](ekkobuild-research.md) — volume, repost winners, comment keywords, first frame
 - [Old cards](fmm-oldcards.md) — FIFA Mobile 17-20 card database on PC + battles Wed/Sun 20:30
+- [Monitor alerts](fmm-monitor.md) — Apps Script + Gemini emails owner when a post fails; keep SLOTS/EXTRAS in sync

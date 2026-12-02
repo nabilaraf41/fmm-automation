@@ -52,6 +52,6 @@ def post_due(now):
         youtube.add_to_playlist(vid, "stopgame")
     except Exception as ex:
         print("playlist skipped:", str(ex)[:100])
-    poster.log({"kind": "reel", "file": str(media), "type": "yt_stopgame", "youtube": vid,
+    poster.log({"kind": "reel", "file": str(media), "type": "yt_stopgame", "youtube": vid, "caption": caption[:300],
                 "stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"})
     return vid

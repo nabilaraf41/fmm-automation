@@ -267,7 +267,7 @@ def post_carousel(paths, caption, ctype=None):
             print(f"{name} failed:", errors[name])
     if not done:
         raise RuntimeError(f"all platforms failed: {errors}")
-    log({"kind": "carousel", "file": str(paths[0]), **({"type": ctype} if ctype else {}), **done})
+    log({"kind": "carousel", "file": str(paths[0]), **({"type": ctype} if ctype else {}), "caption": caption[:300], **done})
     return done
 
 
@@ -448,7 +448,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
         time.sleep(60)
     if not done:
         raise RuntimeError(f"all platforms failed: {errors}")
-    log({"kind": kind, "file": media, **({"type": ctype} if ctype else {}), **(extra or {}), **done})
+    log({"kind": kind, "file": media, **({"type": ctype} if ctype else {}), **(extra or {}), "caption": caption[:300], **done})  # caption: MONITOR.gs compares it with the video
     cta_comment(done)
     if pair:  # the photo's Reel on Facebook, Instagram and YouTube Shorts
         # not the same text twice in a row on the Page (FB treats it like spam): Reel gets the hook + hashtags only
