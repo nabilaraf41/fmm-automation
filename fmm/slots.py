@@ -635,7 +635,9 @@ def stop_target(players):
 
 
 def finish(slot, kind, ctype, media, caption, players, state):
-    pending = [r for r in state.get("reveal", []) if not r.get("done")]
+    # 2 Dec: state saves union lists, so an answered entry came back unanswered and repeated on every post forever
+    told = {(r["name"], r["date"]) for r in state.get("reveal", []) if r.get("done")}
+    pending = [r for r in state.get("reveal", []) if not r.get("done") and (r["name"], r["date"]) not in told]
     if pending and ctype != "guess":  # answer to the last "guess the player"
         r = pending[-1]
         # 3 Dec: the answer became the next post's title ("Last Guess answer: Maradona" on a Top 10 LB) -> end of caption only

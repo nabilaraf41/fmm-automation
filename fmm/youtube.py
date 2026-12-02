@@ -82,6 +82,9 @@ def add_to_playlist(video_id, ctype):
 def title_and_description(caption, short=True):
     """First caption line -> title (max 100 chars, with | FC Mobile), rest -> description."""
     lines = [l for l in caption.strip().splitlines()]
+    if len(lines) > 1 and "Guess the Player' answer" in lines[0]:  # 2 Dec: an answer line is never a title
+        lines = [l for l in lines[1:] if l.strip()] + [lines[0]]
+        caption = (chr(10) * 2).join(lines)
     title = lines[0].strip()
     if "fc mobile" not in title.lower() and len(title) <= 40:  # short reaction titles first; the tag only if room
         title += " | FC Mobile"
