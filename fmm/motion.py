@@ -484,8 +484,22 @@ def sc_stopgame(s):
         headline(f, s["target"], 600, 120, GOLD, RED)
         i = min(n - 1, int(t / STEP))
         if seq[i] is not None:
-            paste_center(f, card_img(seq[i], 820), RW / 2, 1130)
-        headline(f, "COMMENT IF YOU GOT HIM", 1585, 60, WHITE, None)  # inside the IG safe box (ends y 1650)
+            card = card_img(seq[i], 820)
+            paste_center(f, card, RW / 2, 1130)
+            if seq[i] == target:  # 3 Dec (idea from @tonistelk "locked-on"): brackets snap onto the target card
+                d = ImageDraw.Draw(f)
+                x0, y0 = RW / 2 - card.width / 2 - 18, 1130 - card.height / 2 - 18
+                x1, y1 = RW / 2 + card.width / 2 + 18, 1130 + card.height / 2 + 18
+                L, W_ = 90, 12
+                for cx, cy, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+                    d.line([(cx, cy), (cx + sx * L, cy)], fill=WHITE, width=W_)
+                    d.line([(cx, cy), (cx, cy + sy * L)], fill=WHITE, width=W_)
+                tag = font("Anton-Regular.ttf", 46)
+                tw = d.textlength("TARGET LOCKED", font=tag)
+                d.rectangle((RW / 2 - tw / 2 - 18, y1 + 6, RW / 2 + tw / 2 + 18, y1 + 66), fill=RED)
+                d.text((RW / 2, y1 + 36), "TARGET LOCKED", font=tag, fill=WHITE, anchor="mm")
+        if seq[i] != target:
+            headline(f, "COMMENT IF YOU GOT HIM", 1585, 60, WHITE, None)  # inside the IG safe box (ends y 1650)
         return f
     return dur, draw
 
