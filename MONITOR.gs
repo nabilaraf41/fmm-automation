@@ -7,7 +7,7 @@ var RAW = 'https://raw.githubusercontent.com/nabilaraf41/fmm-automation/main/con
 var SLOTS = [7, 13, 17, 19, 22];      // BDT; posts must be out by slot + LATE minutes
 var LATE = 20, MISSED = 45;           // minutes
 var MAX_YT = 10;                      // more YouTube uploads than this in one day = over-posting
-var MODEL = 'gemini-3.8-flash', MAX_WATCH = 25;
+var MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'], MAX_WATCH = 25;
 var EXTRAS = ['yt_stopgame', 'atb_meme', 'oldcards', 'family', 'teaser', 'shardcost', 'leak', 'goal_reel', 'long',
               'recap_week', 'recap_month'];
 
@@ -91,11 +91,15 @@ function watch(e, title) {
     'or cut off the screen, 3) black, frozen or empty video, 4) no voice or no sound at all, 5) very loud or distorted sound, 6) wrong player name on a card. ' +
     'In "stop" games many players flash fast on purpose: that is correct. The subscriber number is a milestone design: ignore it. ' +
     'Answer with JSON only: {"ok": true or false, "why": "one short sentence"}';
-  var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+  var r;
+  for (var i = 0; i < MODELS.length; i++) {  // busy, limit or gone -> the next model
+  r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
-    payload: JSON.stringify({ model: MODEL, input: [{ type: 'text', text: ask },
+    payload: JSON.stringify({ model: MODELS[i], input: [{ type: 'text', text: ask },
       { type: 'video', uri: 'https://www.youtube.com/watch?v=' + e.youtube }] })
   });
+  if ([404, 429, 500, 503].indexOf(r.getResponseCode()) < 0) break;
+  }
   if (r.getResponseCode() != 200) throw new Error('Gemini ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
   var j = texts(JSON.parse(r.getContentText())).join('\n').match(/\{[^{}]*"ok"[^{}]*\}/g);
   if (!j) throw new Error('Gemini gave no clear answer');
