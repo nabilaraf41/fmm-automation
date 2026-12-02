@@ -638,7 +638,8 @@ def finish(slot, kind, ctype, media, caption, players, state):
     pending = [r for r in state.get("reveal", []) if not r.get("done")]
     if pending and ctype != "guess":  # answer to the last "guess the player"
         r = pending[-1]
-        caption = f"✅ Last 'Guess the Player' answer: {r['ovr']} OVR {r['name']}! Did you get it?\n\n" + caption
+        # 3 Dec: the answer became the next post's title ("Last Guess answer: Maradona" on a Top 10 LB) -> end of caption only
+        caption = caption + f"\n\nP.S. Last 'Guess the Player' answer: {r['ovr']} OVR {r['name']} ✅"
         for x in pending:
             x["done"] = True
     (OUT / "caption.txt").write_text(caption, encoding="utf-8")
