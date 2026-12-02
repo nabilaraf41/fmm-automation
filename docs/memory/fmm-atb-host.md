@@ -15,7 +15,7 @@ Rules from owner (5 Nov 2026):
   assets/atb_face), photo Reels show an ATB reaction clip on top (assets/atb_clips, fmm/reel.make_reel).
 - Looks: bright and fair, about 20% lighter skin than the raw Flow output (fmm/brighten.py), never darker, never more than that.
 - Realistic only, nothing that looks AI (no light sweeps across the face, no on-screen text). High energy, deep voice.
-- Phone: only the BACK of the phone may face the camera, never the screen (screens show irrelevant junk).
+- Phone: only the BACK of the phone may face the camera, never the screen; held SIDEWAYS (landscape) like gaming, never upright (owner 2 Dec).
 - Never use a clip where he looks bald/almost bald (atb_09_pack_hype deleted).
 - Save the highest quality (videos 1080p upscaled, images 4K).
 - Full library on PC: E:\Claude\FMM\03-Clips\FMM Clips\{Assets,Images,Rejected} (gitignored); owner uploads to Drive.

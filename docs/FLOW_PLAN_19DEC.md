@@ -7,7 +7,7 @@ Goal: one fitting line per format, calm-confident delivery, and every clip loops
 ## Rules for every clip (from the ATB host rules)
 - Use the Flow character "ATB" (reference: assets/atb/ATB_face_flow.png), voice Charon.
 - Realistic, same room (purple/red LED gaming room), black FMM jersey. No on-screen text, no light sweeps.
-- Phone: only the BACK faces the camera. Never bald-looking frames.
+- Phone: held SIDEWAYS (landscape) in both hands like playing FC Mobile, only the BACK faces the camera (owner 2 Dec: players never hold it upright). Never bald-looking frames.
 - **Talk, don't shout**: normal volume, confident, a smile. (The "AI screams loud" comment, 2 Dec.)
 - **Loop**: start and end in the same pose (looking at the camera, phone at chest), 6-8 s.
 - 16:9, 1080p, highest quality. Download, name exactly as below, drop in the Drive folder → I wire it in.
