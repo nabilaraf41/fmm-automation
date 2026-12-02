@@ -30,3 +30,4 @@
 - [ekkobuild research](ekkobuild-research.md) — volume, repost winners, comment keywords, first frame
 - [Old cards](fmm-oldcards.md) — FIFA Mobile 17-20 card database on PC + battles Wed/Sun 20:30
 - [Monitor alerts](fmm-monitor.md) — Apps Script + Gemini emails owner when a post fails; keep SLOTS/EXTRAS in sync
+- [Flow recipe](fmm-flow-recipe.md) — Omni 1.1 720p 12 credits, real-photo portrait, one-shot prompt; 38 clips waiting to be wired
