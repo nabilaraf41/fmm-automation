@@ -3441,5 +3441,17 @@
   "facebook": "913044725170211",
   "instagram": "18137486239706025",
   "youtube": "2OU-Vry8jaM"
+ },
+ {
+  "at": "2026-12-02 14:10:47",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/ytextra/slot.mp4",
+  "type": "stopgame",
+  "stop": "redo",
+  "stop_id": "f30924036",
+  "stop_name": "123 Cambiasso",
+  "facebook": "1661382478820598",
+  "instagram": "18010019760040540",
+  "youtube": "E_kVY8ZR3ug"
  }
 ]
