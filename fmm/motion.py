@@ -477,7 +477,8 @@ def sc_stopgame(s):
         others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
     seq[n // 2] = target
-    seq[:27] = [target] * 27  # 2 Dec: YT app Shorts list shows a frame ~1 s in -> the named player fills the first 3 s
+    INTRO = 14  # 2 Dec: 1.5 s "YOUR TARGET" intro (YT app list shows a frame ~1 s in); the game is the spin after it
+    seq[:INTRO] = [target] * INTRO
     def draw(t):
         f = background(s.get("theme", "event"))
         headline(f, "CAN YOU STOP ON", 480, 92, WHITE, BLUE)  # below the ATB box (y 140-400)
@@ -485,7 +486,8 @@ def sc_stopgame(s):
         i = min(n - 1, int(t / STEP))
         if seq[i] is not None:
             paste_center(f, card_img(seq[i], 820), RW / 2, 1130)
-        headline(f, "COMMENT IF YOU GOT HIM", 1585, 60, WHITE, None)  # inside the IG safe box (ends y 1650)
+        headline(f, "YOUR TARGET" if i < INTRO else "COMMENT IF YOU GOT HIM", 1585, 60 if i >= INTRO else 80,
+                 GOLD if i < INTRO else WHITE, None)  # inside the IG safe box (ends y 1650)
         return f
     return dur, draw
 
