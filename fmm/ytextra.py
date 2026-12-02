@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "ytextra"
-HOURS = (10, 12, 15)  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
+HOURS = (15,)  # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
 QUOTA = 20  # uploads cost ~100 units since Dec 2025; 10+ a day worked
 
 

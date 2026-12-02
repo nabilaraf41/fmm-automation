@@ -477,7 +477,7 @@ def sc_stopgame(s):
         others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
     seq[n // 2] = target
-    seq[0] = target  # 2 Dec loop Reel: frame 0 = him (cover/first frame); no intro, so the loop is seamless and not easy
+    seq[:4] = [target] * 4  # 3 Dec: YT Studio list shows an early frame (Kaka, the 2nd card, every time) -> first 0.4 s = him
     def draw(t):
         f = background(s.get("theme", "event"))
         headline(f, "CAN YOU STOP ON", 480, 92, WHITE, BLUE)  # below the ATB box (y 140-400)
@@ -647,7 +647,7 @@ def render_reel(reel, out_dir=OUT, music=None, stills=None):
            "-i", str(wav)]
     if music:  # music under the sound effects
         cmd += ["-stream_loop", "-1", "-ss", str(start), "-i", music, "-filter_complex",
-                f"[2:a]volume=0.35{'' if specs[0]['scene'] == 'stopgame' else f',afade=t=out:st={max(0, total - 1):.2f}:d=1'}[m];"  # loop Reel: no fade
+                f"[2:a]volume=0.35[m];"  # loop Reel: no fade
                 "[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-18:TP=-1.5[a]", "-map", "0:v", "-map", "[a]"]
     if not music:
         cmd += ["-af", "loudnorm=I=-18:TP=-1.5:LRA=11"]  # reel-kit loudness target

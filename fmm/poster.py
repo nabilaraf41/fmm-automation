@@ -411,7 +411,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
             subbadge.add(media, "reel" if media.endswith(".mp4") else "photo")
         except Exception as ex:
             print("sub badge skipped:", str(ex)[:120])
-    if kind == "reel" and media.endswith(".mp4") and ctype not in ("stopgame", "yt_stopgame"):  # gold progress bar; stop game loops (2 Dec)
+    if False:  # 3 Dec: every Reel loops now; a filling bar shows the restart (was: gold progress bar)
         try:
             from fmm import motion
             motion.progress_bar(media)
