@@ -31,7 +31,7 @@ def copied(what, ok):  # waits until the right thing is on the clipboard: nothin
 TXT = OUT.with_name("paste_here.txt")  # owner's choice: both values in this gitignored file, emptied after success
 import re
 t = TXT.read_text(encoding="utf-8-sig") if TXT.exists() else ""
-sec, usr = re.search(r"[0-9a-f]{32}", t), re.search(r"EAA\w{100,}", t)
+sec, usr = re.search(r"(?<![0-9A-Za-z])[0-9a-f]{32}(?![0-9A-Za-z])", t), re.search(r"EAA\w{100,}", t)
 secret = sec.group() if sec else copied("APP SECRET (press Show, then copy)", lambda c: len(c) == 32 and not set(c.lower()) - set("0123456789abcdef"))
 user = usr.group() if usr else copied("USER TOKEN (from the Explorer)", lambda c: c.startswith("EAA") and len(c) > 100 and not any(x.isspace() for x in c))
 long = get("oauth/access_token", grant_type="fb_exchange_token", client_id=APP, client_secret=secret, fb_exchange_token=user)
