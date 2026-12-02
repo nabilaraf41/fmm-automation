@@ -22,7 +22,7 @@ def make_frame(src: Path) -> Path:
     return out
 
 
-TOP = 608  # ATB reaction clip height (1080x608, 16:9) at the top of photo Reels
+TOP = 470  # 3 Dec: ATB clip cropped to 1080x470 (face kept) so the post gets bigger and still ends above the sub badge
 
 
 def make_frame_atb(src: Path) -> Path:
@@ -30,7 +30,7 @@ def make_frame_atb(src: Path) -> Path:
     post = Image.open(src).convert("RGB")
     canvas = post.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(40))
     canvas = Image.blend(canvas, Image.new("RGB", canvas.size, (5, 5, 5)), 0.55)
-    h = 1464 - TOP - 12  # 3 Dec: post ends ABOVE the sub badge (y 1464), so no hint/row is ever hidden; badge never moves
+    h = 1430 - TOP  # 3 Dec: post ends above the sub badge (y 1464) even at the 2% zoom pulse (it grows from the top-left: 1430*1.02=1459); badge never moves
     w = round(post.width * h / post.height)
     if w > 1000:  # very wide posts: fit the width instead
         w, h = 1000, round(post.height * 1000 / post.width)
@@ -60,16 +60,16 @@ def make_reel(src, music=None, seconds=8, kind=None):
     if top:
         vf = None  # no zoom: it would crop the clip; the post stays still and sharp below the clip
         # no fade-in: frame 0 is what platforms show when a cover is missing (black covers before)
-        fc = (f"[0:v]fps={FPS},format=yuv420p[bg];[1:v]scale=1080:{TOP},fps={FPS}[t];"
+        fc = (f"[0:v]fps={FPS},format=yuv420p[bg];[1:v]scale=1080:-2,crop=1080:{TOP}:0:30,fps={FPS}[t];"
               # 3 punch-zoom pulses on the post (a new visual beat every ~3 s, motion-reel study), ATB clip stays still
-              "[bg]scale=w='2*trunc(540*(1+0.07*(exp(-pow((t-1.5)/0.22,2))+exp(-pow((t-4.5)/0.22,2))+exp(-pow((t-7.5)/0.22,2)))))':"
+              "[bg]scale=w='2*trunc(540*(1+0.02*(exp(-pow((t-1.5)/0.22,2))+exp(-pow((t-4.5)/0.22,2))+exp(-pow((t-7.5)/0.22,2)))))':"
               "h=-2:eval=frame,crop=1080:1920:(iw-1080)/2:(ih-1920)/2[bgz];"
               f"[bgz][t]overlay=0:0:shortest=0,unsharp=5:5:0.6,format=yuv420p[v]")
         # cover = the post with ATB's reaction on top (used for IG cover, FB + YT thumbnail via cover_for)
         cov = Image.open(frame).convert("RGB")
         snap = out.with_name(out.stem + "_top.png")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2", "-i", str(top), "-frames:v", "1",
-                        "-vf", f"scale=1080:{TOP}", str(snap)], check=True)
+                        "-vf", f"scale=1080:-2,crop=1080:{TOP}:0:30", str(snap)], check=True)
         cov.paste(Image.open(snap).convert("RGB"), (0, 0))
         snap.unlink()
         cov.save(out.with_name(out.stem + "_cover.jpg"), quality=92)
