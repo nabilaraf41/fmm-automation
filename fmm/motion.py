@@ -477,7 +477,7 @@ def sc_stopgame(s):
         others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
     seq[n // 2] = target
-    seq[:9] = [target] * 9  # 2 Dec: Shorts shelf uses a video frame, not the cover -> the named player fills the 1st second
+    seq[:27] = [target] * 27  # 2 Dec: YT app Shorts list shows a frame ~1 s in -> the named player fills the first 3 s
     def draw(t):
         f = background(s.get("theme", "event"))
         headline(f, "CAN YOU STOP ON", 480, 92, WHITE, BLUE)  # below the ATB box (y 140-400)
