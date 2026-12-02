@@ -476,25 +476,25 @@ def sc_stopgame(s):
         pool = [str(p) for p in (Path(__file__).resolve().parent.parent / "assets" / "cards" / "rz").glob("*.png") if str(p) != target and str(p) not in others]
         others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
-    # 2 Dec, MEASURED on 9 uploads (ATB's pose in YouTube's oar1-3 frames): the Shorts frame is taken at 1.47-1.60 s,
-    # 5.47-5.60 s (once 4.4 s) or 7.03-7.20 s, never the cover -> he is on screen at those steps (0.11 s each)...
+    # 3 Dec: YouTube's Shorts frame moves (1.5/5.5/7.1 s, then 1.2/4.9/7.4 s), so timing can never be the fix:
+    # the named card is ALWAYS big on the left, cards flash on the right -> every possible frame shows him.
     for k in (0, 13, 14, n // 2, 49, 50, 51, 63, 64, 65):
         if k < n:
             seq[k] = target
     def draw(t):
         f = background(s.get("theme", "event"))
-        paste_center(f, card_img(target, 250), 260, 300)  # ...and his small card is in EVERY frame, left of the ATB box
+        paste_center(f, card_img(target, 490), 285, 1045)
         headline(f, "CAN YOU STOP ON", 480, 92, WHITE, BLUE)  # below the ATB box (y 140-400)
         headline(f, s["target"], 600, 120, GOLD, RED)
         i = min(n - 1, int(t / STEP))
         cy, tagy = 1045, 1428  # everything above the sub badge (starts y 1464)
         if seq[i] is not None:
-            card = card_img(seq[i], 680)
-            paste_center(f, card, RW / 2, cy)
+            card = card_img(seq[i], 490)
+            paste_center(f, card, 795, cy)
             if seq[i] == target:  # idea from @tonistelk "locked-on": brackets snap onto the target card
                 d = ImageDraw.Draw(f)
-                x0, y0 = RW / 2 - card.width / 2 - 18, cy - card.height / 2 - 18
-                x1, y1 = RW / 2 + card.width / 2 + 18, cy + card.height / 2 + 4
+                x0, y0 = 795 - card.width / 2 - 18, cy - card.height / 2 - 18
+                x1, y1 = 795 + card.width / 2 + 18, cy + card.height / 2 + 4
                 for cx, yy, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
                     d.line([(cx, yy), (cx + sx * 90, yy)], fill=WHITE, width=12)
                     d.line([(cx, yy), (cx, yy + sy * 90)], fill=WHITE, width=12)
@@ -503,7 +503,7 @@ def sc_stopgame(s):
                 d.rectangle((RW / 2 - tw / 2 - 18, tagy - 29, RW / 2 + tw / 2 + 18, tagy + 29), fill=RED)
                 d.text((RW / 2, tagy), "TARGET LOCKED", font=tag, fill=WHITE, anchor="mm")
         if seq[i] != target:
-            headline(f, "COMMENT IF YOU GOT HIM", tagy, 56, WHITE, None)
+            headline(f, "STOP WHEN THEY MATCH", tagy, 56, WHITE, None)
         return f
     return dur, draw
 
