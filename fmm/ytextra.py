@@ -15,7 +15,8 @@ def post_due(now):
     from fmm import poster, slots, motion, youtube
     log = json.loads(poster.LOG.read_text(encoding="utf-8")) if poster.LOG.exists() else []
     today = now.strftime("%Y-%m-%d")
-    done_today = sum(1 for e in log if e.get("type") == "yt_stopgame" and e.get("at", "")[:10] == today)
+    done_today = sum(1 for e in log if e.get("at", "")[:10] == today and e.get("at", "")[11:13] < "21"
+                     and (e.get("type") == "yt_stopgame" or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
     due = sum(1 for h in HOURS if now.hour >= h)
     if done_today >= due or now.hour >= 22:
         return None
