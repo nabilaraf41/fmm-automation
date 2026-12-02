@@ -178,6 +178,15 @@ if __name__ == "__main__":
         replies.run()
     except Exception as ex:
         print("replies skipped:", str(ex)[:150])
+    try:  # 3 Dec: Facebook Reel views for MONITOR.gs (it has no Facebook token), saved with the state
+        import requests
+        r = requests.get(f"https://graph.facebook.com/v21.0/{poster.E['META_PAGE_ID']}/video_reels", timeout=30, params={
+            "fields": "id,views,created_time", "limit": 25, "access_token": poster.E["META_PAGE_TOKEN"]}).json()
+        reels = [{"id": v["id"], "views": v.get("views", 0), "at": v["created_time"][:19] + "Z"} for v in r["data"]]
+        (slots.ROOT / "content" / "fb_views.json").write_text(json.dumps(
+            {"at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "reels": reels}, indent=1), encoding="utf-8")
+    except Exception as ex:
+        print("fb views skipped:", str(ex).split("access_token")[0][:150])
     try:  # Tuesday night: weekly growth report + more of what works
         from fmm import growth
         growth.run()

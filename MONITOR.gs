@@ -41,6 +41,23 @@ function findProblems(log, now) {
   return out;
 }
 
+// Facebook: {at, reels: [{id, views, at}]} + time in ms -> problems. Needs 3 Reels that are 6-48 h old.
+function fbProblems(fb, ms, day) {
+  if (!fb) return [];
+  var out = [];
+  if (ms - Date.parse(fb.at) > 4 * 3600e3) out.push({ key: day + 'fs', text: 'Facebook view numbers are more than 4 hours old (cloud stopped?)' });
+  var old = fb.reels.filter(function (v) { var h = (ms - Date.parse(v.at)) / 3600e3; return h >= 6 && h <= 48 && v.at > '2026-12-02T19:00'; });
+  if (old.length >= 3 && old.every(function (v) { return v.views < 10; }))
+    out.push({ key: day + 'fv', text: 'FACEBOOK NO VIEWS: the last ' + old.length + ' Reels (6-48 h old) all have under 10 views: ' +
+      old.map(function (v) { return v.views; }).join(', ') });
+  return out;
+}
+
+function fbNow() {  // undefined until the cloud has saved the first numbers
+  var r = UrlFetchApp.fetch(RAW.replace('posted.json', 'fb_views.json') + '?t=' + Date.now(), { muteHttpExceptions: true });
+  return r.getResponseCode() == 200 ? JSON.parse(r.getContentText()) : undefined;
+}
+
 // Title rules for one post; title null = video not public / deleted
 function titleProblems(e, title) {
   var out = [];
@@ -102,6 +119,7 @@ function check() {
     log = [];
   }
   bad = bad.concat(findProblems(log, now));
+  try { bad = bad.concat(fbProblems(fbNow(), Date.now(), day)); } catch (ex) { Logger.log(ex); }
   var start = Date.now();
   log.filter(function (e) { return e.youtube && e.kind == 'reel' && e.at.slice(0, 10) == day && st.seen.indexOf(e.youtube) < 0 && mins(now) - mins(e.at) >= 10; })
     .slice(0, 3).forEach(function (e) {           // 10 min after posting, YouTube has finished processing
@@ -127,14 +145,20 @@ function check() {
     });
   bad = bad.filter(function (b) { return st.sent.indexOf(b.key) < 0; });
   if (bad.length) {
-    mail('🚨 FMM: ' + bad[0].text.slice(0, 80), bad.map(function (b) { return '• ' + b.text; }).join('\n\n') + '\n\nSend this to Claude and type CHK.');
+    mail('🚨 FMM: ' + bad[0].text.slice(0, 80), bad.map(function (b) { return '• ' + b.text; }).join('\n\n'), bad.map(function (b) { return '- ' + b.text; }).join('\n'));
     st.sent = st.sent.concat(bad.map(function (b) { return b.key; }));
   }
   P.setProperty('STATE', JSON.stringify(st));
   lock.releaseLock();
 }
 
-function mail(subject, body) { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body); }
+function mail(subject, body, problems) {  // problems -> a box to copy into Claude
+  var prompt = problems && 'CHK. My FMM monitor found this:\n' + problems + '\nFind the real cause, fix it, test it, push it, and tell me in simple words.';
+  var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>'); };
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body + (prompt ? '\n\nCOPY THIS TO CLAUDE:\n\n' + prompt : ''), {
+    htmlBody: esc(body) + (prompt ? '<br><br><b>Copy this to Claude:</b><div style="background:#111;color:#fff;padding:14px;border-radius:8px;font-family:monospace">' +
+      esc(prompt) + '</div>' : '') });
+}
 
 function setup() {  // run once
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
@@ -146,5 +170,7 @@ function testAlert() {  // sends you a test email and lets Gemini watch the newe
   var log = JSON.parse(UrlFetchApp.fetch(RAW).getContentText());
   var e = log.filter(function (x) { return x.youtube && x.kind == 'reel'; }).pop(), t = ytTitle(e.youtube), r;
   try { r = 'Gemini watched it: ' + JSON.stringify(watch(e, t)); } catch (ex) { r = 'GEMINI PROBLEM: ' + ex.message; }
-  mail('✅ FMM monitor test', 'Alerts work.\n\nNewest Short: ' + t + '\n' + r);
+  var fb = fbNow();
+  mail('✅ FMM monitor test', 'Alerts work.\n\nNewest Short: ' + t + '\n' + r + '\n\nFacebook views, newest Reels first: ' +
+    (fb ? fb.reels.slice(0, 8).map(function (v) { return v.views; }).join(', ') : 'not saved yet, try again in an hour'), '(test, nothing is wrong)');
 }
