@@ -46,6 +46,29 @@ VOICE = {k: [_A / x for x in v] for k, v in {
 }.items()}
 
 
+# 3 Dec: owner's Flow clips (phone sideways, calm voice, lines checked): the line names the format, so they replace the generic ones
+_F = lambda *n: [_A / "atb_flow" / f"v2_{x}.mp4" for x in n]
+VOICE.update({
+    "statrank": _F("top10_favourite", "top10_surprised", "top10_respect"),
+    "rank10": _F("top10_favourite", "top10_surprised", "top10_respect"),
+    "choose": _F("choose_fast", "choose_hard"),
+    "guess": _F("guess_fans", "guess_who"),
+    "attacks": _F("attack_trio", "attack_destroy"),
+    "legends": _F("attack_trio"),
+    "backfour": _F("build_four", "build_cheap"),
+    "frontthree": _F("build_three", "build_cheap"),
+    "xi": _F("build_cheap"),
+    "shardguide": _F("shards_save", "shards_price"),
+    "shardcost": _F("shards_price", "shards_save"),
+    "code": _F("code_new", "code_free"),
+    "teaser": _F("teaser_hint"),
+    "atb_meme": _F("meme_ea_again"),
+    "oldcards": _F("old_then", "old_2018"),
+    "family": _F("family_like"),
+    "stopgame": _F("stop_bet", "stop_pause", "stop_toofast", "stop_tries", "stop_blink", "stop_99percent"),
+})
+
+
 def voiced(kind):
     """A voiced ATB clip whose line fits this post type (least recently used); default lines otherwise."""
     items = [c for c in VOICE.get(kind or "", VOICE["default"]) if c.exists()] or [c for c in VOICE["default"] if c.exists()]
@@ -116,4 +139,5 @@ if __name__ == "__main__":
     assert badge("x") == badge("x"), "deterministic badge"
     im = add_badge(Image.new("RGB", (1080, 1350), (10, 10, 10)), "test")
     assert im.size == (1080, 1350) and im.getpixel((1080 - 22 - 75, 1350 - 78 - 75)) != (10, 10, 10)
+    assert all(c.exists() for v in VOICE.values() for c in v if c.parent.name == "atb_flow"), "missing Flow clip"
     print(len(BADGES), "badges,", len(CLIPS), "clips: ok")
