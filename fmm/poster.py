@@ -185,7 +185,12 @@ def ig_container(data):
     """Create a media container with the collab invite: try 5, then 3 (older API limit), then none.
     A bad/ineligible username never blocks the post."""
     try:
-        extra = collab_data()
+        recent = [e for e in json.loads(LOG.read_text(encoding="utf-8"))[-8:] if e.get("facebook") and e.get("kind") != "long"] \
+            if LOG.exists() else []
+        # 2 Dec watchdog: the last 2 posts reached FB but not IG -> post plain (no collab) until IG works again
+        extra = {} if len(recent) >= 2 and not any(e.get("instagram") for e in recent[-2:]) else collab_data()
+        if not extra and recent[-2:] and not any(e.get("instagram") for e in recent[-2:]):
+            print("IG watchdog: last 2 posts missed Instagram -> posting without collab")
     except Exception as ex:  # 2 Dec: a collab bug blocked every IG post for 4 days -> collabs never block a post
         print("collab pick failed, posting without collab:", str(ex)[:150])
         extra = {}
