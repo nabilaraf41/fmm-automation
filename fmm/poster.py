@@ -374,16 +374,9 @@ def with_cta(caption):
 def fb_caption(caption):
     """3 Dec: Facebook demotes "Comment X and I'll..." (comment bait) and repeated text: its Reels were at 0-7 views.
     Reel text = hook + hashtags, no keyword line. Instagram keeps the line and the DMs."""
-    parts = [p for p in caption.split("
-
-") if p.strip() and CTA not in p]
-    tags = [p for p in parts[-1:] if p.lstrip().startswith("#")]
-    body = parts[:-1] if tags else parts
-    return "
-
-".join(body[:1] + tags) if len(body) > 1 else "
-
-".join(parts)
+    parts = [p for p in caption.split("\n\n") if p.strip() and CTA not in p]
+    tags = [p for p in parts[-1:] if len(parts) > 1 and p.lstrip().startswith("#")]
+    return "\n\n".join(parts[:1] + tags)
 
 
 def cta_comment(done):
@@ -444,9 +437,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
     done, errors = {}, {}
     steps = []
     if where in ("fb", "both"):
-        steps.append(("facebook", lambda: fb_photo(media, caption.replace("
-
-" + CTA, "")) if kind == "photo" else fb_reel(media, fb_caption(caption))))
+        steps.append(("facebook", lambda: fb_photo(media, caption.replace("\n\n" + CTA, "")) if kind == "photo" else fb_reel(media, fb_caption(caption))))
     if where in ("ig", "both"):
         steps.append(("instagram", lambda: (ig_photo if kind == "photo" else ig_reel)(media, caption)))
     if kind == "reel" and where == "both":  # Reels also go to YouTube Shorts
