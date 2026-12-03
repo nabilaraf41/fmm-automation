@@ -1088,10 +1088,12 @@ def post():
     car = OUT / "carousel.json"
     if car.exists():  # Monday Budget XI: all 4 images as one swipe post
         files = [OUT / f for f in json.loads(car.read_text(encoding="utf-8"))]
+        clean = files[0].with_name("clean_" + files[0].name)  # the Reel has its own badge: make it from the slide without the follower pill
+        shutil.copy(files[0], clean)
         print("posted", poster.post_carousel(files, caption, m.get("type")))
         try:  # 22 Nov upgrade: carousel on FB + IG, and its first slide as a Reel too (YouTube Shorts + Reels tab)
             from fmm import reel as reelmod
-            r = reelmod.make_reel(files[0], seconds=7 if m.get("type") == "statrank" else 8, kind=m.get("type"))
+            r = reelmod.make_reel(clean, seconds=7 if m.get("type") == "statrank" else 8, kind=m.get("type"))
             print("carousel reel", poster.post("reel", r, caption, "both", m.get("type"), _stamp=False))
         except Exception as ex:
             print("carousel reel skipped:", str(ex)[:150])

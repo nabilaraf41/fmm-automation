@@ -5,7 +5,7 @@ Added once per file (.sub marker), like motion.progress_bar.
 """
 import subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 _COUNTS = {}
 
@@ -65,7 +65,13 @@ def add(media, kind):
     if mark.exists():
         return media
     if kind == "photo":
-        im = Image.open(media).convert("RGBA")
+        src = Image.open(media).convert("RGBA")
+        # 3 Dec: the pill covered "TOP 10 ..." titles. It never moves; the design shrinks below it instead.
+        top = round(84 * src.width / 1080)
+        w = round(src.width * (src.height - top) / src.height)
+        im = src.resize((64, 80)).filter(ImageFilter.GaussianBlur(6)).resize(src.size, Image.LANCZOS)
+        im = Image.blend(im, Image.new("RGBA", im.size, (5, 5, 5, 255)), 0.3)
+        im.paste(src.resize((w, src.height - top), Image.LANCZOS), ((src.width - w) // 2, top))
         im.alpha_composite(overlay(im.size, count("ig"), "FOLLOWERS RIGHT NOW", arrow=False))
         im.convert("RGB").save(media, quality=95)
     else:

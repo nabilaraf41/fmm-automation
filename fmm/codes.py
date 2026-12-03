@@ -7,7 +7,7 @@ and every day makes one "all active codes" roundup post.
 Usage:  python -m fmm.codes            -> output/queue/<date>/...  (state in content/codes_state.json)
         python -m fmm.codes --dry      -> just print what is active / new
 """
-import datetime as dt, html, json, re, sys, urllib.request
+import datetime as dt, html, json, re, sys, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,8 +20,14 @@ REDEEM_SITE = "redeem.fcm.ea.com"
 
 def fetch():
     req = urllib.request.Request(URL, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "ignore")
+    for last in (False, True):  # 3 Dec: one timeout failed the whole run
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "ignore")
+        except OSError:
+            if last:
+                raise
+            time.sleep(20)
 
 
 def parse_active(page):
