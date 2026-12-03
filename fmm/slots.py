@@ -216,6 +216,8 @@ def pick(kind, fresh, db, state):
             return "legends", list(fresh.values()), pool
         if slot_now() == "1700" and force is None and weekday in (2, 5):  # 30 Nov RADAR: "Can you guess him?" 515k -> 14 s Reel
             force = "guess"  # goes through the rotation below as a one-turn swap
+        elif slot_now() == "1700" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
+            return "vs", list(fresh.values()), pool
         elif slot_now() == "1700":  # owner: daily "Choose 1" at 17:00
             return "choose", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday == 4:  # owner 16 Nov: Fri = Shard Guide carousel
@@ -445,6 +447,14 @@ def build(slot):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    if ctype == "vs":
+        try:
+            from fmm import vs
+            media, caption, a, b = vs.build(OUT)
+            return finish(slot, kind, "vs", media, caption, [a, b], state)
+        except Exception as ex:  # never an empty slot
+            print("vs failed, Choose 1 instead:", str(ex)[:150])
+            ctype = "choose"
     if ctype in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10", "choose", "statrank", "goat", "statxi", "shardguide", "attacks", "backfour", "legends", "frontthree"):
         media, caption = build_extra(ctype, players, pool, fresh, state)
         ctype = state.pop("_fallback", ctype)  # a fallback post is logged/labelled as its real type
