@@ -254,3 +254,8 @@ never auto-cut full matches. Meanwhile the free slots run the card formats (Top 
   clip = 7.5 s before the score change -> 0.5 s after (8 s), zoomed in, card + minute shown, title "<NAME> <OVR> GOAL".
   Jobs in fmm/goalreel.py (g1_, g2_ ...), posted by the cloud: max ONE gameplay Reel per day.
 - Next ideas: "<Name> scores again" sequel posts (brace), weekly "Best goal of the week? 1/2/3" vote from 3 clips.
+
+## RADAR 3 Dec (views vs channel median)
+- "Choose the best cards" (MSHA SL, 6 s) 1.39M, 137x; "My reaction every EA logic part 5" (23 s) 1.09M, 94x; "Ronaldo vs Haaland Part 9" (iStephan, 12 s) 1.3M, 14x; "Can you guess him?" (14 s) 522K, 577 comments.
+- Patterns: 6 s choose-one loops; numbered VS series with the two biggest names; EA-logic reaction series.
+- Facebook Reels: no "Comment X" line, no repeated caption (fb_caption).
