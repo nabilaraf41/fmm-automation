@@ -588,6 +588,22 @@ def stop_others(target, players):
     return out[:36]
 
 
+def winner(log, min_views=10000):
+    """Best stop game posted 3-14 days ago with min_views+ on YouTube, never reposted yet."""
+    from fmm import youtube
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
+    a, b = [(now - dt.timedelta(days=d)).strftime("%Y-%m-%d") for d in (14, 3)]
+    again = {e.get("stop_id") for e in log if e.get("stop") == "again"}
+    c = {e["youtube"]: e for e in log if e.get("stop_id") and e.get("youtube") and a <= e.get("at", "") < b
+         and e["stop_id"] not in again}
+    if not c:
+        return None
+    ids = list(c)[-50:]
+    st = youtube.service().videos().list(id=",".join(ids), part="statistics").execute()["items"]
+    best = max(st, key=lambda v: int(v["statistics"].get("viewCount", 0)), default=None)
+    return c[best["id"]] if best and int(best["statistics"].get("viewCount", 0)) >= min_views else None
+
+
 def stop_target(players, famous_only=False):
     """Owner 26 Nov: every new 122-124 card of the week first (each once, across the 21:00 Reel and the YouTube
     extras), then the famous list in his order. -> (player with "card", "new" | "famous")."""
@@ -610,6 +626,11 @@ def stop_target(players, famous_only=False):
             p = dict(byid.get(r["stop_id"]) or {"id": r["stop_id"], "name": name, "ovr": int(ovr)})
             p["card"] = str(path)
             return p, "redo"
+    if famous_only:  # owner 4 Dec (4M YouTube views in 30 days): a stop game that passed 10K goes out once more
+        w = winner(log)
+        if w and (renderz.CARDS / f"{w['stop_id']}.png").exists():
+            ovr, name = w["stop_name"].split(" ", 1)
+            return {"id": w["stop_id"], "name": name, "ovr": int(ovr), "card": str(renderz.CARDS / f"{w['stop_id']}.png")}, "again"
     new = sorted((p for p in players if 122 <= (p.get("ovr") or 0) <= 124 and (p.get("added") or "") >= week_ago
                   and str(p["id"]) not in used and f"{p['ovr']} {p['name']}" not in used_names),
                  key=lambda p: -(p.get("ovr") or 0))

@@ -42,8 +42,12 @@ def post_due(now):
             "scenes": [{"scene": "stopgame", "target": name, "target_card": target["card"], "cards": others}]}
     media = motion.render_reel(reel, OUT)
     say = slots.SAY.get(target["name"], target["name"])
-    caption = (f"Can you stop on {say} {target['ovr']}? 🤔\n\nPause on him and comment how many tries it took 👇\n\n"
-               "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
+    if kind_ == "again":  # repost of a winner: a new title, never the same one twice
+        caption = (f"Can you stop on {say} {target['ovr']}? Most people fail 😤\n\nComment how many tries it took 👇\n\n"
+                   "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
+    else:
+        caption = (f"Can you stop on {say} {target['ovr']}? 🤔\n\nPause on him and comment how many tries it took 👇\n\n"
+                   "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
     stop = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}
     if kind_ == "redo":  # owner 2 Dec: the missed / wrong-cover stop games go out again on every platform
         return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
