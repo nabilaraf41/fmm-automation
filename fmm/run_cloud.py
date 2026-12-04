@@ -31,6 +31,26 @@ def due_slot(now, done):
     return None
 
 
+def save_daily_views():
+    """content/daily_views.json {BDT date: {ig, fb, fb_day, yt_total}}; YouTube today = yt_total minus yesterday's."""
+    import requests
+    from fmm import youtube
+    t = dt.datetime.now(BDT)
+    mid = int(dt.datetime.combine(t.date(), dt.time(), BDT).timestamp())
+    g, k = "https://graph.facebook.com/v21.0/", poster.E["META_PAGE_TOKEN"]
+    ig = requests.get(g + poster.E["IG_USER_ID"] + "/insights", timeout=30, params={"metric": "views", "period": "day",
+        "metric_type": "total_value", "since": mid, "until": int(t.timestamp()), "access_token": k}).json()
+    fb = requests.get(g + poster.E["META_PAGE_ID"] + "/insights", timeout=30, params={"metric": "page_media_view", "period": "day",
+        "since": int(t.timestamp()) - 2 * 86400, "until": int(t.timestamp()), "access_token": k}).json()
+    fbv = [v for d in fb["data"] for v in d["values"]][-2]  # last full Facebook day (it ends 14:00 BDT)
+    yt = youtube.service().channels().list(mine=True, part="statistics").execute()["items"][0]["statistics"]
+    p = slots.ROOT / "content" / "daily_views.json"
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    d[t.date().isoformat()] = {"ig": ig["data"][0]["total_value"]["value"], "fb": fbv["value"], "fb_day": fbv["end_time"][:10],
+                               "yt_total": int(yt["viewCount"]), "at": t.strftime("%H:%M")}
+    p.write_text(json.dumps(dict(sorted(d.items())[-15:]), indent=1), encoding="utf-8")
+
+
 def may_post_extra(t, log, done):
     """Extras: 10:00-21:29 BDT, 40+ min after the last post and 40+ min before the next slot."""
     if not (10, 0) <= (t.hour, t.minute) < (21, 30):
@@ -214,6 +234,10 @@ if __name__ == "__main__":
             {"at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "reels": reels}, indent=1), encoding="utf-8")
     except Exception as ex:
         print("fb views skipped:", str(ex).split("access_token")[0][:150])
+    try:  # 4 Dec: today's views (BDT day) for the nightly MONITOR.gs email
+        save_daily_views()
+    except Exception as ex:
+        print("daily views skipped:", str(ex).split("access_token")[0][:150])
     try:  # Tuesday night: weekly growth report + more of what works
         from fmm import growth
         growth.run()
