@@ -680,7 +680,26 @@ SAY = {"Cahill": "Tim Cahill", "Davies": "Alphonso Davies", "Laudrup": "Michael 
 # Trial Reel hooks for photo formats (non-followers only); the weekly report compares them with the main first line
 TRIALS = True  # owner 4 Dec: back on (Omar method): a 2nd hook to non-followers only; Tuesday report picks the winning hook style
 PHOTO_HOOKS = {"statrank": ["Most people get number 1 wrong 👀", "Number 1 surprised me 😳", "Is your favourite on this list? 🤔"],
-               "xi": ["This XI costs less than you think 🤑", "Budget team that actually wins 💰", "No gems needed for this XI 😮"]}
+               "xi": ["This XI costs less than you think 🤑", "Budget team that actually wins 💰", "No gems needed for this XI 😮"],
+               "vs": ["The stats decide this one 📊", "One stat changes everything 😳", "Closer than you think 🤯"],
+               "choose": ["Only one makes your team 🤔", "This pick is harder than it looks 😬", "Most people pick the wrong one 👀"]}
+
+
+def post_trial(reel_file, caption, ctype):
+    """4 Dec (Omar method): same Reel as an Instagram Trial Reel (non-followers only) with another first line.
+    The Tuesday report compares hooks. A failure never touches the main post."""
+    alt = PHOTO_HOOKS.get(ctype)
+    if not (TRIALS and alt and reel_file and "\n" in caption):
+        return
+    try:
+        from fmm import poster
+        from fmm.captions import polish
+        t = polish(alt[dt.date.today().toordinal() % len(alt)] + "\n\n" + caption.split("\n", 1)[1].lstrip())
+        poster.log({"kind": "reel", "file": str(reel_file), "type": f"{ctype}_trial", "hook": t.splitlines()[0],
+                    "instagram": poster.ig_reel(reel_file, t, trial=True)})
+        print("trial reel posted:", t.splitlines()[0])
+    except Exception as ex:
+        print("trial reel skipped:", str(ex)[:150])
 
 
 def next_pair(latest, state, pool=()):
@@ -1105,6 +1124,7 @@ def post():
             from fmm import reel as reelmod
             r = reelmod.make_reel(clean, seconds=7 if m.get("type") == "statrank" else 8, kind=m.get("type"))
             print("carousel reel", poster.post("reel", r, caption, "both", m.get("type"), _stamp=False))
+            post_trial(r, caption, m.get("type"))
         except Exception as ex:
             print("carousel reel skipped:", str(ex)[:150])
         return
@@ -1113,19 +1133,10 @@ def post():
                       extra={**({"hook_style": hk["main"]} if "main" in hk else {}),
                              **{k: m[k] for k in ("stop", "stop_id", "stop_name") if k in m}} or None)
     print("posted", res)
-    alt = PHOTO_HOOKS.get(m.get("type"))
-    if TRIALS and kind == "photo" and alt and res.get("reel_file"):  # owner idea 5 (11 Nov): hook test on Top 10 / Cheap XI too
-        try:
-            from fmm.captions import polish
-            day = dt.date.today().toordinal()
-            t = polish(alt[day % len(alt)] + "\n\n" + caption.split("\n", 1)[1].lstrip())
-            poster.log({"kind": "reel", "file": res["reel_file"], "type": f"{m.get('type')}_trial", "hook": t.splitlines()[0],
-                        "instagram": poster.ig_reel(res["reel_file"], t, trial=True)})
-            print("trial reel posted:", t.splitlines()[0])
-        except Exception as ex:
-            print("trial reel skipped:", str(ex)[:150])
-    # owner (10 Nov): review stats photo dropped (under 100 views each); review Reels post alone
     trial = OUT / "trial_caption.txt"
+    if not (kind == "reel" and trial.exists()):  # review Reels have their own hook test below
+        post_trial(res.get("reel_file") or (OUT / m["media"] if kind == "reel" else None), caption, m.get("type"))
+    # owner (10 Nov): review stats photo dropped (under 100 views each); review Reels post alone
     if TRIALS and kind == "reel" and trial.exists():  # hook test; a failure here never affects the main post
         try:
             from fmm.captions import polish

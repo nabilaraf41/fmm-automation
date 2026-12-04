@@ -176,6 +176,13 @@ if __name__ == "__main__":
             print("goal reel posted:", g)
     except Exception as ex:
         print("goal reel skipped:", str(ex)[:150])
+    try:  # owner's "ATB Meme" (content/atb_meme.json queue): one a day from 15:00 BDT, photo + Reel
+        from fmm import atbmeme
+        m = atbmeme.post_due() if extra_ok() else None
+        if m:
+            print("atb meme posted:", m)
+    except Exception as ex:
+        print("atb meme skipped:", str(ex)[:150])
     try:  # 22 Nov: 2 extra YouTube-only stop-game Shorts a day (10:00 + 15:00) for the 10M Shorts views goal
         from fmm import ytextra
         y = ytextra.post_due(now) if quiet() else None
@@ -197,13 +204,6 @@ if __name__ == "__main__":
             print("old card battle posted:", oc)
     except Exception as ex:
         print("old card battle skipped:", str(ex)[:150])
-    try:  # owner's "ATB Meme" (content/atb_meme.json queue): one a day from 15:00 BDT, photo + Reel
-        from fmm import atbmeme
-        m = atbmeme.post_due() if extra_ok() else None
-        if m:
-            print("atb meme posted:", m)
-    except Exception as ex:
-        print("atb meme skipped:", str(ex)[:150])
     try:  # after the extras: it may wait 75 min for its time, and extras must not come out right behind it
         run_slot(now)
     except Exception as ex:
