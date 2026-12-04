@@ -588,7 +588,7 @@ def stop_others(target, players):
     return out[:36]
 
 
-def stop_target(players):
+def stop_target(players, famous_only=False):
     """Owner 26 Nov: every new 122-124 card of the week first (each once, across the 21:00 Reel and the YouTube
     extras), then the famous list in his order. -> (player with "card", "new" | "famous")."""
     from fmm import cardstats, fmf
@@ -613,7 +613,7 @@ def stop_target(players):
     new = sorted((p for p in players if 122 <= (p.get("ovr") or 0) <= 124 and (p.get("added") or "") >= week_ago
                   and str(p["id"]) not in used and f"{p['ovr']} {p['name']}" not in used_names),
                  key=lambda p: -(p.get("ovr") or 0))
-    for p in new:  # 26 Nov: new cards often have no image yet -> build it (RenderZ, else FC Mobile Forum art)
+    for p in ([] if famous_only else new):  # 26 Nov: new cards often have no image yet -> build it (RenderZ, else FC Mobile Forum art)
         p = dict(p)
         try:
             p["card"] = p.get("card") or ensure_card(p, {})
@@ -675,7 +675,12 @@ STOP_GAME_STARS = ("C. Ronaldo", "Messi", "Neymar Jr", "Lamine Yamal", "Vini Jr.
                    "Ronaldinho", "Zidane", "Choudhury", "Chhetri",
                    # + national heroes of the best-paying YouTube countries (owner 23 Nov): USA, Australia, Canada,
                    # England, Germany, Switzerland, Denmark, Netherlands, Norway (Sweden = Zlatan above)
-                   "Pulisic", "Cahill", "Davies", "Kane", "Müller", "Shaqiri", "Laudrup", "Cruyff", "Ødegaard")
+                   "Pulisic", "Cahill", "Davies", "Kane", "Müller", "Shaqiri", "Laudrup", "Cruyff", "Ødegaard",
+                   # owner 4 Dec: the world's most famous players (all have confirmed cards; checked 4 Dec)
+                   "Mbappé", "Bellingham", "Salah", "De Bruyne", "Modrić", "Pelé", "Maradona", "Beckham", "Henry", "Kaká",
+                   "Ronaldo", "Maldini", "Iniesta", "Xavi", "Pirlo", "Totti", "Buffon", "Rooney", "Gerrard", "Drogba",
+                   "Pedri", "Saka", "Musiala", "Griezmann", "Kvaratskhelia", "Palmer", "Foden", "Rodri", "Valverde",
+                   "Osimhen", "Eto'o", "Beckenbauer", "Raúl", "Casillas", "Lampard", "Shevchenko")
 SAY = {"Cahill": "Tim Cahill", "Davies": "Alphonso Davies", "Laudrup": "Michael Laudrup", "Choudhury": "Hamza Choudhury", "Chhetri": "Sunil Chhetri", "Ibrahimović": "Zlatan", "C. Ronaldo": "Ronaldo", "Ronaldo": "R9 Ronaldo", "Neymar Jr": "Neymar", "Vini Jr.": "Vinicius", "Lamine Yamal": "Yamal"}
 # Trial Reel hooks for photo formats (non-followers only); the weekly report compares them with the main first line
 TRIALS = True  # owner 4 Dec: back on (Omar method): a 2nd hook to non-followers only; Tuesday report picks the winning hook style
