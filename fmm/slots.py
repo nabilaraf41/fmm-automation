@@ -678,7 +678,7 @@ STOP_GAME_STARS = ("C. Ronaldo", "Messi", "Neymar Jr", "Lamine Yamal", "Vini Jr.
                    "Pulisic", "Cahill", "Davies", "Kane", "Müller", "Shaqiri", "Laudrup", "Cruyff", "Ødegaard")
 SAY = {"Cahill": "Tim Cahill", "Davies": "Alphonso Davies", "Laudrup": "Michael Laudrup", "Choudhury": "Hamza Choudhury", "Chhetri": "Sunil Chhetri", "Ibrahimović": "Zlatan", "C. Ronaldo": "Ronaldo", "Ronaldo": "R9 Ronaldo", "Neymar Jr": "Neymar", "Vini Jr.": "Vinicius", "Lamine Yamal": "Yamal"}
 # Trial Reel hooks for photo formats (non-followers only); the weekly report compares them with the main first line
-TRIALS = False  # owner 22 Nov: trial copy Reels off (scored 1,800-2,400, below the main posts)
+TRIALS = True  # owner 4 Dec: back on (Omar method): a 2nd hook to non-followers only; Tuesday report picks the winning hook style
 PHOTO_HOOKS = {"statrank": ["Most people get number 1 wrong 👀", "Number 1 surprised me 😳", "Is your favourite on this list? 🤔"],
                "xi": ["This XI costs less than you think 🤑", "Budget team that actually wins 💰", "No gems needed for this XI 😮"]}
 
