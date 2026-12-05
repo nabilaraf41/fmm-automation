@@ -96,6 +96,9 @@ def logo_small(frame):
 def headline(frame, s, y, size=96, color=WHITE, glow=BLUE, t=1.0):
     """Headline that slides up + fades in over t in [0,1]."""
     im = text_layer(s.upper(), title_font(size), color, 3, BLACK, glow)
+    while im.width > RW - 60 and size > 40:  # 5 Dec: "117 HAMZA CHOUDHURY" ran off both edges
+        size -= 6
+        im = text_layer(s.upper(), title_font(size), color, 3, BLACK, glow)
     paste_center(frame, im, RW / 2, y + (1 - ease_out(t)) * 60, alpha=clamp(t * 1.5))
 
 

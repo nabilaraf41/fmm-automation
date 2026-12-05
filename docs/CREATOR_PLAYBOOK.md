@@ -259,3 +259,11 @@ never auto-cut full matches. Meanwhile the free slots run the card formats (Top 
 - "Choose the best cards" (MSHA SL, 6 s) 1.39M, 137x; "My reaction every EA logic part 5" (23 s) 1.09M, 94x; "Ronaldo vs Haaland Part 9" (iStephan, 12 s) 1.3M, 14x; "Can you guess him?" (14 s) 522K, 577 comments.
 - Patterns: 6 s choose-one loops; numbered VS series with the two biggest names; EA-logic reaction series.
 - Facebook Reels: no "Comment X" line, no repeated caption (fb_caption).
+
+## After posting (kawseralimunna tips, adapted 5 Dec)
+- Post and ghost: no likes/replies/Story share from our side in the first 2 h (the cloud already does nothing after posting).
+- No edits in the first 24 h (caption, cover, YouTube collaborators): an edit makes the platform re-review the post.
+  CYCLE only adds YouTube collaborators to Shorts older than 24 h.
+- After 2 h, reply only to comments that can start a thread (questions, debates), skip "nice".
+- Judge by average watch time, not views: under 3 s = weak hook, 6 s+ = winner (repost / Story share then).
+- Never delete flops: keep them as data for the growth report.

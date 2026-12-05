@@ -10,7 +10,7 @@ list names) and show its tables + extras (codes, Drive clips, leaks queued in co
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
 **Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
-`Shortcuts: Go · BU · CHK · STATS · IG · YT · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
+`Shortcuts: Go · BU · CHK · STATS · IG · YT · CYCLE · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
 
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
@@ -31,6 +31,11 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   never copy. Save to docs/CREATOR_PLAYBOOK.md if the owner likes them.
 - **"IG"** = Instagram collab partners: `collabs.refresh` (reads every post's invite status), then a table per partner:
   accepted / pending / accept %, held or not-visible; say who to drop, keep or message.
+- **"CYCLE"** = every 3 days (owner 5 Dec): partner sheet "FMM Collab Partners" in ligadobd Google Drive
+  (docs.google.com/spreadsheets/d/1hQYDU3mF9Er5R77TGN5xJSbJ7lT57vSrWrkj03OYBdw). `collabs.refresh` + YT Studio
+  collaborator statuses -> update Invites/Accepted/Accept %; re-invite everyone on 1-2 Shorts 1-4 days old (never under 24 h: edits restart the review; max 10 each),
+  email from ligadobd, IG DMs max ~10-15/day (IG stops opening new chats after that). Never log out of anything.
+  Goal: find the Jacob-level partners (high accept % + views) and drop the ones that never accept.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
 New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).

@@ -33,3 +33,5 @@
 - [Flow recipe](fmm-flow-recipe.md) — Omni 1.1 720p 12 credits, real-photo portrait, one-shot prompt; 38 clips waiting to be wired
 - [FB 0 views](fmm-fb-dev-mode.md) — Meta app likely in Development mode; owner must switch Live; FB collab API exists
 - [Keep long videos](fmm-keep-long-videos.md) — owner keeps daily long YT uploads; never suggest cutting
+- [Never the boss's Gmail](fmm-no-boss-gmail.md) — shawonrealtor Gmail is the boss's; never use it for FMM
+- [Browser logins](fmm-browser-logins.md) — stay logged in to IG/YT Studio/ligadobd Gmail in built-in browser; never log out
