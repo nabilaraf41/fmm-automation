@@ -504,7 +504,7 @@ def build(slot):
         from fmm import cardstats, fmf
 
         target, kind_ = stop_target(list(pool) + list(players))  # all new cards of the week, not only the top 24
-        state["_stop"] = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}  # logged with the post -> new vs famous report
+        state["_stop"] = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {SAY.get(target['name'], target['name'])}"}  # logged with the post -> new vs famous report
 
         others = stop_others(target, list(pool) + list(players))  # owner 30 Nov: famous cards, never empty
         name = f"{target['ovr']} {SAY.get(target['name'], target['name']).upper()}"
@@ -512,7 +512,7 @@ def build(slot):
                 "cover": {"subject": target["card"], "text": "CAN YOU\nSTOP ON HIM?", "sub": name, "color": "gold"},
                 "scenes": [{"scene": "stopgame", "target": name, "target_card": target["card"], "cards": others}]}
         media = motion.render_reel(reel, OUT)
-        caption = (f"Can you stop on {target['ovr']} {target['name']}? 🤔\n\nPause the video on him and screenshot it 📸\n"
+        caption = (f"Can you stop on {target['ovr']} {SAY.get(target['name'], target['name'])}? 🤔\n\nPause the video on him and screenshot it 📸\n"
                    "Comment how many tries it took 👇\n\n#FCMobile #FIFAMobile #EAFC #FMM")
     elif ctype == "countdown":
         reel = {"id": "slot", "cover": {"subject": players[0]["card"], "text": f"TOP {min(7, len(players))}\nNEW CARDS",
