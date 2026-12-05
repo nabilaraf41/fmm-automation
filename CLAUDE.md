@@ -31,11 +31,17 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   never copy. Save to docs/CREATOR_PLAYBOOK.md if the owner likes them.
 - **"IG"** = Instagram collab partners: `collabs.refresh` (reads every post's invite status), then a table per partner:
   accepted / pending / accept %, held or not-visible; say who to drop, keep or message.
-- **"CYCLE"** = every 3 days (owner 5 Dec): partner sheet "FMM Collab Partners" in ligadobd Google Drive
-  (docs.google.com/spreadsheets/d/1hQYDU3mF9Er5R77TGN5xJSbJ7lT57vSrWrkj03OYBdw). `collabs.refresh` + YT Studio
-  collaborator statuses -> update Invites/Accepted/Accept %; re-invite everyone on 1-2 Shorts 1-4 days old (never under 24 h: edits restart the review; max 10 each),
-  email from ligadobd, IG DMs max ~10-15/day (IG stops opening new chats after that). Never log out of anything.
-  Goal: find the Jacob-level partners (high accept % + views) and drop the ones that never accept.
+- **"CYCLE"** = the WHOLE collab job in one go, no questions (owner 5 Dec; every 3 days). Sheet "FMM Collab Partners"
+  in ligadobd Drive (docs.google.com/spreadsheets/d/1hQYDU3mF9Er5R77TGN5xJSbJ7lT57vSrWrkj03OYBdw). In order:
+  1. Read: ligadobd inbox (replies, yes/no, bounces), IG DM inbox + `collabs.refresh` statuses, YT Studio collaborator
+     status of every Short we invited on. Facebook: only own Pages possible (API refuses others, 5 Dec).
+  2. Anyone who said yes but is not "Active": make sure they are invited on a Short (add in Studio if missing) and
+     reply in their thread with their accept link studio.youtube.com/channel/<ID>/collaboration/UCsM21u8fqgx6btOk7v06d0A.
+  3. Re-invite every still-pending / new partner on Shorts 1-4 days old (never under 24 h: edits restart the review;
+     max 10 per Short), email the ones with an address (subject "YouTube collab invite from FC Mobile Mania (FMM)"),
+     IG DMs max ~10-15/day (IG stops opening new chats after that). Skip people who said no.
+  4. Update the sheet (Invites/Accepted/Accept %/Status), drop 0% after 3 cycles, report one short table.
+  Never log out of anything; if a login is gone, ask the owner to sign in (never type passwords).
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
 New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).
