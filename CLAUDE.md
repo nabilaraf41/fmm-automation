@@ -10,7 +10,7 @@ list names) and show its tables + extras (codes, Drive clips, leaks queued in co
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
 **Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
-`Shortcuts: Go · BU · CHK · STATS · IG · YT · CYCLE · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
+`Shortcuts: Go · BU · CHK · STATS · IG · YT · CYCLE · SPON · RADAR · SAVE`, adding a 2-3 word hint for the one that fits next.
 
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
@@ -42,6 +42,10 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
      IG DMs max ~10-15/day (IG stops opening new chats after that). Skip people who said no.
   4. Update the sheet (Invites/Accepted/Accept %/Status), drop 0% after 3 cycles, report one short table.
   Never log out of anything; if a login is gone, ask the owner to sign in (never type passwords).
+- **"SPON"** = sponsor job (6 Dec): check replies from the 18 shops pitched on 5 Dec (list: docs/history/sponsors_50.md) in
+  ligadobd Gmail, IG DMs (@fc_fmm) and the FMM Facebook Page inbox (FB messages always go out AS THE PAGE, owner checked).
+  Reply to each: yes / promo code -> confirm, ask shop name + code + link, schedule their free Reel; question -> answer;
+  no -> thank and stop. Price after the free post: 1,000 Tk/post, 3 for 2,500 Tk. Report a short table.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
 New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).
