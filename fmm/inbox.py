@@ -211,6 +211,9 @@ def post_long():
     return vid
 
 
+REDO_IG = {"1TGQrniPnm5jje8kOyIfZEdUY_D3wex3r"}
+
+
 def post_full():
     """Owner 6 Dec: Drive files named 'free …' / 'full …' go out WHOLE, once, with the calm ATB facecam:
     long video (YT + FB) and the same video as a vertical Reel (FB + IG + YT)."""
@@ -218,6 +221,11 @@ def post_full():
     from fmm import facecam, poster, youtube
     st = state()
     done = st.setdefault("full", {})
+    lg = json.loads(poster.LOG.read_text(encoding="utf-8")) if poster.LOG.exists() else []
+    on_ig = any(e.get("type") == "full" and e.get("instagram") for e in lg)
+    for i in REDO_IG:  # 6 Dec: gems Reel missed Instagram (60 fps file); post it there once, until the log shows it
+        if i in done and not on_ig:
+            done[i] = "ig"
     todo = [f for f in videos(drive()) if f["name"].lower().startswith(("free", "full"))
             and done.get(f["id"], "ig") == "ig"]  # "ig" = Reel missed Instagram: post it there only
     if not todo:
