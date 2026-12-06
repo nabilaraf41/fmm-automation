@@ -48,7 +48,9 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   no -> thank and stop. Price after the free post: 1,000 Tk/post, 3 for 2,500 Tk. Report a short table.
 - **"GRP"** = FB group posting (6 Dec): as the FMM PAGE (never the personal id) in the built-in browser, 1 photo post
   (today's codes / best photo) + 1 video post (best Reel of the day) in every group of content/fb_groups.json, 10 groups
-  per post via "Add groups", different caption per batch. Files: upload unpublished to the Page via Graph API, fetch the
+  per post via "Add groups", different caption per batch. NO links ever (kill reach); captions end with a question that
+  pulls comments + "Follow FC Mobile Mania for ...". Each GRP also checks stats per group (approved / pending / declined,
+  reacts + comments on our posts) and adds them to content/fb_groups.json. Files: upload unpublished to the Page via Graph API, fetch the
   fbcdn URL in the page, set the dialog's file input. On/after next_review: count approved/pending per group
   (my_pending_content), leave the weakest, join new ones (never FCMBD/FMBD), update the file.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
