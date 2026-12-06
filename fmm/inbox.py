@@ -211,6 +211,41 @@ def post_long():
     return vid
 
 
+def post_full():
+    """Owner 6 Dec: Drive files named 'free …' / 'full …' go out WHOLE, once, with the calm ATB facecam:
+    long video (YT + FB) and the same video as a vertical Reel (FB + IG + YT)."""
+    import datetime as dt, subprocess
+    from fmm import facecam, poster, youtube
+    st = state()
+    done = st.setdefault("full", {})
+    todo = [f for f in videos(drive()) if f["name"].lower().startswith(("free", "full")) and f["id"] not in done]
+    if not todo:
+        return None
+    f = todo[0]
+    title = Path(f["name"]).stem.strip()
+    title = title[4:].strip(" -_") if title.lower().startswith("full") else title
+    nl = chr(10)
+    caption = (f"{title[:95]}{nl}{nl}Watch till the end and claim them before they're gone 🔥{nl}"
+               f"🔔 Subscribe for daily FC Mobile codes, free rewards and cards{nl}{nl}"
+               "#FCMobile #FIFAMobile #EAFC #FreeGems #FMM")
+    local = download(f)
+    local = facecam.add(local, local.with_name(local.stem + "_cam.mp4"), ())  # no goals -> calm ATB loops only
+    done[f["id"]] = dt.datetime.now().isoformat(timespec="minutes")  # mark first: never posted twice
+    STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
+    vid = youtube.upload(local, caption, short=False)[0]
+    fb = poster.fb_video(local, caption.replace("Subscribe", "Follow"))
+    poster.log({"kind": "long", "file": str(local), "type": "full", "youtube": vid, "facebook": fb})
+    reel = local.with_name(local.stem + "_reel.mp4")  # whole video centred on a blurred 9:16 background
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(local), "-filter_complex",
+                    "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20[bg];"
+                    "[0:v]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,format=yuv420p",
+                    "-c:v", "libx264", "-crf", "20", "-c:a", "aac", str(reel)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", str(reel), "-frames:v", "1",
+                    str(reel.with_name(reel.stem + "_cover.jpg"))])
+    poster.post("reel", reel, caption, "both", "full")
+    return vid
+
+
 def meme_clip():
     """Download (once) a random meme clip from the Drive folder (files named 'meme ...') -> local path or None."""
     import random
@@ -272,7 +307,7 @@ def next_clip():
     d = drive()
     st = state()
     for f in videos(d):
-        if f["name"].lower().startswith(("meme", "long")) or is_pack(f["name"]) or is_long(f)                 or "h2h" in f["name"].lower():  # memes -> EA Logic, packs -> pack Reels; owner 15 Nov: never Reels of H2H
+        if f["name"].lower().startswith(("meme", "long", "free", "full")) or is_pack(f["name"]) or is_long(f)                 or "h2h" in f["name"].lower():  # memes -> EA Logic, packs -> pack Reels; owner 15 Nov: never Reels of H2H
             continue
         rec = st["files"].setdefault(f["id"], {"name": f["name"], "used": 0, "total": None})
         if rec["total"] is not None and rec["used"] >= rec["total"]:

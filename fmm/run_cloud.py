@@ -128,6 +128,9 @@ if __name__ == "__main__":
         v = inbox.post_long()
         if v:
             print("long video uploaded:", v)
+        v = inbox.post_full()
+        if v:
+            print("full video uploaded:", v)
     except Exception as ex:
         print("long video skipped:", str(ex)[:150])
     def quiet():  # owner 3 Dec: no weird times, no bunches (17:01/17:03/17:05): extras only 10:00-21:29, 40+ min from any other post
