@@ -218,10 +218,12 @@ def post_full():
     from fmm import facecam, poster, youtube
     st = state()
     done = st.setdefault("full", {})
-    todo = [f for f in videos(drive()) if f["name"].lower().startswith(("free", "full")) and f["id"] not in done]
+    todo = [f for f in videos(drive()) if f["name"].lower().startswith(("free", "full"))
+            and done.get(f["id"], "ig") == "ig"]  # "ig" = Reel missed Instagram: post it there only
     if not todo:
         return None
     f = todo[0]
+    ig_only = done.get(f["id"]) == "ig"
     title = Path(f["name"]).stem.strip()
     title = title[4:].strip(" -_") if title.lower().startswith("full") else title
     nl = chr(10)
@@ -232,18 +234,22 @@ def post_full():
     local = facecam.add(local, local.with_name(local.stem + "_cam.mp4"), ())  # no goals -> calm ATB loops only
     done[f["id"]] = dt.datetime.now().isoformat(timespec="minutes")  # mark first: never posted twice
     STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
-    vid = youtube.upload(local, caption, short=False)[0]
-    fb = poster.fb_video(local, caption.replace("Subscribe", "Follow"))
-    poster.log({"kind": "long", "file": str(local), "type": "full", "youtube": vid, "facebook": fb})
+    vid = None
+    if not ig_only:
+        vid = youtube.upload(local, caption, short=False)[0]
+        fb = poster.fb_video(local, caption.replace("Subscribe", "Follow"))
+        poster.log({"kind": "long", "file": str(local), "type": "full", "youtube": vid, "facebook": fb})
     reel = local.with_name(local.stem + "_reel.mp4")  # whole video centred on a blurred 9:16 background
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(local), "-filter_complex",
                     "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20[bg];"
-                    "[0:v]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,format=yuv420p",
-                    "-c:v", "libx264", "-crf", "20", "-c:a", "aac", str(reel)], check=True)
+                    "[0:v]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,fps=30,format=yuv420p",
+                    # IG rejected the 60 fps / ~20 Mbps version (6 Dec, ProcessingFailedError): 30 fps, capped bitrate
+                    "-c:v", "libx264", "-profile:v", "high", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", str(reel)], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", str(reel), "-frames:v", "1",
                     str(reel.with_name(reel.stem + "_cover.jpg"))])
-    poster.post("reel", reel, caption, "both", "full")
-    return vid
+    poster.post("reel", reel, caption, "ig" if ig_only else "both", "full")
+    return vid or "ig"
 
 
 def meme_clip():
