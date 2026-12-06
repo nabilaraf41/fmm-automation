@@ -39,7 +39,7 @@ def parse_active(page):
     block = page[start:end]
     out = []
     for box in re.split(r'class="[^"]*codeBox[^"]*"', block)[1:]:
-        code = re.search(r"redeemCode=([A-Za-z0-9]+)", box)
+        code = re.search(r"redeemCode=([A-Za-z0-9-]+)", box)
         reward = re.search(r'codeReward[^"]*">([^<]+)<', box)
         date = re.search(r'codeDate[^"]*">([^<]+)<', box)
         if code:
@@ -93,6 +93,11 @@ def run(dry=False):
     today = dt.date.today().isoformat()
     day_dir = QUEUE / today
     made = []
+    if len(new) > 2:  # owner 6 Dec: 7 codes at once = 14 posts (11 YT uploads); many codes -> the one list post below
+        for c in new:
+            state["seen"][c["code"]] = {"first_seen": today, **c}
+        state["roundups"] = [d for d in state["roundups"] if d != today]
+        new = []
     for c in new:
         card = pick_card(c["reward"])
         post = {"id": f"code_{c['code']}", "type": "code", "title": "New Code!!", "subtitle": c["reward"],

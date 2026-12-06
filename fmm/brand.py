@@ -472,7 +472,7 @@ def post_codes_list(p):
            stroke_width=3, stroke_fill=(5, 5, 5))
     d.text((W // 2, 345), p.get("date", __import__("datetime").date.today().strftime("%d %B %Y")).upper(),
            font=label_font(36), fill=GRAY, anchor="ma")
-    codes = p["codes"][:6]
+    codes = p["codes"][:9]  # 6 Dec: 9 active codes at once; rows shrink to fit
     row = min(220, 760 // max(1, len(codes)))
     y = 440 + (760 - row * len(codes)) // 2  # center the list in the free space
     for cd in codes:
