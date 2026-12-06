@@ -626,6 +626,11 @@ def stop_target(players, famous_only=False):
             p = dict(byid.get(r["stop_id"]) or {"id": r["stop_id"], "name": name, "ovr": int(ovr)})
             p["card"] = str(path)
             return p, "redo"
+    if famous_only and not any(e.get("stop_name", "").endswith(" Ronaldinho") and e.get("at", "") >= week_ago.replace("T", " ")
+                               for e in log):  # owner 6 Dec: Ronaldinho = our best Short -> once a week, a fresh render
+        ron = max((c for c in cardstats.load(max_age_days=30) if c["name"] == "Ronaldinho"), key=lambda c: c["ovr"], default=None)
+        if ron and (renderz.CARDS / f"{ron['id']}.png").exists():
+            return {**ron, "card": str(renderz.CARDS / f"{ron['id']}.png")}, "famous"
     if famous_only:  # owner 4 Dec (4M YouTube views in 30 days): a stop game that passed 10K goes out once more
         w = winner(log)
         if w and (renderz.CARDS / f"{w['stop_id']}.png").exists():

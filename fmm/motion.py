@@ -17,7 +17,7 @@ Scenes:
   tierlist   players drop into S/A/B/C rows                           {title, tiers:{S:[cards],A:[...]}}
   outro      FMM logo + Follow button flips to Following              {}
 """
-import json, math, subprocess, sys
+import json, math, subprocess, sys, time
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -477,7 +477,7 @@ def sc_stopgame(s):
     if len(others) < 30:  # owner 30 Nov: Zlatan Reel flashed only him -> fill with other real card images
         import random
         pool = [str(p) for p in (Path(__file__).resolve().parent.parent / "assets" / "cards" / "rz").glob("*.png") if str(p) != target and str(p) not in others]
-        others += random.Random(target).sample(pool, min(40 - len(others), len(pool)))
+        others += random.Random(target + str(time.time() // 86400)).sample(pool, min(40 - len(others), len(pool)))
     seq = [others[i % len(others)] if others else None for i in range(n)]
     # 3 Dec: YouTube's Shorts frame moves (1.5/5.5/7.1 s, then 1.2/4.9/7.4 s), so timing can never be the fix:
     # the named card is ALWAYS big on the left, cards flash on the right -> every possible frame shows him.

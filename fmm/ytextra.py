@@ -16,7 +16,7 @@ def post_due(now):
     log = json.loads(poster.LOG.read_text(encoding="utf-8")) if poster.LOG.exists() else []
     today = now.strftime("%Y-%m-%d")
     done_today = sum(1 for e in log if e.get("at", "")[:10] == today and e.get("at", "")[11:13] < "21"
-                     and (e.get("type") == "yt_stopgame" or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
+                     and (e.get("type") in ("yt_stopgame", "stopgame") or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
     due = sum(1 for h in HOURS if now.hour >= h)
     if done_today >= due or now.hour >= 22:
         return None
@@ -49,8 +49,8 @@ def post_due(now):
         caption = (f"Can you stop on {say} {target['ovr']}? 🤔\n\nPause on him and comment how many tries it took 👇\n\n"
                    "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
     stop = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}
-    if kind_ == "redo":  # owner 2 Dec: the missed / wrong-cover stop games go out again on every platform
-        return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
+    if kind_ == "redo" or done_today >= 1:  # owner 6 Dec: 2nd stop game a day (15:00) goes everywhere, not YouTube only
+        return poster.post("reel", media, caption, "both", "stopgame", extra=stop)  # (also redo: missed stop games, 2 Dec)
     vid = youtube.upload(media, caption)[0]
     try:
         youtube.add_to_playlist(vid, "stopgame")
