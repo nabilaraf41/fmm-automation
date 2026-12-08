@@ -163,6 +163,17 @@
    "photo": "Top 10 CAM by shooting (4 slides)",
    "video": "Free 14K gems, landscape",
    "groups": 33
+  },
+  "2026-12-08": {
+   "photo": "pick-one 124 ST Rooney/Totti/Henry (react vote)",
+   "photo_groups": "all 45 (4 batches of host+9 + princessmaharaqueenofdubai alone)",
+   "video": "Kane stop-on-124 Reel",
+   "video_groups": [
+    "5916184738491385",
+    "3142191439438400",
+    "mahamudfc"
+   ],
+   "note": "FB has no Add groups for videos; max 9 groups per batch"
   }
  },
  "pending_join": [
@@ -227,5 +238,9 @@
    },
    "reacts": "almost none: 1 like in own FMM group; own-group reach 5-11 per post"
   }
+ },
+ "position_plan": {
+  "2026-12-09": "RW",
+  "2026-12-10": "LW"
  }
 }
