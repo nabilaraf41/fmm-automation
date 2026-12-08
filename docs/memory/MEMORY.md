@@ -37,4 +37,4 @@
 - [Browser logins](fmm-browser-logins.md) — stay logged in to IG/YT Studio/ligadobd Gmail in built-in browser; never log out
 - [Money goal](fmm-money-goal.md) — YPP in 60 days + $100 FB; real numbers 267k/10M qualified, honest plan
 - [FB groups](fmm-fb-groups.md) — 40 groups, GRP daily photo+video, weekly swap 13 Dec, never FCMBD/FMBD
-- [GRP per group](fmm-grp-per-group.md) — visit each group: check last post status, post photo + video, next
+- [GRP batches](fmm-grp-per-group.md) — photo host + 9 via Add groups; videos cannot batch, best groups only

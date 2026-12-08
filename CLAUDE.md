@@ -47,9 +47,9 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   Reply to each: yes / promo code -> confirm, ask shop name + code + link, schedule their free Reel; question -> answer;
   no -> thank and stop. Price after the free post: 1,000 Tk/post, 3 for 2,500 Tk. Report a short table.
 - **"GRP"** = FB group posting (6 Dec): as the FMM PAGE (never the personal id) in the built-in browser, 1 photo post
-  (today's codes / best photo) + 1 video post (best Reel of the day) in every group of content/fb_groups.json, GROUP BY
-  GROUP (owner 7 Dec): open a group, first check our previous posts there (approved / pending / declined, reacts,
-  comments), then post the photo + the video, then the next group; no "Add groups" batches. Vary captions. NO links ever (kill reach); captions end with a question that
+  (today's codes / best photo) + 1 video post (best Reel of the day) in every group of content/fb_groups.json, IN BATCHES
+  (owner 8 Dec, saves time/credit): photo = host group + ~9 via "Add groups" (reload page if 2 composers appear);
+  FB does NOT open "Add groups" for videos, so the video goes alone to the best groups only. Stats from my_posted_content. Vary captions. NO links ever (kill reach); captions end with a question that
   pulls comments + "Follow FC Mobile Mania for ...". Each GRP also checks stats per group (approved / pending / declined,
   reacts + comments on our posts) and adds them to content/fb_groups.json. Files: upload unpublished to the Page via Graph API, fetch the
   fbcdn URL in the page, set the dialog's file input. On/after next_review: count approved/pending per group
