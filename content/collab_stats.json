@@ -10,11 +10,11 @@
   ],
   "photo:other": [
    7,
-   9
+   10
   ],
   "reel:other": [
    8,
-   10
+   11
   ],
   "photo:statrank": [
    3,
@@ -22,7 +22,7 @@
   ],
   "reel:statrank": [
    15,
-   17
+   18
   ],
   "reel:pack": [
    5,
@@ -74,7 +74,7 @@
   ],
   "carousel:statrank": [
    10,
-   15
+   16
   ],
   "photo:legends": [
    0,
@@ -102,15 +102,15 @@
   ],
   "reel:teaser": [
    1,
-   1
+   2
   ],
   "carousel:attacks": [
    2,
    2
   ],
   "reel:stopgame": [
-   9,
-   10
+   10,
+   11
   ],
   "photo:shardcost": [
    0,
@@ -169,34 +169,46 @@
    1
   ],
   "carousel:frontthree": [
+   1,
+   2
+  ],
+  "reel:vs": [
+   0,
+   1
+  ],
+  "photo:worth": [
+   0,
+   1
+  ],
+  "reel:worth": [
    0,
    1
   ]
  },
  "_status": {
   "theeliteelastico": {
-   "Pending": 36,
-   "Accepted": 131
+   "Pending": 44,
+   "Accepted": 133
   },
   "newcomer_fm": {
-   "Pending": 52,
+   "Pending": 53,
    "Accepted": 6
   },
   "tazeafc": {
    "Accepted": 12,
-   "Pending": 45
+   "Pending": 49
   },
   "hatedsurvivorsfcm": {
    "Accepted": 3,
    "Pending": 24
   },
   "eafc_jacobek08": {
-   "Accepted": 202,
-   "Pending": 6
+   "Accepted": 211,
+   "Pending": 8
   },
   "goat_editv": {
    "Accepted": 98,
-   "Pending": 53
+   "Pending": 61
   },
   "fc_highlightss": {
    "Pending": 13,
@@ -212,26 +224,26 @@
   },
   "delete_fc": {
    "Accepted": 7,
-   "Pending": 29
+   "Pending": 33
   },
   "fcthunder_ea": {
-   "Pending": 35,
+   "Pending": 38,
    "Accepted": 18
   },
   "hamza.dzn_": {
    "Pending": 5
   },
   "elite_fc.710": {
-   "Accepted": 44,
+   "Accepted": 45,
    "Pending": 38
   },
   "elite_fc.02": {
    "Accepted": 71,
-   "Pending": 43
+   "Pending": 49
   },
   "dfx_eafc": {
    "Accepted": 68,
-   "Pending": 23
+   "Pending": 30
   }
  },
  "newcomer_fm": {
@@ -245,7 +257,7 @@
   ],
   "photo:other": [
    2,
-   11
+   12
   ],
   "reel:other": [
    0,
@@ -315,7 +327,7 @@
   ],
   "reel:statrank": [
    1,
-   5
+   6
   ],
   "photo:xi": [
    1,
@@ -382,6 +394,18 @@
    1
   ],
   "reel:family": [
+   0,
+   1
+  ],
+  "carousel:frontthree": [
+   0,
+   1
+  ],
+  "reel:frontthree": [
+   0,
+   1
+  ],
+  "reel:worth": [
    0,
    1
   ]
@@ -458,8 +482,8 @@
    12
   ],
   "reel:statrank": [
-   25,
-   25
+   26,
+   26
   ],
   "reel:clip": [
    9,
@@ -482,12 +506,12 @@
    7
   ],
   "photo:other": [
-   7,
-   7
+   8,
+   8
   ],
   "reel:other": [
-   7,
-   7
+   8,
+   8
   ],
   "photo:xi": [
    3,
@@ -510,8 +534,8 @@
    3
   ],
   "carousel:statrank": [
-   17,
-   17
+   18,
+   18
   ],
   "photo:legends": [
    1,
@@ -530,8 +554,8 @@
    4
   ],
   "reel:stopgame": [
-   20,
-   20
+   21,
+   21
   ],
   "photo:statxi": [
    1,
@@ -546,8 +570,8 @@
    1
   ],
   "reel:teaser": [
-   1,
-   1
+   2,
+   2
   ],
   "carousel:attacks": [
    3,
@@ -586,8 +610,8 @@
    2
   ],
   "reel:vs": [
-   1,
-   1
+   2,
+   2
   ],
   "photo:rank10": [
    0,
@@ -622,11 +646,19 @@
    1
   ],
   "carousel:frontthree": [
+   1,
+   2
+  ],
+  "reel:frontthree": [
+   2,
+   2
+  ],
+  "photo:worth": [
    0,
    1
   ],
-  "reel:frontthree": [
-   1,
+  "reel:worth": [
+   0,
    1
   ]
  },
@@ -637,7 +669,7 @@
   ],
   "reel:statrank": [
    14,
-   18
+   19
   ],
   "reel:xi": [
    5,
@@ -673,7 +705,7 @@
   ],
   "photo:other": [
    2,
-   4
+   5
   ],
   "reel:other": [
    3,
@@ -705,11 +737,11 @@
   ],
   "carousel:statrank": [
    4,
-   10
+   11
   ],
   "reel:stopgame": [
    6,
-   14
+   15
   ],
   "reel:backfour": [
    1,
@@ -780,6 +812,18 @@
    1
   ],
   "carousel:frontthree": [
+   0,
+   2
+  ],
+  "reel:frontthree": [
+   0,
+   1
+  ],
+  "photo:worth": [
+   0,
+   1
+  ],
+  "reel:worth": [
    0,
    1
   ]
@@ -945,7 +989,7 @@
   ],
   "reel:stopgame": [
    0,
-   1
+   2
   ],
   "reel:oldcards": [
    0,
@@ -965,7 +1009,7 @@
   ],
   "reel:other": [
    0,
-   1
+   2
   ],
   "reel:gem": [
    0,
@@ -976,6 +1020,14 @@
    1
   ],
   "reel:frontthree": [
+   0,
+   1
+  ],
+  "photo:other": [
+   0,
+   1
+  ],
+  "reel:vs": [
    0,
    1
   ]
@@ -1039,7 +1091,7 @@
   ],
   "reel:other": [
    0,
-   2
+   3
   ],
   "reel:stopgame": [
    3,
@@ -1082,6 +1134,14 @@
    1
   ],
   "reel:frontthree": [
+   0,
+   1
+  ],
+  "reel:teaser": [
+   0,
+   1
+  ],
+  "reel:vs": [
    0,
    1
   ]
@@ -1190,8 +1250,8 @@
    1
   ],
   "reel:teaser": [
-   1,
-   1
+   2,
+   2
   ],
   "carousel:attacks": [
    0,
@@ -1249,7 +1309,7 @@
   ],
   "reel:statrank": [
    12,
-   18
+   19
   ],
   "reel:backfour": [
    3,
@@ -1257,7 +1317,7 @@
   ],
   "reel:stopgame": [
    12,
-   20
+   21
   ],
   "photo:teaser": [
    1,
@@ -1273,7 +1333,7 @@
   ],
   "carousel:statrank": [
    6,
-   9
+   10
   ],
   "carousel:backfour": [
    2,
@@ -1329,7 +1389,7 @@
   ],
   "reel:vs": [
    1,
-   1
+   2
   ],
   "photo:rank10": [
    0,
@@ -1373,6 +1433,10 @@
   ],
   "reel:frontthree": [
    0,
+   2
+  ],
+  "photo:worth": [
+   0,
    1
   ]
  },
@@ -1403,7 +1467,7 @@
   ],
   "reel:teaser": [
    1,
-   1
+   2
   ],
   "reel:stopgame": [
    13,
@@ -1427,7 +1491,7 @@
   ],
   "carousel:statrank": [
    4,
-   8
+   9
   ],
   "carousel:attacks": [
    0,
@@ -1491,7 +1555,7 @@
   ],
   "reel:other": [
    3,
-   3
+   4
   ],
   "reel:legends": [
    1,
@@ -1511,12 +1575,20 @@
   ],
   "carousel:frontthree": [
    1,
-   1
+   2
   ],
   "reel:frontthree": [
    1,
+   2
+  ],
+  "photo:worth": [
+   0,
+   1
+  ],
+  "reel:worth": [
+   0,
    1
   ]
  },
- "_updated": 1796666521.1736693
+ "_updated": 1796739330.3423238
 }
