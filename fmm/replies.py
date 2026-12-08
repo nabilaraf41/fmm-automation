@@ -16,13 +16,14 @@ PER_POST = 2
 IG_REPLIES = True  # token has instagram_manage_comments (checked 10 Nov 2026)
 DAYS = 3
 
-QUESTION = ["Good question! {short}", "{short} Hope that helps 🙌", "{short} Let us know how it goes!"]
-THANKS = ["Thanks a lot! More coming every day 🔥", "Appreciate it! Glad you liked it 🙌",
-          "Thank you! Stay tuned, more cards and codes daily ⚡", "Thanks bro! 🔥"]
-OPINION = ["Fair take! What would you pick instead?", "Interesting pick 👀 Who's in your starting XI?",
-           "Respect the opinion! We'll keep testing and update you.", "Could be! Drop your squad, we're curious 👇"]
-CODE_Q = "Redeem it at redeem.fcm.ea.com before it expires ⏳"
-PACK_Q = "No guarantee, it's just what we're testing 🙏 Try the same time daily and tell us!"
+# owner 9 Dec: shorter replies that always end with a question, so people reply again
+QUESTION = ["{short} Got it?", "{short} Which card you going for?", "{short} Worked for you?"]
+THANKS = ["Thanks bro 🔥 Who's your best card?", "Appreciate it 🙌 What should we cover next?",
+          "Thank you! Who do you want in the next one?", "Glad you liked it 🔥 Rate it 1-10?"]
+OPINION = ["Fair take! Who would you pick instead?", "Interesting 👀 What's your OVR?",
+           "Respect! Who's your striker right now?", "Could be! Better than your main card?"]
+CODE_Q = "Redeem at redeem.fcm.ea.com ⏳"
+PACK_Q = "No guarantee, just what we test 🙏"
 
 
 def clean(t):
@@ -47,7 +48,7 @@ def reply_for(text, rnd):
         elif "pack" in t or "trick" in t:
             short = PACK_Q
         else:
-            short = "Check our latest posts, we cover it there."
+            short = "We cover it in our posts 👀"
         return rnd.choice(QUESTION).format(short=short)
     if re.search(r"\b(thanks|thank|nice|great|love|best|good|awesome|op|fire)\b", t):
         return rnd.choice(THANKS)
