@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "content" / "clips_state.json"
 CACHE = ROOT / "output" / "inbox"
 FOLDER = "FMM Clips"
-FOLDER_ID = "1vNTd0SHdx9RnC4tuvKIQL26Z7WgKWD_E"  # your clips folder (used before the name lookup)
+FOLDER_ID = "1amLGKSejdhgow-oMh0a-Dhru8ZbHKaMW"  # your clips folder (used before the name lookup)
 TITLES = [("free kick", "FREE KICK GOAL!!"), ("freekick", "FREE KICK GOAL!!"), ("skill", "INSANE SKILL!!"),
           ("save", "WHAT A SAVE!!"), ("bicycle", "BICYCLE KICK!!"), ("header", "WHAT A HEADER!!"),
           ("long", "LONG SHOT GOAL!!"), ("comeback", "CRAZY COMEBACK!!")]

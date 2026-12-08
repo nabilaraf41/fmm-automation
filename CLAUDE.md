@@ -95,7 +95,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
   (Google OAuth: youtube.upload, youtube.readonly, drive.readonly; app "FMM Automation" published).
 
 ## Slot logic (`fmm/slots.py`)
-1. Owner's clips first: Google Drive folder id 1vNTd0SHdx9RnC4tuvKIQL26Z7WgKWD_E (`fmm.inbox` → `fmm.clips`:
+1. Owner's clips first: Google Drive folder id 1amLGKSejdhgow-oMh0a-Dhru8ZbHKaMW (`fmm.inbox` → `fmm.clips`:
    loud-moment highlights, vertical layout, punch-in, slow-mo replay, sfx, cover). ~1 Reel per 75 s of footage.
    The scorer's card comes from the file name (e.g. "kane free kick.mp4" → Kane's best confirmed card) and is shown
    in the Reel and as the cover subject (`inbox.scorer_card`).

@@ -200,6 +200,13 @@ if __name__ == "__main__":
             print("family concept posted:", fm)
     except Exception as ex:
         print("family concept skipped:", str(ex)[:150])
+    try:  # owner 9 Dec: green-screen meme Reel with a card, 20:00 BDT daily (Thursday = box reveal of the new card)
+        from fmm import greenscreen
+        gs = greenscreen.post_due(now) if quiet() else None
+        if gs:
+            print("green screen posted:", gs)
+    except Exception as ex:
+        print("green screen skipped:", str(ex)[:150])
     try:  # owner 2 Dec: old FIFA Mobile card battles (made on the PC), own slot Wed 20:30
         from fmm import oldcards
         oc = oldcards.post_due(now) if quiet() else None
