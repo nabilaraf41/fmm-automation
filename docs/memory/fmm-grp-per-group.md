@@ -9,3 +9,5 @@ Owner 8 Dec 2026 (replaces 7 Dec group-by-group rule): one-by-one is too slow an
 
 **Why:** saves time and credit.
 **How to apply:** check stats per group from /groups/<id>/my_posted_content separately; see [[fmm-fb-groups]].
+
+GRP pick-one photo position plan (owner 8 Dec): 8 Dec ST (Rooney/Totti/Henry), 9 Dec RW, 10 Dec LW. Same position, latest cards (max 2-3 weeks old), react-vote layout.
