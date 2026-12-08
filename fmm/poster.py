@@ -256,6 +256,18 @@ def no_night():
         raise RuntimeError("night (00:00-05:59 BDT): not posting")
 
 
+FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "choose"}  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
+FB_MAX_DAY = 3  # -> only the winning Reel types, max 3 a day (long videos post through their own path)
+
+
+def fb_ok(kind, ctype):
+    if kind != "reel" or ctype not in FB_TYPES:
+        return False
+    today = time.strftime("%Y-%m-%d")
+    log_ = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
+    return sum(1 for e in log_ if e.get("facebook") and e.get("at", "").startswith(today) and e.get("kind") != "long") < FB_MAX_DAY
+
+
 def post_carousel(paths, caption, ctype=None):
     """Swipe post on Facebook + Instagram; each platform on its own, logged once any succeeds."""
     no_night()
@@ -268,6 +280,8 @@ def post_carousel(paths, caption, ctype=None):
         print("sub badge skipped:", str(ex)[:120])
     done, errors = {}, {}
     for name, fn in (("facebook", fb_carousel), ("instagram", ig_carousel)):
+        if name == "facebook" and not fb_ok("carousel", ctype):
+            continue
         try:
             done[name] = fn([str(p) for p in paths], caption)
         except Exception as ex:
@@ -436,7 +450,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
             print("progress bar skipped:", str(ex)[:120])
     done, errors = {}, {}
     steps = []
-    if where in ("fb", "both"):
+    if where in ("fb", "both") and fb_ok(kind, ctype):
         steps.append(("facebook", lambda: fb_photo(media, caption.replace("\n\n" + CTA, "")) if kind == "photo" else fb_reel(media, fb_caption(caption))))
     if where in ("ig", "both"):
         steps.append(("instagram", lambda: (ig_photo if kind == "photo" else ig_reel)(media, caption)))

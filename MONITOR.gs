@@ -29,8 +29,8 @@ function findProblems(log, now) {
   });
   today.forEach(function (e) {
     if (/_trial$/.test(e.type || '')) return;
-    var need = e.type == 'yt_stopgame' ? ['youtube'] : e.kind == 'reel' ? ['facebook', 'instagram', 'youtube'] :
-               e.kind == 'long' ? ['facebook', 'youtube'] : ['facebook', 'instagram'];
+    var need = e.type == 'yt_stopgame' ? ['youtube'] : e.kind == 'reel' ? ['instagram', 'youtube'] :
+               e.kind == 'long' ? ['facebook', 'youtube'] : ['instagram'];  // 9 Dec: FB gets max 3 Reels a day on purpose
     var miss = need.filter(function (p) { return !e[p]; });
     if (miss.length) out.push({ key: e.at + 'p', text: e.at.slice(11, 16) + ' ' + (e.type || 'code') + ' ' + e.kind + ': NOT on ' + miss.join(' + ') });
     var hr = +e.at.slice(11, 13);
