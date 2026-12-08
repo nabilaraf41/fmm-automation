@@ -135,3 +135,5 @@ Handbook = CLAUDE.md. Memory notes (~/.claude/projects/E--Claude-FMM/memory, bac
 - 2 Dec: IG posted NOTHING 28 Nov-2 Dec. Cause: savestate unioned collab_stats [accepted, invited] lists -> collabs.score crashed -> every IG post failed. Fixed: number lists replaced in merge, score tolerant, collab errors never block a post. CHK must check IG ids in posted.json.
 
 - 2 Dec, must not come back: (1) YouTube's Shorts frame = video frames at 1.47-1.60 / 4.4 / 5.47-5.60 / 7.03-7.20 s (measured: i.ytimg.com/vi/ID/oar1-3.jpg matched to ATB's pose), NOT the cover; stop game shows the named player there + a small card in every frame. (2) Guess answer: state saves union lists, so "done" duplicates -> slots.finish checks by name+date; answer is never a title (youtube.title_and_description guard). (3) A run keeps the code it started with (up to ~1 h): a fix pushed during a run only reaches the next one. Check the run's start time before telling the owner "from the next post".
+
+- 10 Dec: YT collab invites (TazEAFC, ADDON_FCM, delete-fc) still to add on Kn5yf0ahOR8, Lr5BrthVTvM and all 8 Dec Shorts (run "YT").
