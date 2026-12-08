@@ -155,6 +155,12 @@
    "code": "9LGV-NVAG-FBVL-K7F7",
    "reward": "118-121 Rivals Player Item",
    "date": "7th December"
+  },
+  "BUTENOR": {
+   "first_seen": "2026-12-08",
+   "code": "BUTENOR",
+   "reward": "119-120 OVR France Player Pack",
+   "date": "8th December"
   }
  },
  "roundups": [
@@ -195,7 +201,8 @@
   "2026-12-04",
   "2026-12-05",
   "2026-12-06",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-08"
  ],
  "rejected": {
   "RZPROBE": "Forum test entry (\"RZ probe code\"), posted by mistake 22 Nov"
