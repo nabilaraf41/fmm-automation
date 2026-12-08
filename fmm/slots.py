@@ -1100,8 +1100,10 @@ def build_extra(ctype, latest, pool, fresh, state):
         for pos in g[(day // 3) % 3:] + g[:(day // 3) % 3]:  # today's position first, then the rest of the group
             cands = [p for p in pool2 + have if p.get("pos") == pos and (p.get("ovr") or 0) >= 122]
             cands = list({p["name"]: p for p in cands}.values())  # one card per player
-            if len(cands) >= 4:
-                four = random.Random(day).sample(cands, 4)
+            recent = (dt.datetime.now(dt.UTC) - dt.timedelta(days=21)).strftime("%Y-%m-%d")
+            new3 = sorted((p for p in cands if (p.get("added") or "") >= recent), key=lambda p: -(p.get("ovr") or 0))
+            if len(cands) >= 3:  # owner 9 Dec: 3 newest cards (max 3 weeks old) of one position, react to pick
+                four = new3[:3] if len(new3) >= 3 else random.Random(day).sample(cands, 3)
                 for p in four:
                     path = renderz.CARDS / f"{p['id']}.png"
                     if not p.get("card") and not path.exists():
@@ -1111,11 +1113,11 @@ def build_extra(ctype, latest, pool, fresh, state):
                 break
         if not four:
             return render_versus(next_pair(latest, state, pool), fresh)
-        post = {"id": "slot", "type": "choose4", "title": "Choose 1", "subtitle": f"Best {pos} • 122+ OVR",
-                "cards": [p["card"] for p in four]}
-        caption = (f"Choose 1 {pos}: Who's Your Pick? 🤔\n\nWhich {pos} goes in your team? 👇\n\n"
-                   + "\n".join(f"{i}. {p['ovr']} {p['name']}" for i, p in enumerate(four, 1))
-                   + "\n\nComment 1, 2, 3 or 4\n\n" + TAGS)
+        post = {"id": "slot", "type": "pick3", "title": "Pick one", "subtitle": f"{four[0]['ovr']} OVR {pos}",
+                "cards": [p["card"] for p in four]}  # owner 9 Dec: react-to-pick layout (love / wow / haha)
+        caption = (f"Choose 1 {pos}: you can only pick ONE 🤔\n\n"
+                   + "\n".join(f"{e} {p['ovr']} {p['name']}" for e, p in zip(["❤️", "😮", "😆"], four))
+                   + "\n\nReact with your pick and tell me why 👇\n\n" + TAGS)
     elif ctype == "pick3":  # Pick one of 3 cards from the same event (ref: pick_one_react.png)
         used = set(state.get("used_photo", []))
         by_prog = {}
