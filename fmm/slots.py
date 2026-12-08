@@ -626,6 +626,16 @@ def stop_target(players, famous_only=False):
             p = dict(byid.get(r["stop_id"]) or {"id": r["stop_id"], "name": name, "ovr": int(ovr)})
             p["card"] = str(path)
             return p, "redo"
+    # owner 9 Dec: stop games for these names next, in order (featured.json "stop_queue"), each once since queued
+    feat = json.loads((ROOT / "content" / "featured.json").read_text(encoding="utf-8"))
+    sq = feat.get("stop_queue") or {}
+    for name in sq.get("names", []):
+        if any(e.get("stop_name", "").endswith(" " + SAY.get(name, name)) and e.get("at", "") >= sq.get("since", "")
+               for e in log):
+            continue
+        c = max((c for c in cardstats.load(max_age_days=30) if c["name"] == name), key=lambda c: c["ovr"], default=None)
+        if c and (renderz.CARDS / f"{c['id']}.png").exists():
+            return {**c, "card": str(renderz.CARDS / f"{c['id']}.png")}, "famous"
     if famous_only and not any(e.get("stop_name", "").endswith(" Ronaldinho") and e.get("at", "") >= week_ago.replace("T", " ")
                                for e in log):  # owner 6 Dec: Ronaldinho = our best Short -> once a week, a fresh render
         ron = max((c for c in cardstats.load(max_age_days=30) if c["name"] == "Ronaldinho"), key=lambda c: c["ovr"], default=None)
