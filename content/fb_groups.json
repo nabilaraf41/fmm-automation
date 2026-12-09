@@ -1,5 +1,5 @@
 {
- "rule": "Owner 6 Dec: 40 groups (2 own FMM + 38). Post as the FMM Page: 1 photo post + 1 video post a day in every group (shortcut GRP). Every 7 days review approved/pending per group, leave the weakest, swap in new ones. Never join FCMBD / FMBD (owner's rivals). | 7 Dec: 47 groups; post daily until 13 Dec group by group, on 13 Dec leave the worst to get back to 40.",
+ "rule": "Owner 6 Dec: 40 groups (2 own FMM + 38). Post as the FMM Page: 1 photo post + 1 video post a day in every group (shortcut GRP). Every 7 days review approved/pending per group, leave the weakest, swap in new ones. Never join FCMBD / FMBD (owner's rivals). | 7 Dec: 47 groups; post daily until 13 Dec group by group, on 13 Dec leave the worst to get back to 40. | 9 Dec: GRP photo alternates Use/Bench/Sell/Loan and Shard Guide (shard guide = top follower post).",
  "own": [
   "5916184738491385",
   "3142191439438400"
@@ -243,5 +243,9 @@
   "1043021520030813": "2026-12-09 0 approved",
   "eafifamobilevietnam": "2026-12-09 0 approved",
   "httpsfacebook.comgroupsfcsuperfcmobile": "2026-12-09 0 approved"
- }
+ },
+ "photo_rotation": [
+  "ubsl",
+  "shardguide"
+ ]
 }
