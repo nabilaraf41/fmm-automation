@@ -164,6 +164,12 @@ POPULAR = [("DRI", "LW"), ("PAC", "ST"), ("DRI", "CAM"), ("PAC", "RW"), ("SHO", 
            ("SPD", "ALL ST RW LW"), ("LSA", "ALL ST CAM CM"), ("DRI", "ICONS CM CAM CDM"), ("PAC", "ICONS ST RW LW")]
 
 
+def part_no(state, key):  # owner 9 Dec: numbered series -> people follow for the next part
+    n = state.setdefault("series_no", {}).get(key, 0) + 1
+    state["series_no"][key] = n
+    return n
+
+
 def series_today():
     i = (dt.date.today() - SERIES_START).days
     if slot_now() == "0700":
@@ -512,8 +518,8 @@ def build(slot):
                 "cover": {"subject": target["card"], "text": "CAN YOU\nSTOP ON HIM?", "sub": name, "color": "gold"},
                 "scenes": [{"scene": "stopgame", "target": name, "target_card": target["card"], "cards": others}]}
         media = motion.render_reel(reel, OUT)
-        caption = (f"Can you stop on {target['ovr']} {SAY.get(target['name'], target['name'])}? 🤔\n\nPause the video on him and screenshot it 📸\n"
-                   "Comment how many tries it took 👇\n\n#FCMobile #FIFAMobile #EAFC #FMM")
+        caption = (f"Can you stop on {target['ovr']} {SAY.get(target['name'], target['name'])}? 🤔 #{part_no(state, 'stopgame')}\n\nPause the video on him and screenshot it 📸\n"
+                   "Comment how many tries it took 👇\nNew one every night at 10 PM 🔔\n\n#FCMobile #FIFAMobile #EAFC #FMM")
     elif ctype == "countdown":
         reel = {"id": "slot", "cover": {"subject": players[0]["card"], "text": f"TOP {min(7, len(players))}\nNEW CARDS",
                                          "sub": f"#1 IS {players[0]['ovr']} OVR!", "color": "gold"},
@@ -975,6 +981,8 @@ def build_extra(ctype, latest, pool, fresh, state):
     elif ctype == "shardguide":  # weekly carousel: MUST CLAIM / WORTH THE SHARDS / WORTH BUT WAIT
         from fmm import shardguide
         files, caption = shardguide.build(pool, fresh, OUT, ensure_card)
+        n = part_no(state, "shardguide")
+        caption = caption.replace("FMM Shard Guide:", f"FMM Shard Guide part {n}:", 1) + f"\n\nPart {n + 1} next Friday at 1 PM 🔔"
         if len(files) < 2:
             state["_fallback"] = "versus"
             return render_versus(next_pair(latest, state, pool), fresh)
