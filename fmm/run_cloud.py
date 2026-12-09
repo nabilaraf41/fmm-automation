@@ -146,7 +146,7 @@ if __name__ == "__main__":
 
     try:  # Tuesday (or Wednesday): EA's teaser of next week's players -> "Guess who's coming?" (the day's extra post)
         from fmm import teaser
-        t = teaser.post_due(now) if extra_ok() else None
+        t = None  # owner 9 Dec: teaser off (92 views, lowest type)
         if t:
             print("teaser posted:", t)
     except Exception as ex:
@@ -181,7 +181,7 @@ if __name__ == "__main__":
         print("goal reel skipped:", str(ex)[:150])
     try:  # owner's "ATB Meme" (content/atb_meme.json queue): one a day from 15:00 BDT, photo + Reel
         from fmm import atbmeme
-        m = atbmeme.post_due() if extra_ok() else None
+        m = None  # owner 9 Dec: ATB meme off (~430 views, 0 follows in 14 days)
         if m:
             print("atb meme posted:", m)
     except Exception as ex:

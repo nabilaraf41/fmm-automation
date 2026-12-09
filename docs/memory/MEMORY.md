@@ -38,3 +38,8 @@
 - [Money goal](fmm-money-goal.md) — YPP in 60 days + $100 FB; real numbers 267k/10M qualified, honest plan
 - [FB groups](fmm-fb-groups.md) — 40 groups, GRP daily photo+video, weekly swap 13 Dec, never FCMBD/FMBD
 - [GRP batches](fmm-grp-per-group.md) — photo host + 9 via Add groups; videos cannot batch, best groups only
+- [Green screen + Drive link](fmm-greenscreen.md) — daily 20:00 green-screen Reel, Thu box reveal; clips folder 1amLGK...
+- [No side-session reports](fmm-no-side-session-reports.md) — never relay other chats' results to owner
+- [GitHub daily](github-daily.md) — GH shortcut: one real commit/day on mini repos; Campus + OSS goal
+- [GitHub Dec plan](github-plan-dec.md) — day-by-day GH tasks 9 Dec-8 Jan; tick rows when done
+- [Time format](fmm-time-format.md) — always 12-hour AM/PM Bangladesh time to owner
