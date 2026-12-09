@@ -29405,6 +29405,1294 @@
    "url": "https://renderz.app/player/30924032",
    "card": "assets/cards/rz/30924032.png",
    "new_since": "2026-12-03"
+  },
+  "30924704": {
+   "id": 30924704,
+   "name": "Cafu",
+   "full_name": "Marcos de Morais",
+   "ovr": 124,
+   "pos": "CDM",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 3,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    2
+   ],
+   "height": 176,
+   "weight": 75,
+   "stats": {
+    "acc": 151,
+    "agg": 148,
+    "agi": 139,
+    "awr": 160,
+    "bac": 152,
+    "bal": 151,
+    "cro": 135,
+    "cur": 125,
+    "dri": 151,
+    "fin": 109,
+    "frk": 117,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 142,
+    "jmp": 140,
+    "lpa": 146,
+    "lsa": 123,
+    "mrk": 155,
+    "pen": 115,
+    "pos": 142,
+    "rea": 148,
+    "ref": 8,
+    "sho": 126,
+    "slt": 156,
+    "spa": 148,
+    "spd": 150,
+    "str": 146,
+    "stt": 155,
+    "vis": 146,
+    "vol": 112,
+    "sta": 92,
+    "total": 3920
+   },
+   "avg": {
+    "avg1": 150,
+    "avg2": 120,
+    "avg3": 142,
+    "avg4": 147,
+    "avg5": 154,
+    "avg6": 145
+   },
+   "playstyles": [
+    "Relentless Stamina",
+    "Stand Tackle Master"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#FFFFFF",
+    "position": "#FFFFFF",
+    "name": "#FFFFFF",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924704",
+   "card": "assets/cards/rz/30924704.png",
+   "new_since": "2026-12-09"
+  },
+  "30924703": {
+   "id": 30924703,
+   "name": "Cafu",
+   "full_name": "Marcos de Morais",
+   "ovr": 124,
+   "pos": "CDM",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 3,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    2
+   ],
+   "height": 176,
+   "weight": 75,
+   "stats": {
+    "acc": 151,
+    "agg": 148,
+    "agi": 139,
+    "awr": 160,
+    "bac": 152,
+    "bal": 151,
+    "cro": 135,
+    "cur": 125,
+    "dri": 151,
+    "fin": 109,
+    "frk": 117,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 142,
+    "jmp": 140,
+    "lpa": 146,
+    "lsa": 123,
+    "mrk": 155,
+    "pen": 115,
+    "pos": 142,
+    "rea": 148,
+    "ref": 8,
+    "sho": 126,
+    "slt": 156,
+    "spa": 148,
+    "spd": 150,
+    "str": 146,
+    "stt": 155,
+    "vis": 146,
+    "vol": 112,
+    "sta": 92,
+    "total": 3920
+   },
+   "avg": {
+    "avg1": 150,
+    "avg2": 120,
+    "avg3": 142,
+    "avg4": 147,
+    "avg5": 154,
+    "avg6": 145
+   },
+   "playstyles": [
+    "Relentless Stamina",
+    "Stand Tackle Master"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#FFFFFF",
+    "position": "#FFFFFF",
+    "name": "#FFFFFF",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924703",
+   "card": "assets/cards/rz/30924703.png",
+   "new_since": "2026-12-09"
+  },
+  "30924702": {
+   "id": 30924702,
+   "name": "Gerrard",
+   "full_name": "Steven Gerrard",
+   "ovr": 124,
+   "pos": "RW",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    0
+   ],
+   "height": 183,
+   "weight": 83,
+   "stats": {
+    "acc": 156,
+    "agg": 144,
+    "agi": 148,
+    "awr": 123,
+    "bac": 160,
+    "bal": 149,
+    "cro": 154,
+    "cur": 144,
+    "dri": 157,
+    "fin": 151,
+    "frk": 136,
+    "gkd": 8,
+    "gkk": 11,
+    "gkp": 12,
+    "han": 11,
+    "hea": 132,
+    "jmp": 126,
+    "lpa": 152,
+    "lsa": 161,
+    "mrk": 123,
+    "pen": 148,
+    "pos": 143,
+    "rea": 158,
+    "ref": 11,
+    "sho": 156,
+    "slt": 120,
+    "spa": 150,
+    "spd": 156,
+    "str": 140,
+    "stt": 136,
+    "vis": 149,
+    "vol": 144,
+    "sta": 87,
+    "total": 4056
+   },
+   "avg": {
+    "avg1": 156,
+    "avg2": 152,
+    "avg3": 149,
+    "avg4": 154,
+    "avg5": 126,
+    "avg6": 137
+   },
+   "playstyles": [
+    "Power Shot",
+    "Speed Dribbler"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#FFFFFF",
+    "position": "#FFFFFF",
+    "name": "#FFFFFF",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924702",
+   "card": "assets/cards/rz/30924702.png",
+   "new_since": "2026-12-09"
+  },
+  "30924701": {
+   "id": 30924701,
+   "name": "Gerrard",
+   "full_name": "Steven Gerrard",
+   "ovr": 124,
+   "pos": "RW",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    0
+   ],
+   "height": 183,
+   "weight": 83,
+   "stats": {
+    "acc": 156,
+    "agg": 144,
+    "agi": 148,
+    "awr": 123,
+    "bac": 160,
+    "bal": 149,
+    "cro": 154,
+    "cur": 144,
+    "dri": 157,
+    "fin": 151,
+    "frk": 136,
+    "gkd": 8,
+    "gkk": 11,
+    "gkp": 12,
+    "han": 11,
+    "hea": 132,
+    "jmp": 126,
+    "lpa": 152,
+    "lsa": 161,
+    "mrk": 123,
+    "pen": 148,
+    "pos": 143,
+    "rea": 158,
+    "ref": 11,
+    "sho": 156,
+    "slt": 120,
+    "spa": 150,
+    "spd": 156,
+    "str": 140,
+    "stt": 136,
+    "vis": 149,
+    "vol": 144,
+    "sta": 87,
+    "total": 4056
+   },
+   "avg": {
+    "avg1": 156,
+    "avg2": 152,
+    "avg3": 149,
+    "avg4": 154,
+    "avg5": 126,
+    "avg6": 137
+   },
+   "playstyles": [
+    "Power Shot",
+    "Speed Dribbler"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#FFFFFF",
+    "position": "#FFFFFF",
+    "name": "#FFFFFF",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924701",
+   "card": "assets/cards/rz/30924701.png",
+   "new_since": "2026-12-09"
+  },
+  "30924122": {
+   "id": 30924122,
+   "name": "Fernando Torres",
+   "full_name": "Fernando José Torres Sanz",
+   "ovr": 124,
+   "pos": "ST",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    0
+   ],
+   "height": 186,
+   "weight": 78,
+   "stats": {
+    "acc": 159,
+    "agg": 145,
+    "agi": 152,
+    "awr": 92,
+    "bac": 154,
+    "bal": 148,
+    "cro": 130,
+    "cur": 152,
+    "dri": 155,
+    "fin": 164,
+    "frk": 128,
+    "gkd": 8,
+    "gkk": 10,
+    "gkp": 9,
+    "han": 15,
+    "hea": 149,
+    "jmp": 150,
+    "lpa": 124,
+    "lsa": 157,
+    "mrk": 96,
+    "pen": 155,
+    "pos": 160,
+    "rea": 155,
+    "ref": 7,
+    "sho": 158,
+    "slt": 88,
+    "spa": 148,
+    "spd": 161,
+    "str": 151,
+    "stt": 106,
+    "vis": 143,
+    "vol": 158,
+    "sta": 84,
+    "total": 3971
+   },
+   "avg": {
+    "avg1": 160,
+    "avg2": 160,
+    "avg3": 138,
+    "avg4": 153,
+    "avg5": 103,
+    "avg6": 148
+   },
+   "playstyles": [
+    "Speed Dribbler",
+    "Clinical Finisher"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36,
+     "posY": 4,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#F9DC5F",
+    "position": "#F9DC5F",
+    "name": "#F9DC5F",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924122",
+   "card": "assets/cards/rz/30924122.png",
+   "new_since": "2026-12-09"
+  },
+  "30924114": {
+   "id": 30924114,
+   "name": "Iniesta",
+   "full_name": "Andrés Iniesta Luján",
+   "ovr": 124,
+   "pos": "CM",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 5,
+   "work_rates": [
+    2,
+    0
+   ],
+   "height": 171,
+   "weight": 68,
+   "stats": {
+    "acc": 155,
+    "agg": 118,
+    "agi": 154,
+    "awr": 133,
+    "bac": 159,
+    "bal": 156,
+    "cro": 156,
+    "cur": 150,
+    "dri": 158,
+    "fin": 145,
+    "frk": 135,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 120,
+    "jmp": 124,
+    "lpa": 162,
+    "lsa": 154,
+    "mrk": 113,
+    "pen": 136,
+    "pos": 144,
+    "rea": 156,
+    "ref": 8,
+    "sho": 146,
+    "slt": 116,
+    "spa": 164,
+    "spd": 152,
+    "str": 124,
+    "stt": 126,
+    "vis": 163,
+    "vol": 146,
+    "sta": 86,
+    "total": 3991
+   },
+   "avg": {
+    "avg1": 153,
+    "avg2": 146,
+    "avg3": 160,
+    "avg4": 156,
+    "avg5": 121,
+    "avg6": 122
+   },
+   "playstyles": [
+    "Tiki Taka"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36,
+     "posY": 4,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#F9DC5F",
+    "position": "#F9DC5F",
+    "name": "#F9DC5F",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924114",
+   "card": "assets/cards/rz/30924114.png",
+   "new_since": "2026-12-09"
+  },
+  "30924113": {
+   "id": 30924113,
+   "name": "Iniesta",
+   "full_name": "Andrés Iniesta Luján",
+   "ovr": 124,
+   "pos": "CM",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 5,
+   "work_rates": [
+    2,
+    0
+   ],
+   "height": 171,
+   "weight": 68,
+   "stats": {
+    "acc": 155,
+    "agg": 118,
+    "agi": 154,
+    "awr": 133,
+    "bac": 159,
+    "bal": 156,
+    "cro": 156,
+    "cur": 150,
+    "dri": 158,
+    "fin": 145,
+    "frk": 135,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 120,
+    "jmp": 124,
+    "lpa": 162,
+    "lsa": 154,
+    "mrk": 113,
+    "pen": 136,
+    "pos": 144,
+    "rea": 156,
+    "ref": 8,
+    "sho": 146,
+    "slt": 116,
+    "spa": 164,
+    "spd": 152,
+    "str": 124,
+    "stt": 126,
+    "vis": 163,
+    "vol": 146,
+    "sta": 86,
+    "total": 3991
+   },
+   "avg": {
+    "avg1": 153,
+    "avg2": 146,
+    "avg3": 160,
+    "avg4": 156,
+    "avg5": 121,
+    "avg6": 122
+   },
+   "playstyles": [
+    "Tiki Taka"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36,
+     "posY": 4,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#F9DC5F",
+    "position": "#F9DC5F",
+    "name": "#F9DC5F",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924113",
+   "card": "assets/cards/rz/30924113.png",
+   "new_since": "2026-12-09"
+  },
+  "30924104": {
+   "id": 30924104,
+   "name": "van Persie",
+   "full_name": "Robin van Persie",
+   "ovr": 124,
+   "pos": "ST",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    1
+   ],
+   "height": 187,
+   "weight": 71,
+   "stats": {
+    "acc": 157,
+    "agg": 122,
+    "agi": 152,
+    "awr": 90,
+    "bac": 154,
+    "bal": 147,
+    "cro": 142,
+    "cur": 150,
+    "dri": 152,
+    "fin": 162,
+    "frk": 146,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 156,
+    "jmp": 142,
+    "lpa": 137,
+    "lsa": 153,
+    "mrk": 78,
+    "pen": 151,
+    "pos": 157,
+    "rea": 155,
+    "ref": 8,
+    "sho": 161,
+    "slt": 78,
+    "spa": 148,
+    "spd": 157,
+    "str": 140,
+    "stt": 98,
+    "vis": 146,
+    "vol": 161,
+    "sta": 77,
+    "total": 3909
+   },
+   "avg": {
+    "avg1": 157,
+    "avg2": 158,
+    "avg3": 144,
+    "avg4": 152,
+    "avg5": 96,
+    "avg6": 135
+   },
+   "playstyles": [
+    "Aerial Defense",
+    "Clinical Finisher"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#0D2050",
+    "position": "#0D2050",
+    "name": "#0D2050",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924104",
+   "card": "assets/cards/rz/30924104.png",
+   "new_since": "2026-12-09"
+  },
+  "30924103": {
+   "id": 30924103,
+   "name": "van Persie",
+   "full_name": "Robin van Persie",
+   "ovr": 124,
+   "pos": "ST",
+   "program": "PROGRAM_ICONS",
+   "weak_foot": 4,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    1
+   ],
+   "height": 187,
+   "weight": 71,
+   "stats": {
+    "acc": 157,
+    "agg": 122,
+    "agi": 152,
+    "awr": 90,
+    "bac": 154,
+    "bal": 147,
+    "cro": 142,
+    "cur": 150,
+    "dri": 152,
+    "fin": 162,
+    "frk": 146,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 156,
+    "jmp": 142,
+    "lpa": 137,
+    "lsa": 153,
+    "mrk": 78,
+    "pen": 151,
+    "pos": 157,
+    "rea": 155,
+    "ref": 8,
+    "sho": 161,
+    "slt": 78,
+    "spa": 148,
+    "spd": 157,
+    "str": 140,
+    "stt": 98,
+    "vis": 146,
+    "vol": 161,
+    "sta": 77,
+    "total": 3909
+   },
+   "avg": {
+    "avg1": 157,
+    "avg2": 158,
+    "avg3": 144,
+    "avg4": 152,
+    "avg5": 96,
+    "avg6": 135
+   },
+   "playstyles": [
+    "Aerial Defense",
+    "Clinical Finisher"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#0D2050",
+    "position": "#0D2050",
+    "name": "#0D2050",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924103",
+   "card": "assets/cards/rz/30924103.png",
+   "new_since": "2026-12-09"
+  },
+  "30924102": {
+   "id": 30924102,
+   "name": "Sneijder",
+   "full_name": "Wesley Sneijder",
+   "ovr": 124,
+   "pos": "CAM",
+   "program": "PROGRAM_HEROS8",
+   "weak_foot": 5,
+   "skill_moves": 4,
+   "work_rates": [
+    2,
+    1
+   ],
+   "height": 171,
+   "weight": 67,
+   "stats": {
+    "acc": 156,
+    "agg": 134,
+    "agi": 155,
+    "awr": 120,
+    "bac": 159,
+    "bal": 159,
+    "cro": 148,
+    "cur": 153,
+    "dri": 156,
+    "fin": 158,
+    "frk": 154,
+    "gkd": 8,
+    "gkk": 8,
+    "gkp": 8,
+    "han": 8,
+    "hea": 130,
+    "jmp": 123,
+    "lpa": 161,
+    "lsa": 162,
+    "mrk": 109,
+    "pen": 147,
+    "pos": 146,
+    "rea": 159,
+    "ref": 8,
+    "sho": 162,
+    "slt": 92,
+    "spa": 155,
+    "spd": 156,
+    "str": 141,
+    "stt": 118,
+    "vis": 161,
+    "vol": 147,
+    "sta": 81,
+    "total": 4042
+   },
+   "avg": {
+    "avg1": 156,
+    "avg2": 156,
+    "avg3": 156,
+    "avg4": 157,
+    "avg5": 112,
+    "avg6": 134
+   },
+   "playstyles": [
+    "Power Shot",
+    "Incisive Through"
+   ],
+   "meta": null,
+   "added": "2026-12-09T14:02:38Z",
+   "layout": {
+    "player": {
+     "sizeX": 256,
+     "sizeY": 256,
+     "posX": 0,
+     "posY": 0
+    },
+    "rating": {
+     "sizeX": 80,
+     "sizeY": 80,
+     "posX": 36.167,
+     "posY": 4.083,
+     "fontSize": 36
+    },
+    "position": {
+     "sizeX": 40,
+     "sizeY": 20,
+     "posX": 56,
+     "posY": 64,
+     "fontSize": 24
+    },
+    "nation": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 82.7,
+     "posY": 188
+    },
+    "club": {
+     "sizeX": 24,
+     "sizeY": 24,
+     "posX": 146.6,
+     "posY": 188
+    },
+    "name": {
+     "sizeX": 0,
+     "sizeY": 0,
+     "posX": 128,
+     "posY": 178,
+     "fontSize": 22
+    },
+    "level": {
+     "sizeX": 64,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 233,
+     "fontSize": 23
+    },
+    "rank": {
+     "sizeX": 32,
+     "sizeY": 32,
+     "posX": 128,
+     "posY": 232
+    }
+   },
+   "colors": {
+    "rating": "#0D2050",
+    "position": "#0D2050",
+    "name": "#0D2050",
+    "level": "#FFFFFF"
+   },
+   "url": "https://renderz.app/player/30924102",
+   "card": "assets/cards/rz/30924102.png",
+   "new_since": "2026-12-09"
   }
  }
 }
