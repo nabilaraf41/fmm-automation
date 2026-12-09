@@ -9,6 +9,7 @@ Runs in the hourly cloud job: python -m fmm.dm
 import json, re, time
 from pathlib import Path
 
+import os
 import requests
 from fmm import poster
 
@@ -40,7 +41,7 @@ def get(path, **params):
 
 def private_reply(comment_id):
     """True = sent (or Meta says it already has one: counts as done)."""
-    r = requests.post(f"https://graph.facebook.com/v21.0/{poster.PAGE}/messages", params={"access_token": poster.TOKEN},
+    r = requests.post(f"https://graph.facebook.com/v21.0/{poster.PAGE}/messages", params={"access_token": os.environ.get("META_DM_TOKEN") or poster.TOKEN},
                       json={"recipient": {"comment_id": comment_id}, "message": {"text": DM}}, timeout=60)
     # done for good: replied already, or the person archived/deleted the chat (retrying spammed 44 errors/run)
     if r.ok or "already has a reply" in r.text or "archived or deleted" in r.text or "does not exist" in r.text:
