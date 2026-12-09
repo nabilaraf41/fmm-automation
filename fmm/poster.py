@@ -257,7 +257,7 @@ def no_night():
 
 
 FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "choose", "greenscreen"}  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
-FB_PHOTOS = {"choose"}  # owner 9 Dec: react-to-pick photos go to FB as photos, on top of the 3 Reels
+FB_PHOTOS = {"choose", "ubsl"}  # owner 9 Dec: react-to-pick photos go to FB as photos, on top of the 3 Reels
 FB_MAX_DAY = 3  #-> only the winning Reel types, max 3 a day (long videos post through their own path)
 
 
@@ -374,7 +374,7 @@ def stamp(media, label):
 CTA = "📩 Comment CODES and I'll DM you every working FC Mobile code"  # owner 9 Dec: word keyword (like BOOTLEG/HIGGSFIELD posts)
 
 
-REEL_ONLY = {"choose", "guess", "family", "oldcards", "versus", "xi", "goal_reel", "shardcost", "teaser", "legends"}  # photo copies got 200-1,300 vs 1,000-7,000 for their Reels (22 + 26 Nov stats)
+REEL_ONLY = {"choose", "ubsl", "guess", "family", "oldcards", "versus", "xi", "goal_reel", "shardcost", "teaser", "legends"}  # photo copies got 200-1,300 vs 1,000-7,000 for their Reels (22 + 26 Nov stats)
 
 
 def with_cta(caption):

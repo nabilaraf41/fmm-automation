@@ -230,7 +230,7 @@ def pick(kind, fresh, db, state):
             return "frontthree", list(fresh.values()), pool  # 24 Nov stats: Best XI by stat got 62 views -> Front Three
         if slot_now() == "1300" and (str(force).startswith("xi") or (force is None and weekday != 1)):  # Budget XI Thu-Mon + Wed full lineup
             return "xi", list(fresh.values()), pool
-        ROT = ["review_post", "rank10", "versus", "pick3", "guess", "rank10", "compare4", "rate", "gem", "worth", "meme"]
+        ROT = ["review_post", "rank10", "versus", "pick3", "guess", "rank10", "compare4", "rate", "gem", "ubsl", "meme"]  # 9 Dec: ubsl replaced "worth" (weakest, 208)
         n = state.get("photo_n", 0)
         state["photo_n"] = n + 1
         ROT = [r for r in ROT if r != state.get("drop")] + [state["boost"]] * 2 if state.get("boost") else             [r for r in ROT if r != state.get("drop")]  # weekly growth loop: more of the best format, none of the worst
@@ -260,7 +260,7 @@ def pick(kind, fresh, db, state):
             return "skip", [], pool
         return ("tierlist" if weekday % 2 else "countdown"), latest[:8], pool
     rot = forced_rot or "versus"
-    if rot in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10"):
+    if rot in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10", "ubsl"):
         return rot, latest, pool
     if rot == "versus":
         return "versus", next_pair(latest, state, pool), pool
@@ -455,7 +455,7 @@ def build(slot):
         except Exception as ex:  # never an empty slot
             print("vs failed, Choose 1 instead:", str(ex)[:150])
             ctype = "choose"
-    if ctype in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10", "choose", "statrank", "goat", "statxi", "shardguide", "attacks", "backfour", "legends", "frontthree"):
+    if ctype in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10", "ubsl", "choose", "statrank", "goat", "statxi", "shardguide", "attacks", "backfour", "legends", "frontthree"):
         media, caption = build_extra(ctype, players, pool, fresh, state)
         ctype = state.pop("_fallback", ctype)  # a fallback post is logged/labelled as its real type
         return finish(slot, kind, ctype, media, caption, players[:1], state)
@@ -1138,6 +1138,19 @@ def build_extra(ctype, latest, pool, fresh, state):
         caption = (f"🎁 You can only pick ONE {ev} card:\n\n❤️ {three[0]['ovr']} {three[0]['name']}\n"
                    f"😮 {three[1]['ovr']} {three[1]['name']}\n😆 {three[2]['ovr']} {three[2]['name']}\n\n"
                    f"Which one and why? 👇\n\n" + TAGS)
+    elif ctype == "ubsl":  # owner 9 Dec: "Use 1 · Bench 1 · Sell 1 · Loan 1", 4 newest cards of one position (2x2)
+        feat = json.loads((ROOT / "content" / "featured.json").read_text(encoding="utf-8"))
+        poss = ["RW", "LW", "ST", "CAM", "CM", "CDM", "CB", "LB", "RB"]
+        pos = feat.get("ubsl_pos", {}).get(dt.date.today().isoformat()) or poss[dt.date.today().toordinal() % len(poss)]
+        four = [p for p in have if p.get("pos") == pos and (p.get("ovr") or 0) >= 118][:4]  # have = newest first
+        if len(four) < 4:
+            four = [p for p in have if (p.get("ovr") or 0) >= 118][:4]
+            pos = "NEW"
+        post = {"id": "slot", "type": "choose4", "plain": True, "title_size": 50, "title": "Use 1 · Bench 1 · Sell 1 · Loan 1",
+                "subtitle": f"Newest {pos} cards", "footer": "COMMENT: USE ___ BENCH ___ SELL ___ LOAN ___",
+                "cards": [p["card"] for p in four]}
+        caption = (f"Use 1, bench 1, sell 1, loan 1 👀 {pos} edition\n\n" + " · ".join(f"{p['name']} {p['ovr']}" for p in four)
+                   + "\n\nComment your 4 answers, who are you SELLING? 👇\n\n" + TAGS)
     else:  # meme
         cand = sorted([p for p in latest if p.get("card") or ensure_card(p, fresh)], key=lambda p: -(p.get("ovr") or 0))
         p = cand[0] if cand else have[0]

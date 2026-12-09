@@ -756,7 +756,7 @@ def post_compare4(p):
 def post_pick3(p):
     """Pick one: 3 tall card panels with a reaction under each (Love / Wow / Haha)."""
     img, d, c = base("event", p.get("background"))
-    d.text((W // 2 + 60, 60), p.get("title", "PICK ONE").upper(), font=font("Anton-Regular.ttf", 84), fill=WHITE,
+    d.text((W // 2 + 60, 60), p.get("title", "PICK ONE").upper(), font=font("Anton-Regular.ttf", p.get("title_size", 84)), fill=WHITE,
            anchor="ma", stroke_width=3, stroke_fill=PURPLE)
     if p.get("subtitle"):
         d.text((W // 2 + 60, 165), p["subtitle"].upper(), font=label_font(34), fill=GOLD, anchor="ma")
@@ -775,28 +775,35 @@ def post_pick3(p):
         d = ImageDraw.Draw(img)
         d.rounded_rectangle((x, 240, x + pw - 1, 240 + ph - 1), 28, outline=GOLD, width=5)
         card = fit_card(cd, pw - 30, 470, GOLD)
-        img.paste(card, (x + (pw - card.width) // 2, 300), card)
+        img.paste(card, (x + (pw - card.width) // 2, 240 + (ph - card.height) // 2 if p.get("plain") else 300), card)
+        if p.get("plain"):  # owner 9 Dec: Use 1 / Bench 1 / Sell 1 post has no reactions under the cards
+            continue
         em = Image.open(EMOJI / f"{reacts[i]}.png").convert("RGBA")
         em = em.resize((150, int(150 * em.height / em.width)), Image.LANCZOS)
         img.paste(em, (x + (pw - em.width) // 2, 240 + ph - em.height - 40), em)
     d = ImageDraw.Draw(img)
-    footer(d, "WHICH ONE ARE YOU PICKING?")
+    footer(d, p.get("footer", "WHICH ONE ARE YOU PICKING?"))
     return img
 
 
 def post_choose4(p):
     """Choose 1: four cards in a 2x2 grid, a big option number on each (ref: RkReddy community poll)."""
     img, d, c = base("event", p.get("background"))
-    d.text((W // 2 + 60, 60), p.get("title", "CHOOSE 1").upper(), font=font("Anton-Regular.ttf", 96), fill=WHITE,
+    d.text((W // 2 + 60, 60), p.get("title", "CHOOSE 1").upper(), font=font("Anton-Regular.ttf", p.get("title_size", 96)), fill=WHITE,
            anchor="ma", stroke_width=3, stroke_fill=PURPLE)
     d.text((W // 2 + 60, 180), p.get("subtitle", "").upper(), font=label_font(34), fill=GOLD, anchor="ma")
     for i, cd in enumerate(p["cards"][:4]):
         x, y = 300 + (i % 2) * 460, 240 + (i // 2) * 460  # bottom-right card stays clear of the ATB badge
-        card = fit_card(cd, 300, 420, GOLD)
+        cw, chh = (300, 420)
+        if p.get("plain"):  # no number badges: bigger cards
+            x, y, cw, chh = 290 + (i % 2) * 500, 250 + (i // 2) * 500, 400, 480
+        card = fit_card(cd, cw, chh, GOLD)
         img.paste(card, (int(x - card.width / 2), y), card)
+        if p.get("plain"):  # owner 9 Dec: Use 1 / Bench 1 / Sell 1 / Loan 1, no numbers
+            continue
         d.ellipse((x - 175, y + 10, x - 105, y + 80), fill=GOLD)
         d.text((x - 140, y + 45), str(i + 1), font=font("Anton-Regular.ttf", 52), fill=(5, 5, 5), anchor="mm")
-    footer(d, "COMMENT 1, 2, 3 OR 4")
+    footer(d, p.get("footer", "COMMENT 1, 2, 3 OR 4"))
     return img
 
 
