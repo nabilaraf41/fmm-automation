@@ -31,3 +31,6 @@ Picked for high average views per Short (their audience sees our Short) and rece
 - c8gMQYWvBx0 (Maradona stop game): StrikasFC, EXP Strike, FC Soham, VEXOR FC, Peak FC
 - z_qU0AAI2qY: Mr flash 45-7, FC vishnu, Epitaxial FC, Leom_Gaming, FC NOVA
 Accept link pattern: studio.youtube.com/channel/<THEIR_ID>/collaboration/UCsM21u8fqgx6btOk7v06d0A (they must get it by message).
+Messaged 9 Dec: email (ligadobd) COSTE FC, MAZ_FC, EXP Strike, VEXOR FC; IG DM GreyFCM (replied: up for more collabs), StrikasFC, FC Soham, Mr flash.
+No contact found on YouTube: Kgames, Thanu FC, David FC, Peak FC, FC vishnu, Epitaxial FC, Leom_Gaming, FC NOVA.
+Owner 9 Dec: outreach text must be polite + persuasive (who we are, what they gain, one click, "means a lot", offer more Shorts).
