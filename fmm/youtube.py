@@ -80,6 +80,11 @@ def add_to_playlist(video_id, ctype):
     return title
 
 
+# owner 11 Dec (Vishy-style ~15 keyword tags on long videos)
+LONG_TAGS = ["fc mobile", "fc mobile 26", "fc mobile gameplay", "fc mobile h2h", "fc mobile tips", "fc mobile best players",
+             "fc mobile challenge", "ea fc mobile", "fifa mobile", "fc mobile funny", "fc mobile best formation"]
+
+
 def title_and_description(caption, short=True):
     """First caption line -> title (max 100 chars, with | FC Mobile), rest -> description."""
     lines = [l for l in caption.strip().splitlines()]
@@ -87,7 +92,9 @@ def title_and_description(caption, short=True):
         lines = [l for l in lines[1:] if l.strip()] + [lines[0]]
         caption = (chr(10) * 2).join(lines)
     title = lines[0].strip()
-    if "fc mobile" not in title.lower() and len(title) <= 40:  # short reaction titles first; the tag only if room
+    if short and "#" not in title:  # owner 11 Dec (creator study: RkReddy, Rizyhel, RIMUTIK): hashtags in the Short title
+        title += " #fcmobile #fc26 #eafc"
+    elif "fc mobile" not in title.lower() and len(title) <= 40:  # short reaction titles first; the tag only if room
         title += " | FC Mobile"
     return title[:100], caption.strip() + ("\n\n#Shorts" if short else "")
 
@@ -108,7 +115,7 @@ def upload(path, caption, privacy="public", short=True, tags=None):
     if short and (lv := latest_long()):  # every Short points to the newest full match (watch hours for YPP)
         desc = desc.replace("\n\n#Shorts", f"\n\nFull match: https://youtu.be/{lv}\n\n#Shorts")
     body = {"snippet": {"title": title, "description": desc, "categoryId": "20",  # Gaming
-                        "tags": (tags or []) + ["FC Mobile", "FC Mobile 26", "EA Sports FC Mobile", "FMM", "FC Mobile Mania"]},
+                        "tags": (tags or []) + ([] if short else LONG_TAGS) + ["FC Mobile", "FC Mobile 26", "EA Sports FC Mobile", "FMM", "FC Mobile Mania"]},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
     req = service().videos().insert(part="snippet,status", body=body,
                                     media_body=MediaFileUpload(str(path), chunksize=-1, resumable=True))

@@ -54,7 +54,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   reacts + comments on our posts) and adds them to content/fb_groups.json. Files: upload unpublished to the Page via Graph API, fetch the
   fbcdn URL in the page, set the dialog's file input. On/after next_review: count approved/pending per group
   (my_pending_content), leave the weakest, join new ones (never FCMBD/FMBD), update the file.
-- **"All"** (owner 11 Dec) = run CHK, STATS, IG, YT, CYCLE, SPON, RADAR, GRP, BU in that order (each as defined here),
+- **"All"** (owner 11 Dec) = run CHK, STATS, IG, RADAR, GRP, BU in that order (owner 11 Dec: YT, CYCLE, SPON left out) (each as defined here),
   then ONE combined report: every section's output together, then "What to change", "What I'll do", "What you do"
   (owner has exams until 17 Dec: keep his part small until then).
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
