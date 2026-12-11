@@ -220,10 +220,10 @@ def pick(kind, fresh, db, state):
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1700" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
             return "legends", list(fresh.values()), pool
-        if slot_now() == "1700" and force is None and weekday in (2, 5):  # 30 Nov RADAR: "Can you guess him?" 515k -> 14 s Reel
-            force = "guess"  # goes through the rotation below as a one-turn swap
-        elif slot_now() == "1700" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
+        if slot_now() == "1700" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
             return "vs", list(fresh.values()), pool
+        if slot_now() == "1700" and force is None and weekday in (2, 5):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess)
+            return "legendvs", list(fresh.values()), pool
         elif slot_now() == "1700":  # owner: daily "Choose 1" at 17:00
             return "choose", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday == 4:  # owner 16 Nov: Fri = Shard Guide carousel
@@ -236,7 +236,7 @@ def pick(kind, fresh, db, state):
             return "frontthree", list(fresh.values()), pool  # 24 Nov stats: Best XI by stat got 62 views -> Front Three
         if slot_now() == "1300" and (str(force).startswith("xi") or (force is None and weekday != 1)):  # Budget XI Thu-Mon + Wed full lineup
             return "xi", list(fresh.values()), pool
-        ROT = ["review_post", "rank10", "versus", "pick3", "guess", "rank10", "compare4", "rate", "gem", "ubsl", "meme"]  # 9 Dec: ubsl replaced "worth" (weakest, 208)
+        ROT = ["review_post", "rank10", "versus", "pick3", "rank10", "compare4", "rate", "gem", "ubsl", "meme"]  # 9 Dec: ubsl replaced "worth" (weakest, 208)
         n = state.get("photo_n", 0)
         state["photo_n"] = n + 1
         ROT = [r for r in ROT if r != state.get("drop")] + [state["boost"]] * 2 if state.get("boost") else             [r for r in ROT if r != state.get("drop")]  # weekly growth loop: more of the best format, none of the worst
@@ -438,7 +438,7 @@ def build(slot):
     _SLOT["v"] = slot
     if slot == "pack" and build_pack():  # manual: slots.yml build with slot "pack"
         return
-    if slot == "2200" and dt.datetime.now().weekday() in (3, 6) and build_pack():  # Thu + Sun: pack opening Reel
+    if False and slot == "2200" and build_pack():  # owner 11 Dec: pack Reels dropped (median 564 views); manual "pack" still works
         return
     if GAMEPLAY_REELS and build_from_inbox(slot):  # owner 19 Nov: gameplay Reels paused (bad quality)
         return
@@ -453,6 +453,14 @@ def build(slot):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    if ctype == "legendvs":
+        try:
+            from fmm import vs
+            media, caption, a, b = vs.build_legend(OUT)
+            return finish(slot, kind, "legendvs", media, caption, [a, b], state)
+        except Exception as ex:  # never an empty slot
+            print("legend vs failed, VS instead:", str(ex)[:150])
+            ctype = "vs"
     if ctype == "vs":
         try:
             from fmm import vs
@@ -642,16 +650,7 @@ def stop_target(players, famous_only=False):
         c = max((c for c in cardstats.load(max_age_days=30) if c["name"] == name), key=lambda c: c["ovr"], default=None)
         if c and (renderz.CARDS / f"{c['id']}.png").exists():
             return {**c, "card": str(renderz.CARDS / f"{c['id']}.png")}, "famous"
-    if famous_only and not any(e.get("stop_name", "").endswith(" Ronaldinho") and e.get("at", "") >= week_ago.replace("T", " ")
-                               for e in log):  # owner 6 Dec: Ronaldinho = our best Short -> once a week, a fresh render
-        ron = max((c for c in cardstats.load(max_age_days=30) if c["name"] == "Ronaldinho"), key=lambda c: c["ovr"], default=None)
-        if ron and (renderz.CARDS / f"{ron['id']}.png").exists():
-            return {**ron, "card": str(renderz.CARDS / f"{ron['id']}.png")}, "famous"
-    if famous_only:  # owner 4 Dec (4M YouTube views in 30 days): a stop game that passed 10K goes out once more
-        w = winner(log)
-        if w and (renderz.CARDS / f"{w['stop_id']}.png").exists():
-            ovr, name = w["stop_name"].split(" ", 1)
-            return {"id": w["stop_id"], "name": name, "ovr": int(ovr), "card": str(renderz.CARDS / f"{w['stop_id']}.png")}, "again"
+    # owner 11 Dec (spike study): repeats killed the stop-game spike (Ronaldinho x6 -> 8 views) -> no weekly Ronaldinho, no winner reposts
     new = sorted((p for p in players if 122 <= (p.get("ovr") or 0) <= 124 and (p.get("added") or "") >= week_ago
                   and str(p["id"]) not in used and f"{p['ovr']} {p['name']}" not in used_names),
                  key=lambda p: -(p.get("ovr") or 0))
@@ -668,9 +667,14 @@ def stop_target(players, famous_only=False):
             p["card"] = f and f["card"]
         if p["card"]:
             return p, "new"
-    n = sum(1 for e in log if e.get("stop") == "famous")
-    name = STOP_GAME_STARS[n % len(STOP_GAME_STARS)]
+    # owner 11 Dec: never the same face twice in 30 days; else the one used longest ago
+    month_ago = (dt.datetime.now() - dt.timedelta(days=30)).strftime("%Y-%m-%d")
     cards = confirmed_only({c["id"]: c for c in cardstats.load(max_age_days=30)})
+    pool_names = list(dict.fromkeys(list(STOP_GAME_STARS) + [c["name"] for c in sorted(cards.values(), key=lambda c: -c["ovr"]) if c["ovr"] >= 121 and c.get("name")]))
+    said = lambda e: e.get("stop_name") or ((e.get("caption") or "")[:60] if "stop on" in (e.get("caption") or "")[:30] else "")
+    last = {n: max((e.get("at", "") for e in log if (SAY.get(n) or n) in said(e) or n in said(e)), default="")
+            for n in pool_names}
+    name = next((n for n in pool_names if last[n] < month_ago), min(pool_names, key=lambda n: last[n]))
     target = max((c for c in cards.values() if c["name"] == name), key=lambda c: c["ovr"], default=None)
     if target is None:  # Choudhury / Chhetri: only on FC Mobile Forum (owner: Forum alone is enough)
         from fmm import shards

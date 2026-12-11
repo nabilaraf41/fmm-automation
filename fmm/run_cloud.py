@@ -209,7 +209,7 @@ if __name__ == "__main__":
         print("green screen skipped:", str(ex)[:150])
     try:  # owner 2 Dec: old FIFA Mobile card battles (made on the PC), own slot Wed 20:30
         from fmm import oldcards
-        oc = oldcards.post_due(now) if quiet() else None
+        oc = None  # owner 11 Dec: old cards dropped (median 760 views, weakest formats)
         if oc:
             print("old card battle posted:", oc)
     except Exception as ex:
@@ -225,7 +225,7 @@ if __name__ == "__main__":
         print("dm skipped:", str(ex)[:150])
     try:  # Sunday "Top 5 of the week" / month-end "Best of" long video from our best Reels (from 20:00 BDT)
         from fmm import recap
-        r = recap.run() if dt.datetime.now(BDT).hour >= 7 else None
+        r = None  # owner 11 Dec: weekly recap dropped (4 views)
         if r:
             print("recap posted:", r)
     except Exception as ex:

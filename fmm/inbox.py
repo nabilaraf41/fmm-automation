@@ -122,9 +122,16 @@ def mark_pack(f):
 LONG_HOUR = 18  # BDT; own data: 21:00 posts score best, so long videos land 3 h before (YouTube needs time to index)
 
 
+def long_titles():
+    """featured.json "long_titles": {"word in the Drive file name": "YouTube title"} (owner 11 Dec)."""
+    return json.loads((ROOT / "content" / "featured.json").read_text(encoding="utf-8")).get("long_titles", {})
+
+
 def is_long(f):
     """'long …' files, or full H2H recordings ('Random H2h', over 100 MB) the owner uploaded before the naming rule."""
     n = f["name"].lower()
+    if any(k in n for k in long_titles()):  # owner 11 Dec: named challenge videos ("maguire" -> "I tried Maguire at ST")
+        return True
     return n.startswith("long") or ("h2h" in n and int(f.get("size") or 0) > 100 * 2**20)
 
 
@@ -164,8 +171,16 @@ def post_long():
         hook = f"{goals} Goals in ONE H2H Game?! 😱"
     else:
         hook = f"{name} 😱"
+    fixed = next((t for k, t in long_titles().items() if k in f["name"].lower()), None)
+    if fixed:  # owner 11 Dec: challenge title like RkReddy ("I tried Maldini at ST and.....")
+        key = next(k for k in long_titles() if k in f["name"].lower())
+        same = [g for g in videos(drive()) if key in g["name"].lower()]
+        k = sum(1 for g in same if done.get(g["id"], "redo") != "redo") + 1
+        hook = fixed if len(same) < 2 else f"{fixed.split(' and')[0]} (Part {k}) 😂"
+        name = fixed
+        thumb_text = fixed.split(" at ")[-1].upper() if " at " in fixed else who or fixed.upper()
     title = f"{hook} - FC Mobile"[:70]  # series number stays in the description, not the title
-    thumb_text = (f"{goals} GOALS?!" if goals >= 2 else who or name).upper()
+    thumb_text = thumb_text if fixed else (f"{goals} GOALS?!" if goals >= 2 else who or name).upper()
     # first 2 lines hook the scroller, then summary, links, then the words people actually search
     caption = (f"{title}{nl}{nl}"
                f"Watch how this one plays out in FC Mobile 26 🔥 Stay till the end.{nl}"
@@ -191,7 +206,10 @@ def post_long():
                          face=thumb.face_for(n))
     except Exception as ex:
         print("long cover skipped:", str(ex)[:100])
-    vid = youtube.upload(local, caption, short=False)[0]
+    who_tag = (fixed.split("tried ")[-1].split(" at")[0].lower() if fixed else "")
+    tags = [f"{who_tag} fc mobile", f"fc mobile {who_tag}", f"{who_tag} at st", "fc mobile challenge",
+            "fc mobile gameplay", "fc mobile funny"] if who_tag else None  # Vishy-style keyword tags (11 Dec study)
+    vid = youtube.upload(local, caption, short=False, tags=tags)[0]
     try:  # owner 16 Nov: full matches go in their playlist (search traffic -> watch hours)
         youtube.add_to_playlist(vid, "long")
     except Exception as ex:

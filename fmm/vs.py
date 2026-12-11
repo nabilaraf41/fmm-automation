@@ -41,3 +41,38 @@ def build(outdir):
     caption = (f"{na} vs {nb} Part {part}: who wins? 🆚🔥\n\n{a['ovr']} {a['pos']} {a['name']} vs {b['ovr']} {b['pos']} {b['name']}, "
                f"five stat rounds.\n\nWho do you want in Part {part + 1}? 👇\n\n{slots.TAGS}")
     return media, caption, a, b
+
+
+# owner 11 Dec (RADAR: "Roberto Carlos names the best full-back ever" 49x, "Buffon picked his favourite GK" 30x):
+# "Best ___ ever?" legend duels, same position, real card stats. Our own question; never a quote from the player.
+LEGENDS = [("Roberto Carlos", "Cafu", "full-back"), ("Maldini", "Beckenbauer", "defender"), ("Buffon", "Yashin", "goalkeeper"),
+           ("Pelé", "Maradona", "player"), ("Zidane", "Ronaldinho", "playmaker"), ("Henry", "Ronaldo", "striker"),
+           ("Pirlo", "Xavi", "midfielder"), ("Puskás", "Eusébio", "finisher"), ("Kaká", "Zico", "number 10"),
+           ("Van Basten", "Shevchenko", "striker"), ("Nesta", "Cannavaro", "centre-back"), ("Gerrard", "Lampard", "midfielder")]
+
+
+def build_legend(outdir):
+    from fmm.poster import LOG
+    log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
+    n = sum(1 for e in log if e.get("type") == "legendvs")
+    cards = list(slots.confirmed_only({c["id"]: c for c in cardstats.load()}).values())
+    for k in range(len(LEGENDS)):
+        x, y, role = LEGENDS[(n + k) % len(LEGENDS)]
+        a, b = best(cards, x), best(cards, y)
+        if a and b:
+            break
+    else:
+        raise RuntimeError("no legend pair with stats")
+    for c in (a, b):
+        path = renderz.CARDS / f"{c['id']}.png"
+        if not path.exists():
+            renderz.CARDS.mkdir(parents=True, exist_ok=True)
+            fmf.build_card({**c, "layout": {}, "colors": {}}).save(path)
+        c["card"] = str(path)
+    na, nb = (slots.SAY.get(c["name"], c["name"]) for c in (a, b))
+    reel = {"id": "slot", "outro": False, "voice": "vs", "scenes": [{"scene": "vs", "part": n + 1, "stats": STATS,
+            "names": (na, nb), "cards": (a["card"], b["card"]), "faces": (a["face"], b["face"])}]}
+    media = motion.render_reel(reel, outdir)
+    caption = (f"{na} or {nb}: best {role} ever? 🐐\n\n{a['ovr']} {a['name']} vs {b['ovr']} {b['name']} in FC Mobile, "
+               f"five stat rounds.\n\nWho is YOUR best {role} ever? 👇\n\n{slots.TAGS}")
+    return media, caption, a, b

@@ -53,6 +53,7 @@ VOICE.update({
     "rank10": _F("top10_favourite", "top10_surprised", "top10_respect"),
     "choose": _F("choose_fast", "choose_hard"),
     "vs": _F("choose_hard"),
+    "legendvs": _F("choose_hard"),
     "guess": _F("guess_fans", "guess_who"),
     "attacks": _F("attack_trio", "attack_destroy"),
     "legends": _F("attack_trio"),
