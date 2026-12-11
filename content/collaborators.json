@@ -42,7 +42,8 @@
   "elite_fc.710",
   "elite_fc.02",
   "dfx_eafc",
-  "addon_fcm"
+  "addon_fcm",
+  "greyfcm"
  ],
  "only": {
   "aftab.fc": [
@@ -63,7 +64,8 @@
   "theeliteelastico": "@theeliteelastico",
   "fcthunder_ea": "@fcthunder_ea",
   "goat_editv": "@goat_editv",
-  "hamza.dzn_": "@HamzaFCM"
+  "hamza.dzn_": "@HamzaFCM",
+  "greyfcm": "@GreyFCM"
  },
  "not_visible": [
   "addon_fcm",
