@@ -10,7 +10,7 @@ list names) and show its tables + extras (codes, Drive clips, leaks queued in co
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
 **Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
-`Shortcuts: Go · All · BU · CHK · STATS · IG · YT · CYCLE · SPON · RADAR · GRP · SAVE`, adding a 2-3 word hint for the one that fits next.
+`Shortcuts: Go · All · BU · CHK · STATS · IG · YT · CYCLE · SPON · RADAR · GRP · GRPS · SAVE`, adding a 2-3 word hint for the one that fits next.
 
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
@@ -50,8 +50,9 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   (today's codes / best photo) + 1 video post (best Reel of the day) in every group of content/fb_groups.json, IN BATCHES
   (owner 8 Dec, saves time/credit): photo = host group + ~9 via "Add groups" (reload page if 2 composers appear);
   FB does NOT open "Add groups" for videos, so the video goes alone to the best groups only. Stats from my_posted_content. Vary captions. NO links ever (kill reach); captions end with a question that
-  pulls comments + "Follow FC Mobile Mania for ...". Each GRP also checks stats per group (approved / pending / declined,
-  reacts + comments on our posts) and adds them to content/fb_groups.json. Files: upload unpublished to the Page via Graph API, fetch the
+  pulls comments + "Follow FC Mobile Mania for ...". Posting only (~10 min); stats are GRPS.
+- **"GRPS"** (owner 11 Dec) = group stats: per group approved / pending / declined + reacts/comments on our posts ->
+  content/fb_groups.json; leave groups that keep rejecting or never approve (0 approved after a week). Files: upload unpublished to the Page via Graph API, fetch the
   fbcdn URL in the page, set the dialog's file input. On/after next_review: count approved/pending per group
   (my_pending_content), leave the weakest, join new ones (never FCMBD/FMBD), update the file.
 - **"All"** (owner 11 Dec) = run CHK, STATS, IG, RADAR, GRP, BU in that order (owner 11 Dec: YT, CYCLE, SPON left out) (each as defined here),
