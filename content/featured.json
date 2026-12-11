@@ -2847,7 +2847,7 @@
  "slot_tries": {
   "2026-11-13-2100": 1
  },
- "reel_n": 36,
+ "reel_n": 35,
  "rank_n": 2,
  "used_pairs": [
   "Kane|Lamine Yamal",
@@ -3236,7 +3236,7 @@
   "2026-12-10": "LW"
  },
  "series_no": {
-  "stopgame": 32,
+  "stopgame": 31,
   "shardguide": 5
  }
 }
