@@ -54,6 +54,8 @@ def top10(pos, confirmed=None):
         prog = program_of(x.get("image"))
         if (not card and prog not in ok_progs) or not (card or {}).get("ovr"):
             continue  # cross-check failed / incomplete: skip
+        if (card or {}).get("pos") and card["pos"].upper() != pos.upper():
+            continue  # 12 Dec: forum's RW list had ST cards (Dembele, Bale) -> card's own position must match
         p = dict(card or {})
         p.update(name=x["name"], pos=x["position"], rank=x["rank"], program=p.get("program") or prog,
                  id=str(x.get("cardId")), render=x.get("image"))

@@ -350,8 +350,10 @@ def stamp(media, label):
     src = Path(media)
     if src.suffix.lower() in (".png", ".jpg", ".jpeg"):
         im = Image.open(src).convert("RGBA")
-        pill = _pill(label, min(im.size))
-        im.alpha_composite(pill, ((im.width - pill.width) // 2, int(im.height * 0.02)))
+        pill = _pill(label, min(im.size) // 2)  # 12 Dec: centre pill covered photo titles -> small, top-left
+        if pill.width > im.width * 0.42:  # left of the sub badge (top-right)
+            pill = pill.resize((int(im.width * 0.42), int(pill.height * im.width * 0.42 / pill.width)))
+        im.alpha_composite(pill, (int(im.width * 0.02), int(im.height * 0.017)))
         out = src.with_name(src.stem + "_day" + src.suffix)
         im.convert("RGB").save(out, quality=95)
         return str(out)
