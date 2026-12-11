@@ -12,9 +12,9 @@ On "GH": do the row for today's date (or the oldest unfinished row), finish it f
 From 11 Dec every GH also adds 1 tip to claude-code-tips and 1 note to til. See [[github-daily]] for rules.
 
 - [x] 9 Dec  agent-rules-sync: core CLI (one RULES.md -> CLAUDE.md, AGENTS.md, GEMINI.md, .cursorrules, copilot-instructions) + tests
-- [ ] 10 Dec agent-rules-sync: README, demo GIF, CI badge, licence, public launch; explainer docx
-- [ ] 11 Dec claude-code-tips (first 10 tips) + til repo launch
-- [ ] 12 Dec agent-rules-sync v0.2: --check mode for CI, publish to PyPI
+- [x] 10 Dec agent-rules-sync: README, demo GIF, CI badge, licence, public launch; explainer docx
+- [x] 11 Dec claude-code-tips (first 10 tips) + til repo launch
+- [x] 12 Dec agent-rules-sync v0.2: publish to PyPI (pip install), Windsurf target (--check already done); ship as Claude Code + Codex plugin (.claude-plugin/.codex-plugin). From now every tool also ships as a plugin.
 - [ ] 13 Dec awesome-claude-skills: collect + verify 30 entries
 - [ ] 14 Dec awesome-claude-skills launch
 - [ ] 15 Dec env-check core
@@ -31,8 +31,8 @@ From 11 Dec every GH also adds 1 tip to claude-code-tips and 1 note to til. See 
 - [ ] 26 Dec vibe-check: scanner
 - [ ] 27 Dec vibe-check: score + report
 - [ ] 28 Dec vibe-check launch
-- [ ] 29 Dec repo-to-quiz core
-- [ ] 30 Dec repo-to-quiz launch
+- [ ] 29 Dec repo-to-game core (was repo-to-quiz): any repo becomes a learning game (levels = files, bosses = functions, quiz from code)
+- [ ] 30 Dec repo-to-game: playable browser demo + plugin + launch
 - [ ] 31 Dec buffer: fixes, posts
 - [ ] 1 Jan  ai-cost-meter: read session logs
 - [ ] 2 Jan  ai-cost-meter: chart
@@ -41,4 +41,4 @@ From 11 Dec every GH also adds 1 tip to claude-code-tips and 1 note to til. See 
 - [ ] 5 Jan  group-project-splitter launch
 - [ ] 6 Jan  ai-pr-reviewer-action core
 - [ ] 7 Jan  ai-pr-reviewer-action launch (Marketplace)
-- [ ] 8 Jan  month review: stars, fixes, next month plan
+- [ ] 8 Jan  month review: stars, fixes, next month plan; Jan plan must include git-quest (learn git by playing in the terminal: conflicts = monsters, stash = backpack)

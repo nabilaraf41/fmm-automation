@@ -32,3 +32,7 @@ Profile fixes pending (bio, profile README, 4 empty descriptions, pin 6): need u
 
 **Why:** aims for Claude Campus ambassador (opens Sep 2027) and Claude for Open Source (5k stars).
 **How to apply:** smallest finished thing per step, README + demo GIF + licence; [[ponytail-ultra]].
+
+- 10 Dec: owner studied project 1. LinkedIn posts start only after 19 Dec 2026 (draft then, never before). Keep "made with Claude/AI" out of repos, commits, docs and posts (no attribution lines, no mentions); tools FOR Claude Code may still name Claude as their target.
+
+- In the GitHub chat, "BU" = show this month's GitHub plan (github-plan-dec.md) as a table with done ticks, NOT the FMM weekplan.
