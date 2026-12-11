@@ -10,7 +10,7 @@ list names) and show its tables + extras (codes, Drive clips, leaks queued in co
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
 **Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
-`Shortcuts: Go · BU · CHK · STATS · IG · YT · CYCLE · SPON · RADAR · GRP · SAVE`, adding a 2-3 word hint for the one that fits next.
+`Shortcuts: Go · All · BU · CHK · STATS · IG · YT · CYCLE · SPON · RADAR · GRP · SAVE`, adding a 2-3 word hint for the one that fits next.
 
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
@@ -54,6 +54,9 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   reacts + comments on our posts) and adds them to content/fb_groups.json. Files: upload unpublished to the Page via Graph API, fetch the
   fbcdn URL in the page, set the dialog's file input. On/after next_review: count approved/pending per group
   (my_pending_content), leave the weakest, join new ones (never FCMBD/FMBD), update the file.
+- **"All"** (owner 11 Dec) = run CHK, STATS, IG, YT, CYCLE, SPON, RADAR, GRP, BU in that order (each as defined here),
+  then ONE combined report: every section's output together, then "What to change", "What I'll do", "What you do"
+  (owner has exams until 17 Dec: keep his part small until then).
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
 New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).
