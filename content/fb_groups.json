@@ -11,125 +11,315 @@
  ],
  "groups": {
   "frannkfifa": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 43,
+    "pending": 11,
+    "declined": 0
+   }
   },
   "2624821117667745": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 39,
+    "pending": 17,
+    "declined": 0
+   }
   },
   "2159166074385025": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 24,
+    "pending": 1,
+    "declined": 0
+   }
   },
   "1021405025361587": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 40,
+    "pending": 6,
+    "declined": 0
+   }
   },
   "1123467181670812": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 19,
+    "declined": 0
+   }
   },
   "1540578176611306": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "916812767253854": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 21,
+    "declined": 0
+   }
   },
   "676720683411139": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 22,
+    "declined": 0
+   }
   },
   "princessmaharaqueenofdubai": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 46,
+    "pending": 8,
+    "declined": 0
+   }
   },
   "520325568637220": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 29,
+    "pending": 26,
+    "declined": 0
+   }
   },
   "852437159475961": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 15,
+    "declined": 0
+   }
   },
   "eafc24": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 50,
+    "pending": 4,
+    "declined": 0
+   }
   },
   "1858431891290843": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 12,
+    "declined": 0
+   }
   },
   "145678595134386": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 19,
+    "declined": 0
+   }
   },
   "639920336725031": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 47,
+    "pending": 7,
+    "declined": 0
+   }
   },
   "fifamobile20": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 2,
+    "declined": 0
+   }
   },
   "1657237897956113": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 36,
+    "pending": 21,
+    "declined": 0
+   }
   },
   "eafcmobile": {
-   "joined": "2026-12-01"
+   "joined": "2026-12-01",
+   "stats_11dec": {
+    "published": 15,
+    "pending": 7,
+    "declined": 2
+   }
   },
   "2999540823706019": {
-   "joined": "2026-12-06"
+   "joined": "2026-12-06",
+   "stats_11dec": {
+    "published": 3,
+    "pending": 6,
+    "declined": 1
+   }
   },
   "2734589486736971": {
-   "joined": "2026-12-06"
+   "joined": "2026-12-06",
+   "stats_11dec": {
+    "published": 2,
+    "pending": 4,
+    "declined": 0
+   }
   },
   "150539068987462": {
-   "joined": "2026-12-06"
+   "joined": "2026-12-06",
+   "stats_11dec": {
+    "published": 30,
+    "pending": 8,
+    "declined": 0
+   }
   },
   "861889935431114": {
-   "joined": "2026-12-06"
+   "joined": "2026-12-06",
+   "stats_11dec": {
+    "published": 1,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "1917146832481904": {
    "joined": "2026-12-07",
-   "name": "FC MOBILE COMMUNITY 21K"
+   "name": "FC MOBILE COMMUNITY 21K",
+   "stats_11dec": {
+    "published": 8,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "1092310365453198": {
    "joined": "2026-12-07",
-   "name": "FC MOBILE 90K"
+   "name": "FC MOBILE 90K",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 2,
+    "declined": 0
+   }
   },
   "851564840332387": {
    "joined": "2026-12-07",
-   "name": "EA FC Mobile south Africa 17K"
+   "name": "EA FC Mobile south Africa 17K",
+   "stats_11dec": {
+    "published": 2,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "1100378175366027": {
    "joined": "2026-12-07",
-   "name": "FC Mobile Redeem CODES 2026 16K"
+   "name": "FC Mobile Redeem CODES 2026 16K",
+   "stats_11dec": {
+    "published": 2,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "313736828178773": {
    "joined": "2026-12-07",
-   "name": "EA FC MOBILE GLOBAL 18K"
+   "name": "EA FC MOBILE GLOBAL 18K",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 11,
+    "declined": 0
+   }
   },
   "849187966419424": {
    "joined": "2026-12-07",
-   "name": "EA FC MOBILE INDONESIA 212K"
+   "name": "EA FC MOBILE INDONESIA 212K",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 3,
+    "declined": 0
+   }
   },
   "950106339379167": {
    "joined": "2026-12-07",
-   "name": "FC Mobile Global (Soi Min) 99K"
+   "name": "FC Mobile Global (Soi Min) 99K",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 1,
+    "declined": 0
+   }
   },
   "easportsfcmobilelatam": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 38,
+    "pending": 11,
+    "declined": 0
+   }
   },
   "886277713816005": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "101704733858232": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 8,
+    "declined": 0
+   }
   },
   "1235648484059341": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 9,
+    "declined": 0
+   }
   },
   "968100520948190": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "1289485825138045": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 22,
+    "pending": 27,
+    "declined": 0
+   }
   },
   "1115453435174939": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "345771962429166": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0
+   }
   },
   "600989997732653": {
-   "joined": "2026-12-09"
+   "joined": "2026-12-09",
+   "stats_11dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0
+   }
   }
  },
  "next_review": "2026-12-13",
