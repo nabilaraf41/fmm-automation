@@ -49,9 +49,9 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
 - **"GRP"** = FB group posting (6 Dec): as the FMM PAGE (never the personal id) in the built-in browser, 1 photo post
   (today's codes / best photo) + 1 video post (best Reel of the day) in every group of content/fb_groups.json, IN BATCHES
   (owner 8 Dec, saves time/credit): photo = host group + ~9 via "Add groups" (reload page if 2 composers appear);
-  FB does NOT open "Add groups" for videos, so the video goes alone to the best groups only. Stats from my_posted_content. Vary captions. NO links ever (kill reach); captions end with a question that
+  FB does NOT open "Add groups" for videos, so the video goes alone to the top 10 groups (most approved, per GRPS) only. Stats from my_posted_content. Vary captions. NO links ever (kill reach); captions end with a question that
   pulls comments + "Follow FC Mobile Mania for ...". Posting only (~10 min); stats are GRPS.
-- **"GRPS"** (owner 11 Dec) = group stats: per group approved / pending / declined + reacts/comments on our posts ->
+- **"GRPS"** (owner 11 Dec, twice a week: Mon + Thu) = group stats: per group approved / pending / declined + reacts/comments on our posts ->
   content/fb_groups.json; leave groups that keep rejecting or never approve (0 approved after a week). Files: upload unpublished to the Page via Graph API, fetch the
   fbcdn URL in the page, set the dialog's file input. On/after next_review: count approved/pending per group
   (my_pending_content), leave the weakest, join new ones (never FCMBD/FMBD), update the file.
