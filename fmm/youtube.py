@@ -50,10 +50,11 @@ def check():
 
 
 # owner 16 Nov: every video goes into its playlist (search traffic -> watch hours). Year in the name, updated in January.
+STOP = "Can you stop on him? 🤔 FC Mobile stop game"  # owner 12 Dec: every stop game goes here, no year in the name
 PLAYLISTS = {"statrank": "Top 10", "rank10": "Top 10", "xi": "Cheap Players & Best XI", "pack": "Pack Opening",
              "code": "Redeem Codes", "code_reel": "Redeem Codes", "review_reel": "New Players & Reviews",
              "newcard": "New Players & Reviews", "goal_reel": "Goals & Gameplay", "clip": "Goals & Gameplay",
-             "long": "Full H2H Matches", "stopgame": "Games & Funny Moments", "choose": "Games & Funny Moments",
+             "long": "Full H2H Matches", "stopgame": STOP, "yt_stopgame": STOP, "choose": "Games & Funny Moments",
              "atb_meme": "Games & Funny Moments", "leak": "Leaks & Predictions", "recap_week": "Best Of",
              "recap_month": "Best Of"}
 
@@ -64,7 +65,7 @@ def add_to_playlist(video_id, ctype):
     if not topic or not video_id:
         return None
     import datetime as dt
-    title = f"FC Mobile {topic} {dt.date.today().year}"
+    title = topic if topic == STOP else f"FC Mobile {topic} {dt.date.today().year}"
     cache = ROOT / "content" / "yt_playlists.json"
     ids = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
     yt = service()
