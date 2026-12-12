@@ -31,23 +31,23 @@ def plan(start=None, days=None):
                 datetime=type("T", (dt.datetime,), {"now": classmethod(lambda c, tz=None, d=day: dt.datetime(d.year, d.month, d.day, 12, tzinfo=tz))}),
                 timedelta=dt.timedelta, UTC=dt.UTC)
             lines += [f"## {day:%A %d %b}", "", "| Time | Post |", "|---|---|"]
+            lines += ["| 00:30 | Stop game, YouTube (UK / Europe evening) |", "| 05:30 | Brazilian stop game, Instagram + YouTube |"]
             for slot in sorted(slots.SLOTS):
                 slots._SLOT["v"] = slot
-                if slot == "2200" and day.weekday() in (3, 6):
-                    what = "Pack opening Reel (your newest 'pack ...' video)"
-                else:
-                    try:
-                        ctype, players, _ = slots.pick(slots.SLOTS[slot], fresh, db, st)
-                    except Exception as ex:
-                        ctype, players = f"(could not plan: {str(ex)[:40]})", []
-                    what = describe(ctype, players, st, day)
-                    for p in players[:1] if ctype.startswith("review") else []:
-                        st["featured"] += [str(p["id"]), f"{p['name']}|{p['ovr']}|{p['pos']}"]
+                try:
+                    ctype, players, _ = slots.pick(slots.SLOTS[slot], fresh, db, st)
+                except Exception as ex:
+                    ctype, players = f"(could not plan: {str(ex)[:40]})", []
+                what = describe(ctype, players, st, day)
+                for p in players[:1] if ctype.startswith("review") else []:
+                    st["featured"] += [str(p["id"]), f"{p['name']}|{p['ovr']}|{p['pos']}"]
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")
                 if slot == "2200":
                     lines.append("| 23:00 | Long video (YouTube + Facebook) if one is waiting in Drive |")
-                if slot == "1900" and day.weekday() == 6:
-                    lines.append("| 20:00 | Recap long video: Top 5 posts of the week |")
+                if slot == "1900" and day.weekday() == 3:
+                    lines.append("| 20:00 | Green-screen reveal of the new card |")
+                if slot == "1900" and day.weekday() == 5:
+                    lines.append("| 20:00 | CR7 family Reel, if one is left |")
             lines.append("")
     finally:
         slots.dt = real_dt
@@ -58,6 +58,8 @@ def plan(start=None, days=None):
 
 def describe(ctype, players, st, day):
     p = players[0] if players else {}
+    if ctype == "legendvs":
+        return "Legend duel: who was the best ever?"
     if ctype in ("review_reel", "review_post"):
         return f"Review {'Reel' if ctype == 'review_reel' else 'photo'}: {p.get('ovr')} {p.get('pos')} {p.get('name')}"
     if ctype == "xi":
