@@ -7,17 +7,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "ytextra"
-HOURS = (6, 10, 15)  # owner 11 Dec: 06:00 BDT = 7-8 PM US East / Canada, the best-paying viewers on TV;  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
+HOURS = (10, 15)  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
 QUOTA = 20  # uploads cost ~100 units since Dec 2025; 10+ a day worked
+
+
+def us_evening(now):
+    """05:00-06:19 BDT = 6-7:19 PM US East / Canada (owner 11 Dec). 80 min, so a ~55 min run always hits it; 40 min clear of 07:00."""
+    return 5 * 60 <= now.hour * 60 + now.minute < 6 * 60 + 20
+
+
+def due_count(now, log):
+    """(stop games done, stop games due). The US one counts alone: a missed one is never caught up at 10:00 (12 Dec)."""
+    today, early = now.strftime("%Y-%m-%d"), us_evening(now)
+    done = sum(1 for e in log if e.get("at", "")[:10] == today
+               and ("05" <= e["at"][11:13] < "07" if early else "07" <= e["at"][11:13] < "21")
+               and (e.get("type") in ("yt_stopgame", "stopgame") or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
+    return done, 1 if early else sum(1 for h in HOURS if now.hour >= h)
 
 
 def post_due(now):
     from fmm import poster, slots, motion, youtube
     log = json.loads(poster.LOG.read_text(encoding="utf-8")) if poster.LOG.exists() else []
-    today = now.strftime("%Y-%m-%d")
-    done_today = sum(1 for e in log if e.get("at", "")[:10] == today and e.get("at", "")[11:13] < "21"
-                     and (e.get("type") in ("yt_stopgame", "stopgame") or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
-    due = sum(1 for h in HOURS if now.hour >= h)
+    done_today, due = due_count(now, log)
     if done_today >= due or now.hour >= 22:
         return None
     # YouTube API quota: ~6 uploads per Pacific day (resets 14:00 BDT). Only use spare quota, never the main slots'.
