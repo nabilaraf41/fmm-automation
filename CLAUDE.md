@@ -66,13 +66,13 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   (owner has exams until 17 Dec: keep his part small until then).
 - **"Start"** (owner 12 Dec) = he comes every day ~7:30 PM BDT and types only this; he does not remember dates. Look up today's
   date (BDT) and do that day's jobs, no questions, each as defined here, then ONE short report (+ what tomorrow's Start does):
-  - 13 Dec: CHK (first 11 PM / 12:30 AM / 5:30 AM posts) + GRP
+  - 13 Dec: CHK (first 11 PM / 12:30 AM / 5:30 AM posts) + GRP + CMT (also: are the 12 Dec replies, ~168, still visible? hidden ones = spam filter, then send fewer)
   - 14 Dec: CHK + GRPS + GRP
-  - 15 Dec: CHK + GRP + SPON + IG incl. a message to tazeafc, fcthunder_ea, newcomer_fm
+  - 15 Dec: CHK + GRP + CMT + SPON + IG incl. a message to tazeafc, fcthunder_ea, newcomer_fm
   - 16 Dec: CHK + GRP + CYCLE
-  - 17 Dec: CHK + GRP + GRPS + STATS (new times and duels vs the old ones, drop the weakest); LAST, after 8:20 PM: did the
+  - 17 Dec: CHK + GRP + CMT + GRPS + STATS (new times and duels vs the old ones, drop the weakest); LAST, after 8:20 PM: did the
     green-screen reveal post? Exams end: remind him of MONITOR.gs paste + recording.
-  - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun.
+  - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun; CMT Tue, Thu, Sun.
   Missed a day: do that day's special job (not its GRP) together with today's. Job already done today: don't repeat it.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
