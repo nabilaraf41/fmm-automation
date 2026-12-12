@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "ytextra"
-HOURS = (10, 15)  # + night_window: UK / Europe and US / Brazil evenings  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
+HOURS = ()  # owner 12 Dec: 10+ posts a day are too many -> 10:00 and 15:00 dropped, only the two night_window ones stay
 QUOTA = 20  # uploads cost ~100 units since Dec 2025; 10+ a day worked
 
 
@@ -65,13 +65,10 @@ def post_due(now):
     w = night_window(now)
     if kind_ == "redo":  # missed stop games (2 Dec) go everywhere
         return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
-    if w == "us" or (not w and done_today >= 1):
-        # 12 Dec: ~05:30 (Brazil 8:30 PM, our #1 Instagram country) = IG + YT, its FB place stays free for 22:00;
-        # 15:00 = FB + IG only, so YouTube stays at 10 uploads a day (9-11 Shorts a day cut our views on 3 Dec)
-        skip = ["facebook"] if w else ["youtube"]
-        poster.NIGHT_OK = bool(w)
+    if w == "us":  # 12 Dec: ~05:30 = Brazil 8:30 PM, our #1 Instagram country: IG + YT; its FB place stays free for 22:00
+        poster.NIGHT_OK = True
         try:
-            return poster.post("reel", media, caption, "both", "stopgame", extra={**stop, "skip": skip}, skip=skip)
+            return poster.post("reel", media, caption, "both", "stopgame", extra={**stop, "skip": ["facebook"]}, skip=["facebook"])
         finally:
             poster.NIGHT_OK = False
     vid = youtube.upload(media, caption)[0]

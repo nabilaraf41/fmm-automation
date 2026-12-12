@@ -51,7 +51,7 @@ def plan(start=None, days=None):
             lines.append("")
     finally:
         slots.dt = real_dt
-    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, stop games at ~00:30 (UK / Europe), ~05:30 (US / Brazil, Brazilian players), 10:00 (US West) and 15:00.", ""]
+    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, stop games at ~00:30 (UK / Europe) and ~05:30 (US / Brazil, Brazilian players).", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     return "\n".join(lines)
 

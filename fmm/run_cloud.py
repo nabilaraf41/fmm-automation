@@ -202,7 +202,7 @@ if __name__ == "__main__":
         print("family concept skipped:", str(ex)[:150])
     try:  # owner 9 Dec: green-screen meme Reel with a card, 20:00 BDT daily (Thursday = box reveal of the new card)
         from fmm import greenscreen
-        gs = greenscreen.post_due(now) if quiet() else None
+        gs = greenscreen.post_due(now) if quiet() and now.weekday() == 3 else None  # owner 12 Dec: fewer posts -> Thursday box reveal only
         if gs:
             print("green screen posted:", gs)
     except Exception as ex:
