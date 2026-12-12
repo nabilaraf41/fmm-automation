@@ -24,8 +24,8 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   (commentThreads allThreadsRelatedToChannelId, no reply from channel UCsM21u8fqgx6btOk7v06d0A), then answer by hand-style in Studio >
   Community (built-in browser, filter Unresponded + newest; hearts exist only there; ones the filter hides: reply with the API).
   Every reply = subscribe hook that fits the comment (HOOKS in fmm/replies.py + own variations: tries, player name, pick), rotate lines,
-  10-18 s apart, never two replies to one person's comment. Skip insults, 18+ / "AI slop", gibberish is fine with a friendly line; questions get
-  a real answer + hook; things only the owner knows (his squad) go to him. Check all live through the API, short report.
+  10-18 s apart, never two replies to one person's comment. Owner 12 Dec: insults, "AI" and 18+ comments get a reply
+  too (short, funny, never insulting back, never denying AI). Questions get a real answer + hook; his squad = NabilAraf41, 127 OVR. Check all live through the API, short report.
 - **"CHK"** = check + test everything: `gh run list -w codes.yml -L 10`, last 24 h of content/posted.json (every FB/IG/YT id present? anything
   posted at night, wrong type, fallbacks), dry-build every post type (slots.build_extra), `python -m fmm.weekplan`,
   collab picks; fix what's broken, push, report. Never post from the PC.
