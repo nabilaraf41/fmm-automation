@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "content" / "leaks.json"
 CARDS = ROOT / "assets" / "cards" / "leaks"
-HOUR = 11  # BDT: between the 07:00 Reel and the 13:00 photo
+HOUR = 10  # BDT: between the 07:00 Reel and the 13:00 photo
 
 
 def key(it):

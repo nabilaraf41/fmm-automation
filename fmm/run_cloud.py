@@ -51,9 +51,13 @@ def save_daily_views():
     p.write_text(json.dumps(dict(sorted(d.items())[-15:]), indent=1), encoding="utf-8")
 
 
+EXTRA_HOURS = (10, 15, 20)
+
+
 def may_post_extra(t, log, done):
-    """Extras: 10:00-21:29 BDT, 40+ min after the last post and 40+ min before the next slot."""
-    if not (10, 0) <= (t.hour, t.minute) < (21, 30):
+    """Extras (leak, shard cost, family, green screen) only use the freed times ~10:00, ~15:00, ~20:00 BDT (owner 12 Dec),
+    40+ min after the last post and 40+ min before the next slot. 80 min each, so a ~55 min run always hits them."""
+    if not any(h * 60 <= t.hour * 60 + t.minute < h * 60 + 80 for h in EXTRA_HOURS):
         return False
     since = (t - dt.timedelta(minutes=40)).strftime("%Y-%m-%d %H:%M:%S")
     if any(e.get("at", "") >= since for e in log[-30:]):

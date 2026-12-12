@@ -117,6 +117,7 @@ def post_due(now=None):
     if not p:
         return None
     t = pick(st, now.weekday() == 3)
+    (ROOT / "output").mkdir(exist_ok=True)  # 12 Dec: missing in the cloud (gitignored) -> it had never posted
     out = make(t, p["card"], hook_for(t, p, new), ROOT / "output" / f"gs_{t}.mp4")
     who = f"{p['ovr']} {p.get('pos', '')} {p['name']}".replace("  ", " ")
     cap = (f"{hook_for(t, p, new)} 😂\n\nWould you take {who}? Yes or no 👇\n\n#FCMobile #EAFC #FCMobileMemes #FMM"

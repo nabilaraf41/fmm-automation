@@ -55,7 +55,7 @@ def render(spec, dad, name, out):
 
 def post_due(now):
     from fmm import poster, slots
-    if now.weekday() != 5 or (now.hour, now.minute) < (20, 30) or now.hour >= 23:
+    if now.weekday() != 5 or now.hour < 20 or now.hour >= 23:
         return None
     st = slots.load_state()
     done = st.setdefault("family_done", {})

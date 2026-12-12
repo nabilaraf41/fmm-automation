@@ -92,6 +92,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
   5 h and not yet done (`featured.json` → `done_slots`; GitHub cron can be late or skip runs), then new-player drops
   (`fmm.newplayers`) and redeem codes (`fmm.codes`). Slots (BDT): 07:00 Top 10, 13:00 weekly special, 17:00 Choose 1, 19:00 Top 10, 22:00 Reel (stop game / pack; moved from 21:00 on 26 Nov after slot research).
   Extra stop games (12 Dec, `ytextra.night_window`): 00:10-01:29 UK / Europe evening, 05:00-06:19 US + Brazil evening (Brazilian player, IG + YT). 10:00 + 15:00 stop games and the daily 20:00 green screen dropped 12 Dec (too many posts; green screen Thursday only).
+  Extras (leak, shard cost, CR7 family, green screen) go only at ~10:00, ~15:00, ~20:00 (`run_cloud.EXTRA_HOURS`); new codes / new-player drops go out at once.
 - Self-chain (12 Nov): each codes.yml run ends by dispatching the next one ~55 min after it started ("Start the next run" step), so runs never stop; cron + Apps Script only restart the chain if it breaks.
 - Backup trigger: Google Apps Script (owner's Google account, GOOGLE_TRIGGER.gs) dispatches codes.yml every hour,
   because GitHub skips scheduled runs on busy days. Uses a fine-grained PAT (Actions write) stored in Script properties.
@@ -114,7 +115,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
 - ATB Meme (`fmm.atbmeme`): queue empty -> auto: YES = new card this week, NO = famous older card, same position (owner 30 Nov). Owner can still say what goes on the right; add {top, bottom, label} to content/atb_meme.json
   queue (cards as "Name OVR POS", confirmed only). Posts one a day at 15:00 BDT (photo + Reel). ATB images: assets/atb_meme.
 - Leaks / predictions (`fmm.leaks`): cards not out yet are made on the PC like FC Mobile Forum (old RenderZ render on
-  the new event's bg); queue in content/leaks.json (2+ sources), `python -m fmm.leaks make`, commit; cloud posts 11:00 BDT.
+  the new event's bg); queue in content/leaks.json (2+ sources), `python -m fmm.leaks make`, commit; cloud posts 10:00 BDT.
 - Weekly growth loop (`fmm.growth`, Tuesday 20:00+ BDT, cloud; also followers, IG collab accept %, RADAR top 10 in content/weekly_report.md): scores last week's posts (YT views, IG views/likes/comments, FB
   likes/comments) → content/weekly_report.md; sets featured.json boost (extra turns) / drop (skipped) for photo formats.
 - Instagram collabs: fmm/collabs.py: up to 5 per post (fallback 3), best acceptors for that post type + 2 rotating; stats in content/collab_stats.json (weekly refresh); bad name -> posts without collab.
