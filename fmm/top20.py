@@ -44,18 +44,24 @@ def program_of(image_url):
 
 def top10(pos, confirmed=None):
     """Confirmed Top 10 for a position -> list of player dicts (with 'card' path when an image exists)."""
-    from fmm import versions, slots
+    from fmm import versions, slots, cardstats
     lib = versions.library()
     st = slots.load_state()
     ok_progs = set(st.get("confirmed_programs", [])) | set(confirmed or [])
+    real = {}  # 12 Dec: position printed on the card (Forum stats); our library had Bale 122 ST as RW
+    for c in cardstats.load(max_age_days=30):
+        real.setdefault((c["name"], c["ovr"]), set()).add(c["pos"].upper())
+    native = lambda c: real.get((c.get("name"), c.get("ovr")), {(c.get("pos") or "").upper()}) == {pos.upper()}
     out = []
     for x in sorted(ranking(pos), key=lambda x: x.get("rank", 99)):
         card = lib.get(str(x.get("cardId")))
         prog = program_of(x.get("image"))
         if (not card and prog not in ok_progs) or not (card or {}).get("ovr"):
             continue  # cross-check failed / incomplete: skip
-        if (card or {}).get("pos") and card["pos"].upper() != pos.upper():
+        if not native(card):
             continue  # 12 Dec: forum's RW list had ST cards (Dembele, Bale) -> card's own position must match
+        if any(o["name"] == x["name"] for o in out):
+            continue  # 12 Dec: one card per player (RW list had Yamal x3, Messi x2)
         p = dict(card or {})
         p.update(name=x["name"], pos=x["position"], rank=x["rank"], program=p.get("program") or prog,
                  id=str(x.get("cardId")), render=x.get("image"))
@@ -64,6 +70,11 @@ def top10(pos, confirmed=None):
         out.append(p)
         if len(out) == 10:
             break
+    rest = sorted((c for c in lib.values() if native(c) and (c.get("pos") or "").upper() == pos.upper() and c.get("ovr")
+                   and (renderz.CARDS / f"{c['id']}.png").exists()), key=lambda c: -c["ovr"])
+    for c in rest:  # "Top 10" needs 10 faces: best remaining cards of the position, by OVR
+        if len(out) < 10 and not any(o["name"] == c["name"] for o in out):
+            out.append({**c, "rank": len(out) + 1, "id": str(c["id"]), "card": str(renderz.CARDS / f"{c['id']}.png")})
     return out
 
 

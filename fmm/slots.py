@@ -932,9 +932,13 @@ def build_extra(ctype, latest, pool, fresh, state):
                    + f"\n\nFMM verdict: {verdict}\n\nAre you spending? 👇\n\n" + TAGS)
     elif ctype == "rank10":  # weekly Top 10 per position from fcmobileforum.com/top-20 (cross-checked)
         from fmm import top20
-        n = state.get("rank_n", 0); state["rank_n"] = n + 1
-        pos = top20.POSITIONS[n % len(top20.POSITIONS)]
-        ten = top20.ensure_images(top20.top10(pos))
+        for _ in top20.POSITIONS:  # 12 Dec: a "Top 10" needs 10 cards (LM has 5) -> else the next position
+            n = state.get("rank_n", 0); state["rank_n"] = n + 1
+            pos = top20.POSITIONS[n % len(top20.POSITIONS)]
+            ten = top20.top10(pos)
+            if len(ten) == 10:
+                break
+        ten = top20.ensure_images(ten)
         if len(ten) < 6:
             return render_versus(next_pair(latest, state, pool), fresh)
         post = {"id": "slot", "type": "top10", "position": pos.upper(), "title": "This week",
