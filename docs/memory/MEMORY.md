@@ -45,4 +45,5 @@
 - [Time format](fmm-time-format.md) — always 12-hour AM/PM Bangladesh time to owner
 - [Owner to-do + exams](fmm-owner-todo.md) — exams till 17 Dec; remind: record gameplay challenges + goal clips
 - [Spike lesson 11 Dec](fmm-spike-lesson.md) — stop game: never repeat a face; 06:00 BDT US slot; weak formats dropped
-- [Country timing](fmm-country-timing.md) — 12 Dec: long 11 PM, max 8 posts/day, stop games 12:30 AM + 5:30 AM (Brazilian), 10 AM / 3 PM dropped; vidIQ = boss's login, don't connect; review ~26 Dec, never drop BR/IN/ID
+- [Country timing](fmm-country-timing.md) — 12 Dec: long 11 PM, max 8 posts/day, stop games 12:30 AM + 5:30 AM (Brazilian), 10 AM / 3 PM dropped; vidIQ = boss's login, don't connect; review 17 Dec, never drop BR/IN/ID
+- [Start shortcut](fmm-start-shortcut.md) — owner types "Start" daily ~7:30 PM; do that day's jobs from the CLAUDE.md table, never make him remember dates
