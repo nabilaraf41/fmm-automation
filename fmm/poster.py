@@ -249,10 +249,13 @@ def fb_carousel(paths, caption):
     return call("POST", f"{PAGE}/feed", data=data)["id"]
 
 
+NIGHT_OK = False  # ytextra sets it for its planned UK / US evening windows (owner 12 Dec)
+
+
 def no_night():
     """Last fuse (owner 3 Dec: never post at weird times): nothing goes out 00:00-05:59 BDT."""
     import datetime as dt
-    if dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).hour < 6:
+    if not NIGHT_OK and dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).hour < 6:
         raise RuntimeError("night (00:00-05:59 BDT): not posting")
 
 
@@ -408,7 +411,7 @@ def cta_comment(done):
             print(f"{platform} cta comment skipped:", str(ex)[:120])
 
 
-def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, _stamp=True):
+def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, _stamp=True, skip=()):
     """Post to each platform independently. One platform failing never re-posts the others:
     the result is logged as soon as any platform succeeds; it raises only if all of them failed."""
     no_night()
@@ -473,6 +476,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
                 print("playlist skipped:", str(ex)[:100])
             return vid
         steps.append(("youtube", yt))
+    steps = [s for s in steps if s[0] not in skip]
     for attempt in range(2):  # owner rule: every post on all platforms; a failed one gets a 2nd try
         for name, fn in steps:
             if name in done:

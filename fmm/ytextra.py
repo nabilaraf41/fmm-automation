@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "ytextra"
-HOURS = (10,)  # 12 Dec: 15:00 moved to the UK / Europe evening (night_window)  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
+HOURS = (10, 15)  # + night_window: UK / Europe and US / Brazil evenings  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
 QUOTA = 20  # uploads cost ~100 units since Dec 2025; 10+ a day worked
 
 
@@ -44,7 +44,7 @@ def post_due(now):
         return None
     fresh, db, _ = slots.latest_players()
     pool = sorted(fresh.values(), key=lambda x: -(x.get("ovr") or 0))
-    target, kind_ = slots.stop_target(list(db.values()) + pool, famous_only=True)  # owner 4 Dec: extras = world-famous players; 22:00 keeps new cards first
+    target, kind_ = slots.stop_target(list(db.values()) + pool, famous_only=True, brazil=night_window(now) == "us")  # owner 4 Dec: extras = world-famous players; 22:00 keeps new cards first
     others = slots.stop_others(target, list(db.values()) + pool)  # owner 30 Nov: famous cards, never empty
     name = f"{target['ovr']} {slots.SAY.get(target['name'], target['name']).upper()}"
     if OUT.exists():
@@ -62,8 +62,18 @@ def post_due(now):
         caption = (f"Can you stop on {say} {target['ovr']}? 🤔\n\nPause on him and comment how many tries it took 👇\n\n"
                    "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
     stop = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}
-    if kind_ == "redo" or night_window(now) == "eu":  # 12 Dec: the everywhere one is now the UK / Europe one;  # owner 6 Dec: 2nd stop game a day (15:00) goes everywhere, not YouTube only
-        return poster.post("reel", media, caption, "both", "stopgame", extra=stop)  # (also redo: missed stop games, 2 Dec)
+    w = night_window(now)
+    if kind_ == "redo":  # missed stop games (2 Dec) go everywhere
+        return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
+    if w == "us" or (not w and done_today >= 1):
+        # 12 Dec: ~05:30 (Brazil 8:30 PM, our #1 Instagram country) = IG + YT, its FB place stays free for 22:00;
+        # 15:00 = FB + IG only, so YouTube stays at 10 uploads a day (9-11 Shorts a day cut our views on 3 Dec)
+        skip = ["facebook"] if w else ["youtube"]
+        poster.NIGHT_OK = bool(w)
+        try:
+            return poster.post("reel", media, caption, "both", "stopgame", extra={**stop, "skip": skip}, skip=skip)
+        finally:
+            poster.NIGHT_OK = False
     vid = youtube.upload(media, caption)[0]
     try:
         youtube.add_to_playlist(vid, "stopgame")

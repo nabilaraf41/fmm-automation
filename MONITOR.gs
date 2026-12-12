@@ -31,7 +31,7 @@ function findProblems(log, now) {
     if (/_trial$/.test(e.type || '')) return;
     var need = e.type == 'yt_stopgame' ? ['youtube'] : e.kind == 'reel' ? ['instagram', 'youtube'] :
                e.kind == 'long' ? ['facebook', 'youtube'] : ['instagram'];  // 9 Dec: FB gets max 3 Reels a day on purpose
-    var miss = need.filter(function (p) { return !e[p]; });
+    var miss = need.filter(function (p) { return !e[p] && (e.skip || []).indexOf(p) < 0; });
     if (miss.length) out.push({ key: e.at + 'p', text: e.at.slice(11, 16) + ' ' + (e.type || 'code') + ' ' + e.kind + ': NOT on ' + miss.join(' + ') });
     var hr = +e.at.slice(11, 13);
     if (hr < 6 && e.type && ['yt_stopgame', 'stopgame', 'long'].indexOf(e.type) < 0)  // 12 Dec: UK / US evening posts are planned

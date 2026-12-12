@@ -618,7 +618,14 @@ def winner(log, min_views=10000):
     return c[best["id"]] if best and int(best["statistics"].get("viewCount", 0)) >= min_views else None
 
 
-def stop_target(players, famous_only=False):
+def brazilians(players=()):
+    """Names of Brazilian players (RenderZ nation), newest card first. Brazil = our #1 Instagram country (24%, 12 Dec)."""
+    from fmm import versions
+    cards = [c for c in [*players, *versions.library().values()] if c.get("nation") == "Brazil" and (c.get("ovr") or 0) >= 120]
+    return list(dict.fromkeys(c["name"] for c in sorted(cards, key=lambda c: ((c.get("added") or "")[:10], c["ovr"]), reverse=True)))
+
+
+def stop_target(players, famous_only=False, brazil=False):
     """Owner 26 Nov: every new 122-124 card of the week first (each once, across the 21:00 Reel and the YouTube
     extras), then the famous list in his order. -> (player with "card", "new" | "famous")."""
     from fmm import cardstats, fmf
@@ -653,8 +660,10 @@ def stop_target(players, famous_only=False):
     # owner 11 Dec (spike study): repeats killed the stop-game spike (Ronaldinho x6 -> 8 views) -> no weekly Ronaldinho, no winner reposts
     new = sorted((p for p in players if 122 <= (p.get("ovr") or 0) <= 124 and (p.get("added") or "") >= week_ago
                   and str(p["id"]) not in used and f"{p['ovr']} {p['name']}" not in used_names),
-                 key=lambda p: -(p.get("ovr") or 0))
-    for p in ([] if famous_only else new):  # 26 Nov: new cards often have no image yet -> build it (RenderZ, else FC Mobile Forum art)
+                 key=lambda p: (p.get("nation") != "Brazil", -(p.get("ovr") or 0)))  # owner 12 Dec: new Brazilians first
+    if brazil:
+        new = [p for p in new if p.get("nation") == "Brazil"]
+    for p in ([] if famous_only and not brazil else new):  # 26 Nov: new cards often have no image yet -> build it (RenderZ, else FC Mobile Forum art)
         p = dict(p)
         try:
             p["card"] = p.get("card") or ensure_card(p, {})
@@ -670,7 +679,8 @@ def stop_target(players, famous_only=False):
     # owner 11 Dec: never the same face twice in 30 days; else the one used longest ago
     month_ago = (dt.datetime.now() - dt.timedelta(days=30)).strftime("%Y-%m-%d")
     cards = confirmed_only({c["id"]: c for c in cardstats.load(max_age_days=30)})
-    pool_names = list(dict.fromkeys(list(STOP_GAME_STARS) + [c["name"] for c in sorted(cards.values(), key=lambda c: -c["ovr"]) if c["ovr"] >= 121 and c.get("name")]))
+    have = {c["name"] for c in cards.values()}
+    pool_names = list(dict.fromkeys([n for n in (brazilians(players) if brazil else []) if n in have] + list(STOP_GAME_STARS) + [c["name"] for c in sorted(cards.values(), key=lambda c: -c["ovr"]) if c["ovr"] >= 121 and c.get("name")]))
     said = lambda e: e.get("stop_name") or ((e.get("caption") or "")[:60] if "stop on" in (e.get("caption") or "")[:30] else "")
     last = {n: max((e.get("at", "") for e in log if (SAY.get(n) or n) in said(e) or n in said(e)), default="")
             for n in pool_names}
