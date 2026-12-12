@@ -125,7 +125,8 @@ def post_due(now=None):
            f"📦 New card reveal: {who} 🔥\n\nIs it worth your gems? 👇\n\n#FCMobile #EAFC #NewCard #FMM")
     res = poster.post("reel", out, cap, "both", "greenscreen")
     st = slots.load_state()
-    st.setdefault("gs_used", {})[t] = st["gs_used"].get(t, 0) + 1
+    used = st.setdefault("gs_used", {})
+    used[t] = used.get(t, 0) + 1
     st["gs_last"], st["gs_day"] = t, now.date().isoformat()
     st.setdefault("gs_cards", {})[str(p["id"])] = now.date().isoformat()
     slots.STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
