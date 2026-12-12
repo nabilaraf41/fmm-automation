@@ -161,6 +161,12 @@
    "code": "BUTENOR",
    "reward": "119-120 OVR France Player Pack",
    "date": "8th December"
+  },
+  "SNOWBALLFIGHT": {
+   "first_seen": "2026-12-12",
+   "code": "SNOWBALLFIGHT",
+   "reward": "118-120 OVR Rivals Pack",
+   "date": "12th December"
   }
  },
  "roundups": [
