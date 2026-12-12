@@ -41,7 +41,7 @@ HOOKS = ["Okay you're actually good 😳 Tomorrow's player is faster. Subscribe 
          "I dare you to send the next one to your best friend and beat him 😏 Subscribe first",
          "Bet you can't stop the next one 👀 Subscribe and prove me wrong",
          "I dare you to try it on 2x speed 💀 Subscribe if you survive",
-         "Double dare: no pausing, first try only. Subscribe, the next one is coming 🔥",
+         "Double dare: one tap, first try only. Subscribe, the next one is coming 🔥",
          "I dare you to come back tomorrow 😤 Subscribe, or I'll say you got scared",
          "Say \"easy\" again after the next one 😏 Subscribe, I dare you",
          "Challenge: 5 stops in a row. You're at 1. Subscribe and finish it 🔥",
