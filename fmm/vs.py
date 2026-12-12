@@ -3,10 +3,18 @@ Five stat rounds from the cards' real numbers (cardstats), best confirmed card o
 import json
 from fmm import cardstats, fmf, motion, renderz, slots
 
-PAIRS = [("C. Ronaldo", "Haaland"), ("Messi", "Lamine Yamal"), ("Neymar Jr", "Vini Jr."), ("Mbappé", "Kane"),
-         ("C. Ronaldo", "Messi"), ("Ronaldinho", "Neymar Jr"), ("Maradona", "Messi"), ("Haaland", "Mbappé"),
+PAIRS = [("C. Ronaldo", "Haaland"), ("Messi", "Lamine Yamal"), ("Neymar Jr", "Vini Jr."), ("C. Ronaldo", "Neymar Jr"),
+         ("Messi", "Ronaldinho"), ("C. Ronaldo", "Messi"), ("Mbappé", "Kane"), ("Messi", "Neymar Jr"),  # 12 Dec RADAR: CR7 vs Neymar 40x
+         ("Ronaldinho", "Neymar Jr"), ("Maradona", "Messi"), ("Haaland", "Mbappé"),
          ("Zico", "Maradona"), ("Lamine Yamal", "Vini Jr."), ("Salah", "Vini Jr."), ("C. Ronaldo", "Mbappé")]
 STATS = ("PAC", "SHO", "PAS", "DRI", "PHY")
+GK = {"DIV": "gkd", "HAN": "gkh", "KIC": "gkk", "REF": "ref", "POS": "gkp"}  # goalkeepers have no PAC..PHY
+
+
+def best_gk(cards, name):
+    own = [{**c, "face": {k: c["stats"][v] for k, v in GK.items()}} for c in cards
+           if c.get("name") == name and c.get("pos") == "GK" and all((c.get("stats") or {}).get(v) for v in GK.values())]
+    return max(own, key=lambda c: (c["ovr"], sum(c["face"].values()))) if own else None
 
 
 def best(cards, name):
@@ -45,10 +53,11 @@ def build(outdir):
 
 # owner 11 Dec (RADAR: "Roberto Carlos names the best full-back ever" 49x, "Buffon picked his favourite GK" 30x):
 # "Best ___ ever?" legend duels, same position, real card stats. Our own question; never a quote from the player.
-LEGENDS = [("Roberto Carlos", "Cafu", "full-back"), ("Maldini", "Beckenbauer", "defender"), ("Buffon", "Yashin", "goalkeeper"),
+# n-th post = n-th pair, so never reorder the ones already posted (Maldini vs Beckenbauer was #1, 12 Dec)
+LEGENDS = [("Maldini", "Beckenbauer", "defender"), ("Buffon", "Čech", "goalkeeper"), ("Cafu", "Lahm", "right-back"),
            ("Pelé", "Maradona", "player"), ("Zidane", "Ronaldinho", "playmaker"), ("Henry", "Ronaldo", "striker"),
-           ("Pirlo", "Xavi", "midfielder"), ("Puskás", "Eusébio", "finisher"), ("Kaká", "Zico", "number 10"),
-           ("Van Basten", "Shevchenko", "striker"), ("Nesta", "Cannavaro", "centre-back"), ("Gerrard", "Lampard", "midfielder")]
+           ("Pirlo", "Xavi", "midfielder"), ("Kaká", "Zico", "number 10"),
+           ("van Basten", "Shevchenko", "striker"), ("Nesta", "Cannavaro", "centre-back"), ("Gerrard", "Lampard", "midfielder")]
 
 
 def build_legend(outdir):
@@ -58,7 +67,8 @@ def build_legend(outdir):
     cards = list(slots.confirmed_only({c["id"]: c for c in cardstats.load()}).values())
     for k in range(len(LEGENDS)):
         x, y, role = LEGENDS[(n + k) % len(LEGENDS)]
-        a, b = best(cards, x), best(cards, y)
+        get = best_gk if role == "goalkeeper" else best
+        a, b = get(cards, x), get(cards, y)
         if a and b:
             break
     else:
@@ -70,7 +80,7 @@ def build_legend(outdir):
             fmf.build_card({**c, "layout": {}, "colors": {}}).save(path)
         c["card"] = str(path)
     na, nb = (slots.SAY.get(c["name"], c["name"]) for c in (a, b))
-    reel = {"id": "slot", "outro": False, "voice": "vs", "scenes": [{"scene": "vs", "part": n + 1, "stats": STATS,
+    reel = {"id": "slot", "outro": False, "voice": "vs", "scenes": [{"scene": "vs", "part": n + 1, "stats": tuple(GK) if role == "goalkeeper" else STATS,
             "names": (na, nb), "cards": (a["card"], b["card"]), "faces": (a["face"], b["face"])}]}
     media = motion.render_reel(reel, outdir)
     caption = (f"{na} or {nb}: best {role} ever? 🐐\n\n{a['ovr']} {a['name']} vs {b['ovr']} {b['name']} in FC Mobile, "

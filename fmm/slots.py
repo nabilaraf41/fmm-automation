@@ -216,6 +216,8 @@ def pick(kind, fresh, db, state):
             return "goat", [best("C. Ronaldo"), best("Messi")], pool
         if slot_now() == "1900" and force is None and weekday == 0:  # 30 Nov stats: line-ups 17k vs Top 10 2.7k
             return "frontthree", list(fresh.values()), pool
+        if slot_now() == "1900" and force is None and weekday in (3, 6):  # owner 12 Dec: superstar duels instead of plain Top 10s
+            return "vs", list(fresh.values()), pool
         if slot_now() in ("0700", "1900") and series_today():  # owner: Top 10 by stat at 19:00 (31-day series) + 07:00
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1700" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
@@ -233,10 +235,10 @@ def pick(kind, fresh, db, state):
         if slot_now() == "1300" and force is None and weekday in (2, 5):  # owner 21 Nov: Wed + Sat = "Which one is the best attack?" (2 a week)
             return "attacks", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday == 1:  # owner 16 Nov: Tue = Best XI by a stat (pitch)
-            return "frontthree", list(fresh.values()), pool  # 24 Nov stats: Best XI by stat got 62 views -> Front Three
+            return "shardguide", list(fresh.values()), pool  # owner 12 Dec: best Instagram post (7k views) -> 2 a week; Front Three stays Mon 19:00
         if slot_now() == "1300" and (str(force).startswith("xi") or (force is None and weekday != 1)):  # Budget XI Thu-Mon + Wed full lineup
             return "xi", list(fresh.values()), pool
-        ROT = ["review_post", "rank10", "versus", "pick3", "rank10", "compare4", "rate", "gem", "ubsl", "meme"]  # 9 Dec: ubsl replaced "worth" (weakest, 208)
+        ROT = ["review_post", "rank10", "versus", "pick3", "compare4", "rate", "gem", "ubsl", "meme"]  # 9 Dec: ubsl replaced "worth" (weakest, 208)
         n = state.get("photo_n", 0)
         state["photo_n"] = n + 1
         ROT = [r for r in ROT if r != state.get("drop")] + [state["boost"]] * 2 if state.get("boost") else             [r for r in ROT if r != state.get("drop")]  # weekly growth loop: more of the best format, none of the worst
@@ -998,9 +1000,10 @@ def build_extra(ctype, latest, pool, fresh, state):
         return img, caption
     elif ctype == "shardguide":  # weekly carousel: MUST CLAIM / WORTH THE SHARDS / WORTH BUT WAIT
         from fmm import shardguide
-        files, caption = shardguide.build(pool, fresh, OUT, ensure_card)
+        tue = dt.datetime.now().weekday() == 1  # Tuesday = one line of the team, so it never repeats Friday's list
+        files, caption = shardguide.build(pool, fresh, OUT, ensure_card, line=dt.date.today().isocalendar()[1] % 3 if tue else None)
         n = part_no(state, "shardguide")
-        caption = caption.replace("FMM Shard Guide:", f"FMM Shard Guide part {n}:", 1) + f"\n\nPart {n + 1} next Friday at 1 PM 🔔"
+        caption = caption.replace("FMM Shard Guide:", f"FMM Shard Guide part {n}:", 1) + f"\n\nPart {n + 1} next {'Friday' if tue else 'Tuesday'} at 1 PM 🔔"
         if len(files) < 2:
             state["_fallback"] = "versus"
             return render_versus(next_pair(latest, state, pool), fresh)

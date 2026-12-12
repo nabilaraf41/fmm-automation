@@ -1,6 +1,6 @@
 """Weekly "FMM Shard Guide" carousel (owner 16 Nov, leap_fm style): 3 slides = MUST CLAIM / WORTH THE SHARDS /
 WORTH BUT WAIT, 6 cards each with shard price + one reason. Verdicts = our review score (fmm.review), prices = FC Mobile
-Forum (fmm.shards). Posted Friday 13:00 as an Instagram/Facebook carousel.
+Forum (fmm.shards). Posted Friday 13:00 (all positions) and Tuesday 13:00 (one line) as an Instagram/Facebook carousel.
 """
 import textwrap
 from pathlib import Path
@@ -12,7 +12,10 @@ TIERS = [("MUST CLAIM", "MUST BUY", (40, 200, 90)), ("WORTH THE SHARDS", "WORTH 
          ("WORTH BUT WAIT", "SITUATIONAL", (255, 140, 40))]
 
 
-def pick(pool, fresh_ids=()):
+LINES = [("ATTACKERS", {"ST", "LW", "RW"}), ("MIDFIELDERS", {"CAM", "CM", "CDM", "LM", "RM"}), ("DEFENDERS", {"CB", "LB", "RB", "GK"})]
+
+
+def pick(pool, fresh_ids=(), only=None):
     """{tier verdict: [(review, player, price)]} best score first, newest cards first on ties, 6 per tier."""
     forum = shards.forum_cards()
     ok = shards.prices(forum)
@@ -22,7 +25,7 @@ def pick(pool, fresh_ids=()):
     rows = []
     for k, price in ok.items():
         p = idx.get(k)
-        if not p or p["name"] in seen:
+        if not p or p["name"] in seen or (only and p["pos"] not in only):
             continue
         r = rv.review(p, pool)
         a, fc = art.get(k, ({}, {}))
@@ -38,10 +41,10 @@ def pick(pool, fresh_ids=()):
     return out
 
 
-def slide(title, color, items, out, n):
+def slide(title, color, items, out, n, head="FMM SHARD GUIDE"):
     img, d, _ = brand.base("event", None, (1080, 1350))
     img = img.convert("RGBA"); d = ImageDraw.Draw(img)
-    d.text((540, 95), "FMM SHARD GUIDE", font=brand.label_font(34), fill=(255, 255, 255), anchor="mm")
+    d.text((540, 95), head, font=brand.label_font(34), fill=(255, 255, 255), anchor="mm")
     tw = d.textlength(title, font=brand.font("Anton-Regular.ttf", 92))
     d.rounded_rectangle((540 - tw / 2 - 40, 130, 540 + tw / 2 + 40, 250), 30, fill=color + (255,))
     d.text((540, 190), title, font=brand.font("Anton-Regular.ttf", 92), fill=(10, 10, 10), anchor="mm")
@@ -58,8 +61,10 @@ def slide(title, color, items, out, n):
     return out
 
 
-def build(pool, fresh, outdir, ensure_card):
-    picked = pick(pool, set(map(str, fresh)))
+def build(pool, fresh, outdir, ensure_card, line=None):
+    """line 0-2 = attackers / midfielders / defenders only (Tuesday), None = all positions (Friday)."""
+    name, only = LINES[line] if line is not None else ("", None)
+    picked = pick(pool, set(map(str, fresh)), only)
     files, lines = [], []
     for n, (title, verdict, color) in enumerate(TIERS, 1):
         items = []
@@ -82,9 +87,9 @@ def build(pool, fresh, outdir, ensure_card):
                 items.append((r, p, price))
         if not items:
             continue
-        files.append(slide(title, color, items, Path(outdir) / f"guide_{n}.png", n))
+        files.append(slide(title, color, items, Path(outdir) / f"guide_{n}.png", n, f"BEST {name}" if name else "FMM SHARD GUIDE"))
         lines.append(f"{title}: " + ", ".join(f"{p['ovr']} {p['name']} ({price:,})" for _, p, price in items))
-    caption = ("FMM Shard Guide: what to spend your Star Shards on this week 💎🔥\n\n" + "\n\n".join(lines) +
+    caption = (f"FMM Shard Guide: {'best ' + name.lower() + ' for your Star Shards' if name else 'what to spend your Star Shards on'} this week 💎🔥\n\n" + "\n\n".join(lines) +
                "\n\nSwipe for all 3 lists 👉 Save this before you spend 📌\n\nPrices: FC Mobile Forum.\n\n"
                "#FCMobile #FIFAMobile #EAFC #FCMobileShards #FMM")
     return files, caption
