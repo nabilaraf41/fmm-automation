@@ -188,7 +188,7 @@ if __name__ == "__main__":
         print("atb meme skipped:", str(ex)[:150])
     try:  # 22 Nov: 2 extra YouTube-only stop-game Shorts a day (10:00 + 15:00) for the 10M Shorts views goal
         from fmm import ytextra
-        y = ytextra.post_due(now) if quiet() or ytextra.us_evening(now) else None  # 12 Dec: quiet() blocked the US slot
+        y = ytextra.post_due(now) if quiet() or ytextra.night_window(now) else None  # 12 Dec: quiet() blocked the US slot
         if y:
             print("youtube extra short:", y)
     except Exception as ex:

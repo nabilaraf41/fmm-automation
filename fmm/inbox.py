@@ -119,7 +119,7 @@ def mark_pack(f):
     STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
-LONG_HOUR = 18  # BDT; own data: 21:00 posts score best, so long videos land 3 h before (YouTube needs time to index)
+LONG_HOUR = 23  # BDT; owner 12 Dec: 5 PM UK, 6 PM Europe, 9 PM Dubai (long videos earn by country); was 18
 
 
 def long_titles():
@@ -140,7 +140,8 @@ def post_long():
     Drive files named 'long …' (e.g. 'long full match vs real madrid.mp4'), oldest first, each posted once."""
     import datetime as dt
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))  # BDT
-    if now.hour < LONG_HOUR:  # long videos go out 18:00 BDT: indexed before the 20-23h BD/India viewing peak
+    now -= dt.timedelta(hours=2)  # 23:00-01:59 counts as one evening, so a run just after midnight still posts it
+    if now.hour < LONG_HOUR - 2:
         return None
     st = state()
     done = st.setdefault("long", {})

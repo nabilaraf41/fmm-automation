@@ -7,22 +7,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "ytextra"
-HOURS = (10, 15)  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
+HOURS = (10,)  # 12 Dec: 15:00 moved to the UK / Europe evening (night_window)  # owner 4 Dec: 2 a day again, famous stars only (22 Nov level: avg 13K; 9-11/day on 3 Dec was too many) # 3 Dec: 9-11 Shorts/day cannibalised (extras fell to 30-1K views) -> 1 extra a day  # 24 Nov stats: YouTube-only stop game = our best Short (avg 13K, best 32K)
 QUOTA = 20  # uploads cost ~100 units since Dec 2025; 10+ a day worked
 
 
-def us_evening(now):
-    """05:00-06:19 BDT = 6-7:19 PM US East / Canada (owner 11 Dec). 80 min, so a ~55 min run always hits it; 40 min clear of 07:00."""
-    return 5 * 60 <= now.hour * 60 + now.minute < 6 * 60 + 20
+def night_window(now):
+    """Own windows outside quiet(), 80 min so a ~55 min run always hits them (owner 12 Dec: cover the high-pay countries):
+    "eu" 00:10-01:29 BDT = 6-7:30 PM UK, 7-8:30 PM Germany / France / Spain; "us" 05:00-06:19 BDT = 6-7:19 PM US East / Canada."""
+    m = now.hour * 60 + now.minute
+    return "eu" if 10 <= m < 90 else "us" if 300 <= m < 380 else None
 
 
 def due_count(now, log):
-    """(stop games done, stop games due). The US one counts alone: a missed one is never caught up at 10:00 (12 Dec)."""
-    today, early = now.strftime("%Y-%m-%d"), us_evening(now)
-    done = sum(1 for e in log if e.get("at", "")[:10] == today
-               and ("05" <= e["at"][11:13] < "07" if early else "07" <= e["at"][11:13] < "21")
+    """(stop games done, stop games due). Each night window counts alone: a missed one is never caught up at 10:00 (12 Dec)."""
+    today, w = now.strftime("%Y-%m-%d"), night_window(now)
+    lo, hi = {"eu": ("00", "03"), "us": ("05", "07")}.get(w, ("07", "21"))
+    done = sum(1 for e in log if e.get("at", "")[:10] == today and lo <= e["at"][11:13] < hi
                and (e.get("type") in ("yt_stopgame", "stopgame") or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
-    return done, 1 if early else sum(1 for h in HOURS if now.hour >= h)
+    return done, 1 if w else sum(1 for h in HOURS if now.hour >= h)
 
 
 def post_due(now):
@@ -60,7 +62,7 @@ def post_due(now):
         caption = (f"Can you stop on {say} {target['ovr']}? 🤔\n\nPause on him and comment how many tries it took 👇\n\n"
                    "#FCMobile #FIFAMobile #EAFC #Shorts #FMM")
     stop = {"stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"}
-    if kind_ == "redo" or done_today >= 1:  # owner 6 Dec: 2nd stop game a day (15:00) goes everywhere, not YouTube only
+    if kind_ == "redo" or night_window(now) == "eu":  # 12 Dec: the everywhere one is now the UK / Europe one;  # owner 6 Dec: 2nd stop game a day (15:00) goes everywhere, not YouTube only
         return poster.post("reel", media, caption, "both", "stopgame", extra=stop)  # (also redo: missed stop games, 2 Dec)
     vid = youtube.upload(media, caption)[0]
     try:

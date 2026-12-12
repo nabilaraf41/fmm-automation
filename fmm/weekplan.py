@@ -44,14 +44,14 @@ def plan(start=None, days=None):
                     for p in players[:1] if ctype.startswith("review") else []:
                         st["featured"] += [str(p["id"]), f"{p['name']}|{p['ovr']}|{p['pos']}"]
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")
-                if slot == "1700":  # extras between the main slots
-                    lines.append(f"| 18:00 | Long video (YouTube + Facebook) if a full match is waiting in Drive |")
+                if slot == "2200":
+                    lines.append("| 23:00 | Long video (YouTube + Facebook) if one is waiting in Drive |")
                 if slot == "1900" and day.weekday() == 6:
                     lines.append("| 20:00 | Recap long video: Top 5 posts of the week |")
             lines.append("")
     finally:
         slots.dt = real_dt
-    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, 2 extra YouTube stop-game Shorts.", ""]
+    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, stop games at ~00:30 (UK / Europe), ~05:30 (US) and 10:00 (US West).", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     return "\n".join(lines)
 
