@@ -22,6 +22,18 @@ THANKS = ["Thanks bro 🔥 Who's your best card?", "Appreciate it 🙌 What shou
           "Thank you! Who do you want in the next one?", "Glad you liked it 🔥 Rate it 1-10?"]
 OPINION = ["Fair take! Who would you pick instead?", "Interesting 👀 What's your OVR?",
            "Respect! Who's your striker right now?", "Could be! Better than your main card?"]
+# owner 12 Dec: people who won the stop game on YouTube always get a reply that makes them want the next round
+HOOKS = ["Okay you're actually good 😳 Tomorrow's player is faster. Subscribe so you don't miss your rematch",
+         "That was too easy for you 😤 I'm coming back with a harder one. Subscribe and prove it wasn't luck",
+         "1-0 to you 👏 Next round is tomorrow. Subscribe, I want my revenge",
+         "Those reflexes are serious 🔥 Subscribe and let's see how long your streak lasts",
+         "Lucky or skilled? 👀 Only the next one will tell. Subscribe and come back tomorrow",
+         "You beat me today 😭 Subscribe, you're not escaping the next one",
+         "Respect 🫡 Now do it 3 days in a row. Subscribe and start your streak",
+         "Goalkeeper reactions 🧤 A new one drops every day. Subscribe and keep your record alive",
+         "Nice one 👑 Which player should I try to beat you with next? Subscribe so you see if I pick him",
+         "You made that look easy 😮\u200d💨 Day 1 done. Subscribe for Day 2"]
+WIN = re.compile(r"\b(i (did|got|stop+ed|can)|did it|got (it|him)|stop+ed|easy|ez+|(1st|2nd|3rd|first|second|third|one|\d+) (try|tries|attempt|time)s?)\b", re.I)
 CODE_Q = "Redeem at redeem.fcm.ea.com ⏳"
 PACK_Q = "No guarantee, just what we test 🙏"
 
@@ -55,6 +67,13 @@ def reply_for(text, rnd):
     return rnd.choice(OPINION)
 
 
+def yt_reply(text, rnd, used):
+    """YouTube: a win gets the next of the 10 hooks, anything else the normal reply."""
+    if "?" in text or not WIN.search(text) or re.search(r"\b(not|never|can'?t|didn'?t|ai)\b", text, re.I):
+        return reply_for(text, rnd)
+    return HOOKS[sum(m in HOOKS for m in used) % len(HOOKS)]
+
+
 def ig_targets(media_id, me):
     j = poster.call("GET", f"{media_id}/comments", params={"fields": "id,text,like_count,username,replies{username}", "limit": 50})
     out = []
@@ -80,12 +99,16 @@ def fb_targets(obj_id):
 def yt_targets(video_id):
     """Top-level YouTube comments of one video -> (likes, length, comment id, text). Needs the force-ssl login."""
     from fmm import youtube
-    r = youtube.service().commentThreads().list(part="snippet", videoId=video_id, maxResults=50,
+    r = youtube.service().commentThreads().list(part="snippet,replies", videoId=video_id, maxResults=50,
                                                  textFormat="plainText").execute()
     out = []
     for t in r.get("items", []):
         c = t["snippet"]["topLevelComment"]
         sn = c["snippet"]
+        me = t["snippet"]["channelId"]
+        if any((x["snippet"].get("authorChannelId") or {}).get("value") == me
+               for x in [c] + t.get("replies", {}).get("comments", [])):
+            continue
         out.append((sn.get("likeCount", 0), len(clean(sn.get("textDisplay"))), c["id"], clean(sn.get("textDisplay"))))
     return out
 
@@ -122,7 +145,8 @@ def run():
             except Exception as ex:
                 print(f"{platform} comments skipped:", str(ex)[:120]); continue
             for likes, _, cid, text in sorted(cands, reverse=True)[:left]:
-                msg = polish(reply_for(text, rnd)).split("\n")[0]
+                raw = yt_reply(text, rnd, st["replied"].values()) if platform == "youtube" else reply_for(text, rnd)
+                msg = raw if raw in HOOKS else polish(raw).split("\n")[0]
                 try:
                     send(cid, msg)
                 except Exception as ex:
@@ -140,4 +164,6 @@ if __name__ == "__main__":
     r = random.Random(1)
     assert "redeem" in reply_for("where do i use the code?", r).lower()
     assert not worth_replying("🔥🔥") and worth_replying("nice card bro")
+    assert yt_reply("I did it first try", r, []) == HOOKS[0] and yt_reply("got him", r, HOOKS[:3]) == HOOKS[3]
+    assert yt_reply("Useless content", r, []) not in HOOKS and yt_reply("i didn't get it", r, []) not in HOOKS
     run()
