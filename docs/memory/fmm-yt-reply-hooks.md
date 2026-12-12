@@ -1,0 +1,9 @@
+---
+name: fmm-yt-reply-hooks
+description: YouTube comment replies always carry a subscribe hook (10 rotating lines), plus a heart
+metadata:
+  type: feedback
+---
+Owner 12 Dec 2026: always reply to YouTube comments with lines that make people want the next round and subscribe ("Next round is tomorrow. Subscribe, I want my revenge"), never plain "sub my channel" and never a reply without the hook, also under GIF comments. Heart the comment too.
+**Why:** he wants commenters to become subscribers.
+**How to apply:** the 10 lines are HOOKS in fmm/replies.py (cloud uses them for stop-game wins on YouTube, max 2 per video). Hearts only work by hand in Studio > Community (no API). About 15-20 a day, spaced, rotated. Skip insults; "what's your squad" needs his own answer. See [[fmm-browser-logins]].
