@@ -10,7 +10,7 @@ list names) and show its tables + extras (codes, Drive clips, leaks queued in co
 Revert content/clips_state.json + featured.json afterwards (`git checkout -- content`), the plan is a dry run.
 
 **Always remind the owner of the shortcuts** (he forgets them, 30 Nov): end replies with one short line like
-`Shortcuts: Start · Go · All · BU · CHK · STATS · IG · YT · CYCLE · SPON · RADAR · GRP · GRPS · SAVE`, adding a 2-3 word hint for the one that fits next.
+`Shortcuts: Start · Go · All · BU · CHK · STATS · IG · YT · CMT · CYCLE · SPON · RADAR · GRP · GRPS · SAVE`, adding a 2-3 word hint for the one that fits next.
 
 **More owner shortcuts (22 Nov):**
 - **"YT"** = do YouTube collab invites by hand (no scheduled tasks: shared family PC). `git pull`, take every
@@ -20,6 +20,12 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   never the fake @ADDON-_-FCM7), D.E.L.E.T.E F.C (@delete-fc, ~27k): click the search box, type the handle, pick the
   exact channel, "Create link", close the share popup with X, then "Save" ("Changes saved"). If Studio asks to sign in,
   stop and tell the owner (never type passwords). Report a short table.
+- **"CMT"** (owner 12 Dec) = reply to + heart EVERY unanswered YouTube comment of the last 14 days, no questions. Find them with the API
+  (commentThreads allThreadsRelatedToChannelId, no reply from channel UCsM21u8fqgx6btOk7v06d0A), then answer by hand-style in Studio >
+  Community (built-in browser, filter Unresponded + newest; hearts exist only there; ones the filter hides: reply with the API).
+  Every reply = subscribe hook that fits the comment (HOOKS in fmm/replies.py + own variations: tries, player name, pick), rotate lines,
+  10-18 s apart, never two replies to one person's comment. Skip insults, 18+ / "AI slop", gibberish is fine with a friendly line; questions get
+  a real answer + hook; things only the owner knows (his squad) go to him. Check all live through the API, short report.
 - **"CHK"** = check + test everything: `gh run list -w codes.yml -L 10`, last 24 h of content/posted.json (every FB/IG/YT id present? anything
   posted at night, wrong type, fallbacks), dry-build every post type (slots.build_extra), `python -m fmm.weekplan`,
   collab picks; fix what's broken, push, report. Never post from the PC.
