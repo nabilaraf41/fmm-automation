@@ -160,8 +160,10 @@ def post_long():
     # a numbered series ("FMM H2H #4") brings viewers back for the next one (RkReddy "#13", Vishy "Road to 132")
     n = sum(1 for v in done.values() if v != "redo") + 1
     # top H2H/pack videos (Vishy, RkReddy, De MYSTeRIO, Nov 2026) lead with OVR + player + a reaction, never "Gameplay #n"
-    from fmm import facecam
-    goals = sum(1 for _, k in facecam.goals_for(f["id"]) if k == "scored")
+    from fmm import facecam, goals as goalfinder
+    local = download(f)
+    times = facecam.goals_for(f["id"]) or goalfinder.find(local)  # owner 14 Dec: Gemini finds the goals
+    goals = sum(1 for _, k in times if k == "scored")
     best = scorer(f["name"])
     who = f"{best['ovr']} {best['name'].split()[-1]}" if best else ""
     if who and goals >= 2:
@@ -193,10 +195,8 @@ def post_long():
                f"FC Mobile gameplay, FC Mobile 26 H2H, EA Sports FC Mobile best formation, FC Mobile tips{nl}{nl}"
                "#FCMobile #FIFAMobile #EAFC #Gameplay #FMM")
     from fmm import youtube
-    local = download(f)
     # owner rule: ATB facecam bottom-left (calm loops, goal reactions from content/long_goals.json); fails -> no upload
-    from fmm import facecam
-    local = facecam.add(local, local.with_name(local.stem + "_cam.mp4"), facecam.goals_for(f["id"]))
+    local = facecam.add(local, local.with_name(local.stem + "_cam.mp4"), times)
     try:  # 16:9 MrBeast-style cover from a frame at 40%, the player's card if the name has one
         import subprocess
         from fmm import clips, thumb

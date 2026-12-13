@@ -230,6 +230,8 @@ def pick(kind, fresh, db, state):
             return "choose", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday == 4:  # owner 16 Nov: Fri = Shard Guide carousel
             return "shardguide", list(fresh.values()), pool
+        if slot_now() == "1300" and force is None and weekday == 6:  # owner 14 Dec: Sun = cheap beasts guide (guides 10.7k IG views vs XI 2.1k)
+            return "shardguide", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday in (0, 3):  # owner 21 Nov: Mon + Thu = "Build your back four" (2 a week)
             return "backfour", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday in (2, 5):  # owner 21 Nov: Wed + Sat = "Which one is the best attack?" (2 a week)
@@ -1000,10 +1002,10 @@ def build_extra(ctype, latest, pool, fresh, state):
         return img, caption
     elif ctype == "shardguide":  # weekly carousel: MUST CLAIM / WORTH THE SHARDS / WORTH BUT WAIT
         from fmm import shardguide
-        tue = dt.datetime.now().weekday() == 1  # Tuesday = one line of the team, so it never repeats Friday's list
-        files, caption = shardguide.build(pool, fresh, OUT, ensure_card, line=dt.date.today().isocalendar()[1] % 3 if tue else None)
+        tue, sun = (dt.datetime.now().weekday() == d for d in (1, 6))  # Tuesday = one line of the team, so it never repeats Friday's list
+        files, caption = shardguide.build(pool, fresh, OUT, ensure_card, line=dt.date.today().isocalendar()[1] % 3 if tue else None, cheap=sun)
         n = part_no(state, "shardguide")
-        caption = caption.replace("FMM Shard Guide:", f"FMM Shard Guide part {n}:", 1) + f"\n\nPart {n + 1} next {'Friday' if tue else 'Tuesday'} at 1 PM 🔔"
+        caption = caption.replace("FMM Shard Guide:", f"FMM Shard Guide part {n}:", 1) + f"\n\nPart {n + 1} next {'Friday' if tue else 'Tuesday' if sun else 'Sunday'} at 1 PM 🔔"
         if len(files) < 2:
             state["_fallback"] = "versus"
             return render_versus(next_pair(latest, state, pool), fresh)

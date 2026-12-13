@@ -108,7 +108,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
   (`fmm.newplayers`) and redeem codes (`fmm.codes`). Slots (BDT): 07:00 Top 10, 13:00 weekly special, 17:00 Choose 1, 19:00 Top 10, 22:00 Reel (stop game / pack; moved from 21:00 on 26 Nov after slot research).
   Extra stop games (12 Dec, `ytextra.night_window`): 00:10-01:29 UK / Europe evening, 05:00-06:19 US + Brazil evening (Brazilian player, IG + YT). 10:00 + 15:00 stop games and the daily 20:00 green screen dropped 12 Dec (too many posts; green screen Thursday only).
   Extras (leak, shard cost, CR7 family, green screen) go only at ~10:00, ~15:00, ~20:00 (`run_cloud.EXTRA_HOURS`); new codes / new-player drops go out at once.
-  12 Dec (RADAR): superstar duels (`vs`) also Thu + Sun 19:00; Shard Guide Tue (attackers / midfielders / defenders in turn) + Fri (all); plain Top 10 half as often at 19:00; goalkeeper duels use DIV HAN KIC REF POS.
+  12 Dec (RADAR): superstar duels (`vs`) also Thu + Sun 19:00; Shard Guide Tue (attackers / midfielders / defenders in turn) + Fri (all) + Sun (cheap beasts under 5,000 shards, 14 Dec, replaces Sunday XI); plain Top 10 half as often at 19:00; goalkeeper duels use DIV HAN KIC REF POS.
 - Self-chain (12 Nov): each codes.yml run ends by dispatching the next one ~55 min after it started ("Start the next run" step), so runs never stop; cron + Apps Script only restart the chain if it breaks.
 - Backup trigger: Google Apps Script (owner's Google account, GOOGLE_TRIGGER.gs) dispatches codes.yml every hour,
   because GitHub skips scheduled runs on busy days. Uses a fine-grained PAT (Actions write) stored in Script properties.
@@ -124,7 +124,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
    Pack openings: Drive videos named "pack …" → Thu + Sun 21:00 Reel (`slots.build_pack`, caption from
    content/pack_caption.txt); newest unused first, else the least recently used. "meme …" videos feed EA-logic Reels.
    "long …" / full "h2h" videos → one long YouTube + Facebook upload a day at 23:00 BDT, 1440p, ATB facecam, plus a
-  goal-highlight Reel on FB + IG + YT (`inbox.post_long`, goal times in content/long_goals.json).
+  goal-highlight Reel on FB + IG + YT (`inbox.post_long`, goal times in content/long_goals.json, else Gemini finds them: fmm.goals, GitHub secret GEMINI_KEY).
 2. Reel slots: review Reel of next unreviewed confirmed card from this week (trending on YouTube first, then OVR).
 3. Photo slots rotate: review, 1v1 stats comparison, pick-one (3 cards + reactions), guess, top-4 stats table,
    budget XI, rate, hidden gem, "is the event worth it", meme. Design references: assets/references/.

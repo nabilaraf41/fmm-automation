@@ -42,6 +42,7 @@ jobs:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}  # goal times in long videos (fmm.goals); missing = skipped
           TZ: Asia/Dhaka
         run: python -u -m fmm.run_cloud
 

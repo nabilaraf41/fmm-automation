@@ -83,7 +83,7 @@ def describe(ctype, players, st, day):
             "frontthree": "Build your front three (9 attackers with shard prices + budget)",
             "backfour": "Build your back four (12 defenders with shard prices + budget)",
             "attacks": "Which one is the best attack? (3 famous trios as FC Mobile cards)",
-            "shardguide": "Shard Guide carousel (Must claim / Worth the shards / Worth but wait)",
+            "shardguide": "Shard Guide carousel: cheap beasts under 5,000 shards" if day.weekday() == 6 else "Shard Guide carousel (Must claim / Worth the shards / Worth but wait)",
             "stopgame": "Stop game Reel: 'Can you stop on ...?' (this week's new card, else a star)",
             "skip": "Stop game Reel: 'Can you stop on ...?'"}.get(ctype, ctype)
 
