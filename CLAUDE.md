@@ -20,12 +20,11 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   never the fake @ADDON-_-FCM7), D.E.L.E.T.E F.C (@delete-fc, ~27k): click the search box, type the handle, pick the
   exact channel, "Create link", close the share popup with X, then "Save" ("Changes saved"). If Studio asks to sign in,
   stop and tell the owner (never type passwords). Report a short table.
-- **"CMT"** (owner 12 Dec) = reply to + heart EVERY unanswered YouTube comment of the last 14 days, no questions. Find them with the API
-  (commentThreads allThreadsRelatedToChannelId, no reply from channel UCsM21u8fqgx6btOk7v06d0A), then answer by hand-style in Studio >
-  Community (built-in browser, filter Unresponded + newest; hearts exist only there; ones the filter hides: reply with the API).
-  Every reply = subscribe hook that fits the comment (HOOKS in fmm/replies.py + own variations: tries, player name, pick), rotate lines,
-  10-18 s apart, never two replies to one person's comment. Owner 12 Dec: insults, "AI" and 18+ comments get a reply
-  too (short, funny, never insulting back, never denying AI). Questions get a real answer + hook; his squad = NabilAraf41, 127 OVR. Check all live through the API, short report.
+- **"CMT"** (owner 13 Dec: YouTube + Instagram + Facebook, fast, few credits) = answer EVERY unanswered comment of the last 14 days, no
+  collecting or drafting by hand: `python -m fmm.cmt send` in the background (finds + replies, subscribe hook on YT, follow hook on IG / FB,
+  no text = screenshot of the stop). Then answer the few "ASK" lines (questions) by hand through the API with a real answer + hook, and heart
+  the new YouTube comments in Studio > Community (newest; hearts exist only there). Insults, "AI", 18+ get a short funny reply, never deny AI;
+  spam gets none. His squad = NabilAraf41, 127 OVR. Short report from the DONE lines.
 - **"CHK"** = check + test everything: `gh run list -w codes.yml -L 10`, last 24 h of content/posted.json (every FB/IG/YT id present? anything
   posted at night, wrong type, fallbacks), dry-build every post type (slots.build_extra), `python -m fmm.weekplan`,
   collab picks; fix what's broken, push, report. Never post from the PC.
