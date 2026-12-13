@@ -1078,10 +1078,12 @@ def build_extra(ctype, latest, pool, fresh, state):
         if len(ranked) < 10:
             state["_fallback"] = "versus"  # label it as what it is, never "Top 10"
             return render_versus(next_pair(latest, state, pool), fresh)
-        label = "/".join(poss) if len(poss) > 1 else pos
+        # 14 Dec: title said "ST/RW/LW/CAM" but the picture "TOP 10 ALL" (Gemini monitor caught it): same plain word on both
+        label = next((n for n, g in (("Attackers", "ST CF LW RW LM RM CAM"), ("Midfielders", "CM CAM CDM LM RM"), ("Defenders", "CB LB RB LWB RWB"))
+                      if set(poss) <= set(g.split())), "/".join(poss)) if len(poss) > 1 else pos
         if stat.startswith("PS_"):
             label = "players"  # "Top 10 players by Trickster PlayStyle"
-        post = {"id": "slot", "type": "top10", "position": label if len(poss) == 1 else ("ICONS" if icons else "ALL"), "title": f"by {STAT_NAME[stat]}", "subtitle": "latest cards",
+        post = {"id": "slot", "type": "top10", "position": "ICONS" if icons else "PLAYERS" if label == "players" else label.upper(), "title": f"by {STAT_NAME[stat]}", "subtitle": "latest cards",
                 "players": [{"name": p["name"], "card": p["card"], "ovr": p.get("ovr"), "pos": p.get("pos"),
                              "stat": f"{"Lv." if stat.startswith("PS_") else stat + " "}{val(p)}"} for p in ranked]}
         if icons:

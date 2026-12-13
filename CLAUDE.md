@@ -70,7 +70,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   - 15 Dec: CHK + GRP + CMT + SPON + IG incl. a message to tazeafc, fcthunder_ea, newcomer_fm
   - 16 Dec: CHK + GRP + CYCLE
   - 17 Dec: CHK + GRP + CMT + GRPS + STATS (new times and duels vs the old ones, drop the weakest); LAST, after 8:20 PM: did the
-    green-screen reveal post? Exams end: remind him of MONITOR.gs paste + recording.
+    green-screen reveal post? Exams end: remind him of recording (MONITOR.gs is live since 14 Dec; Claude updates it in the browser).
   - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun; CMT Tue, Thu, Sun.
   Missed a day: do that day's special job (not its GRP) together with today's. Job already done today: don't repeat it.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
