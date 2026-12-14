@@ -56,7 +56,9 @@ def find(video):
                 break
             time.sleep(5)
             f = requests.get(f"{API}/v1beta/{name}", headers=h, timeout=60).json()
-        for m in MODELS:  # busy, limit or gone -> the next model
+        for k, m in enumerate(MODELS * 4):  # busy, limit or gone -> the next model; both busy -> wait 1, 2, 3 min (503 on 14 Dec)
+            if k and k % len(MODELS) == 0:
+                time.sleep(30 * k)
             r = requests.post(f"{API}/v1beta/models/{m}:generateContent", headers=h, timeout=600, json={
                 "contents": [{"parts": [{"file_data": {"mime_type": "video/mp4", "file_uri": f["uri"]}}, {"text": ASK}]}],
                 "generationConfig": {"responseMimeType": "application/json"}})
