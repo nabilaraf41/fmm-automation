@@ -1146,8 +1146,9 @@ def build_extra(ctype, latest, pool, fresh, state):
                 break
         if not four:
             return render_versus(next_pair(latest, state, pool), fresh)
-        post = {"id": "slot", "type": "pick3", "title": "Pick one", "subtitle": f"{four[0]['ovr']} OVR {pos}",
-                "cards": [p["card"] for p in four]}  # owner 9 Dec: react-to-pick layout (love / wow / haha)
+        post = {"id": "slot", "type": "pick3", "title": "Pick one",
+                "subtitle": f"{'/'.join(str(o) for o in sorted({p['ovr'] for p in four}, reverse=True))} OVR {pos}",
+                "cards": [p["card"] for p in four], "names": [p["name"] for p in four]}  # owner 9 Dec: react-to-pick layout (love / wow / haha)
         caption = (f"Choose 1 {pos}: you can only pick ONE 🤔\n\n"
                    + "\n".join(f"{e} {p['ovr']} {p['name']}" for e, p in zip(["❤️", "😮", "😆"], four))
                    + "\n\nReact with your pick and tell me why 👇\n\n" + TAGS)
@@ -1167,7 +1168,7 @@ def build_extra(ctype, latest, pool, fresh, state):
             return render_versus(next_pair(latest, state, pool), fresh)
         ev = program_name(prog)
         post = {"id": "slot", "type": "pick3", "title": "Pick one", "subtitle": f"{three[0]['ovr']} OVR {ev}",
-                "cards": [p["card"] for p in three]}
+                "cards": [p["card"] for p in three], "names": [p["name"] for p in three]}
         caption = (f"🎁 You can only pick ONE {ev} card:\n\n❤️ {three[0]['ovr']} {three[0]['name']}\n"
                    f"😮 {three[1]['ovr']} {three[1]['name']}\n😆 {three[2]['ovr']} {three[2]['name']}\n\n"
                    f"Which one and why? 👇\n\n" + TAGS)

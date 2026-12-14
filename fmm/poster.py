@@ -383,7 +383,7 @@ REEL_ONLY = {"choose", "ubsl", "guess", "family", "oldcards", "versus", "xi", "g
 
 
 def with_cta(caption):
-    if "comment 🙌" in caption.lower():
+    if CTA in caption or "comment 🙌" in caption.lower():
         return caption
     parts = caption.rstrip().split("\n\n")
     if len(parts) > 1 and parts[-1].lstrip().startswith("#"):  # keep hashtags last

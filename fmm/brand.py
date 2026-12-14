@@ -778,6 +778,12 @@ def post_pick3(p):
         img.paste(card, (x + (pw - card.width) // 2, 240 + (ph - card.height) // 2 if p.get("plain") else 300), card)
         if p.get("plain"):  # owner 9 Dec: Use 1 / Bench 1 / Sell 1 post has no reactions under the cards
             continue
+        if p.get("names"):  # the name on the card itself is too small to read on a phone
+            size = 46
+            while size > 24 and d.textlength(p["names"][i].upper(), font=label_font(size)) > pw - 30:
+                size -= 2
+            d.text((x + pw // 2, 815), p["names"][i].upper(), font=label_font(size), fill=WHITE, anchor="mm",
+                   stroke_width=3, stroke_fill=PURPLE)
         em = Image.open(EMOJI / f"{reacts[i]}.png").convert("RGBA")
         em = em.resize((150, int(150 * em.height / em.width)), Image.LANCZOS)
         img.paste(em, (x + (pw - em.width) // 2, 240 + ph - em.height - 40), em)
