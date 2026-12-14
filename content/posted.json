@@ -5187,5 +5187,20 @@
   "stop": "famous",
   "stop_id": "f30922830",
   "stop_name": "124 Cruyff"
+ },
+ {
+  "at": "2026-12-15 05:34:46",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/ytextra/slot.mp4",
+  "type": "stopgame",
+  "stop": "famous",
+  "stop_id": "f24055244",
+  "stop_name": "121 Casemiro",
+  "skip": [
+   "facebook"
+  ],
+  "caption": "Can you stop on Casemiro 121? 🤔\n\nPause on him and comment how many tries it took 👇\n\n📩 Comment CODES and I'll DM you every working FC Mobile code\n\n#FCMobile #FIFAMobile #EAFC #Shorts #FMM",
+  "instagram": "17893891572624156",
+  "youtube": "3PDCm72E6_I"
  }
 ]
