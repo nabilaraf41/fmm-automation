@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from fmm import poster, youtube
 from fmm.replies import HOOKS, SPAM, WIN
 
-DAYS, CAP = 14, 160  # per platform and run
+DAYS, CAP = 14, {"yt": 160, "fb": 160, "ig": 40}  # per run; Instagram suspended @fc_fmm for 5 min on 12 Dec: keep replies few and slow
 YT_ME = "UCsM21u8fqgx6btOk7v06d0A"
 LOVE = ["Love the energy 🔥 Subscribe and bring it to tomorrow's challenge", "❤️ Appreciate you. Subscribe, tomorrow's one is even harder",
         "This one's for you 🫡 Subscribe, something new drops every day", "You get it 🔥 Subscribe and don't miss the next one"]
@@ -142,7 +142,7 @@ def job(p, send):
     i, n, bad = random.randrange(50), 0, 0
     rows = find(since)
     for cid, who, text, cap in rows:
-        if n >= CAP or bad >= 5:
+        if n >= CAP[p] or bad >= 5:
             print(p, "stopped early"); break
         if SPAM.search(text) or len(text) > 200 or "recomiendo" in text.lower():
             print(p, "SPAM", who, "|", text[:60].replace("\n", " ")); continue
@@ -155,7 +155,7 @@ def job(p, send):
                 post(cid, m)
             except Exception as e:
                 bad += 1; print(p, "FAIL", cid, str(e)[:140]); continue
-            time.sleep(random.uniform(4, 7))
+            time.sleep(random.uniform(4, 7) * (4 if p == "ig" else 1))
         n += 1
         if not send:
             print(p, line, "->", m[:45])

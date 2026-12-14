@@ -16,6 +16,12 @@
     "published": 43,
     "pending": 11,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 45,
+    "pending": 13,
+    "declined": 0,
+    "removed": 0
    }
   },
   "2624821117667745": {
@@ -24,6 +30,12 @@
     "published": 39,
     "pending": 17,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 43,
+    "pending": 17,
+    "declined": 0,
+    "removed": 0
    }
   },
   "2159166074385025": {
@@ -32,6 +44,12 @@
     "published": 24,
     "pending": 1,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 25,
+    "pending": 1,
+    "declined": 0,
+    "removed": 7
    }
   },
   "1021405025361587": {
@@ -40,6 +58,12 @@
     "published": 40,
     "pending": 6,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 40,
+    "pending": 8,
+    "declined": 2,
+    "removed": 0
    }
   },
   "princessmaharaqueenofdubai": {
@@ -48,6 +72,12 @@
     "published": 46,
     "pending": 8,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 48,
+    "pending": 9,
+    "declined": 0,
+    "removed": 0
    }
   },
   "520325568637220": {
@@ -56,6 +86,12 @@
     "published": 29,
     "pending": 26,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 31,
+    "pending": 28,
+    "declined": 0,
+    "removed": 0
    }
   },
   "eafc24": {
@@ -64,6 +100,12 @@
     "published": 50,
     "pending": 4,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 50,
+    "pending": 6,
+    "declined": 0,
+    "removed": 0
    }
   },
   "639920336725031": {
@@ -72,6 +114,12 @@
     "published": 47,
     "pending": 7,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 47,
+    "pending": 11,
+    "declined": 0,
+    "removed": 0
    }
   },
   "1657237897956113": {
@@ -80,6 +128,12 @@
     "published": 36,
     "pending": 21,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 39,
+    "pending": 22,
+    "declined": 0,
+    "removed": 0
    }
   },
   "eafcmobile": {
@@ -88,6 +142,12 @@
     "published": 15,
     "pending": 7,
     "declined": 2
+   },
+   "stats_15dec": {
+    "published": 15,
+    "pending": 9,
+    "declined": 3,
+    "removed": 5
    }
   },
   "2999540823706019": {
@@ -96,6 +156,12 @@
     "published": 3,
     "pending": 6,
     "declined": 1
+   },
+   "stats_15dec": {
+    "published": 3,
+    "pending": 8,
+    "declined": 2,
+    "removed": 0
    }
   },
   "2734589486736971": {
@@ -104,6 +170,12 @@
     "published": 2,
     "pending": 4,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 5,
+    "pending": 4,
+    "declined": 0,
+    "removed": 0
    }
   },
   "150539068987462": {
@@ -112,14 +184,12 @@
     "published": 30,
     "pending": 8,
     "declined": 0
-   }
-  },
-  "861889935431114": {
-   "joined": "2026-12-06",
-   "stats_11dec": {
-    "published": 1,
-    "pending": 0,
-    "declined": 0
+   },
+   "stats_15dec": {
+    "published": 31,
+    "pending": 11,
+    "declined": 0,
+    "removed": 0
    }
   },
   "1917146832481904": {
@@ -129,6 +199,12 @@
     "published": 8,
     "pending": 0,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 12,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
    }
   },
   "851564840332387": {
@@ -138,6 +214,12 @@
     "published": 2,
     "pending": 0,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 6,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
    }
   },
   "1100378175366027": {
@@ -147,6 +229,12 @@
     "published": 2,
     "pending": 0,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 6,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
    }
   },
   "easportsfcmobilelatam": {
@@ -155,6 +243,12 @@
     "published": 38,
     "pending": 11,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 40,
+    "pending": 11,
+    "declined": 0,
+    "removed": 0
    }
   },
   "1289485825138045": {
@@ -163,73 +257,205 @@
     "published": 22,
     "pending": 27,
     "declined": 0
+   },
+   "stats_15dec": {
+    "published": 22,
+    "pending": 27,
+    "declined": 0,
+    "removed": 0
    }
   },
   "mahamudfc": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 9,
+    "pending": 2,
+    "declined": 1,
+    "removed": 0
+   }
   },
   "nexsura": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "3179901652321102": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "265034412144914": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 2,
+    "pending": 7,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "2400346843672275": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "1573453493082183": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 2,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "2934467500098250": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 1,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "1690727485089667": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 2,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "fcmobilevn": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 1,
+    "declined": 2,
+    "removed": 1
+   }
   },
   "477921515415665": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "1103787051317030": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 50,
+    "pending": 2,
+    "declined": 1,
+    "removed": 0
+   }
   },
   "4493992770697122": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "1749405299012029": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "1056716487806872": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "482971584470894": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "232511567356021": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "EAFIFAMOBILE": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "fifamobilemexico": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "1143930167241937": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 0,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "2030217120860756": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 1,
+    "pending": 0,
+    "declined": 0,
+    "removed": 0
+   }
   },
   "313032009067850": {
-   "joined": "2026-12-11"
+   "joined": "2026-12-11",
+   "stats_15dec": {
+    "published": 33,
+    "pending": 9,
+    "declined": 0,
+    "removed": 0
+   }
   }
  },
- "next_review": "2026-12-13",
+ "next_review": "2026-12-17",
  "posted": {
   "2026-12-06": {
    "photo": "codes, 10+3 new groups + 20 old (codes earlier)",
@@ -263,6 +489,23 @@
     "eafc24"
    ],
    "note": "owner stopped it (skip fb)"
+  },
+  "2026-12-15": {
+   "photo": "react vote best CAM: Pelé / Maradona / Cruyff 124",
+   "photo_groups": 40,
+   "video": "Iniesta 124 stop game",
+   "video_groups": [
+    "eafc24",
+    "1103787051317030",
+    "princessmaharaqueenofdubai",
+    "639920336725031",
+    "frannkfifa",
+    "2624821117667745",
+    "1021405025361587",
+    "easportsfcmobilelatam",
+    "1657237897956113",
+    "313032009067850"
+   ]
   }
  },
  "pending_join": [
@@ -348,7 +591,8 @@
   "721158498913120": "2026-12-09 0 approved",
   "1043021520030813": "2026-12-09 0 approved",
   "eafifamobilevietnam": "2026-12-09 0 approved",
-  "httpsfacebook.comgroupsfcsuperfcmobile": "2026-12-09 0 approved"
+  "httpsfacebook.comgroupsfcsuperfcmobile": "2026-12-09 0 approved",
+  "861889935431114": "2026-12-15 removed 6 of 9 posts"
  },
  "photo_rotation": [
   "ubsl",

@@ -68,7 +68,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   - 13 Dec: CHK (first 11 PM / 12:30 AM / 5:30 AM posts) + GRP + CMT (also: are the 12 Dec replies, ~168, still visible? hidden ones = spam filter, then send fewer)
   - 14 Dec: CHK + GRPS + GRP
   - 15 Dec: CHK + GRP + CMT + SPON + IG incl. a message to tazeafc, fcthunder_ea, newcomer_fm
-  - 16 Dec: CHK + GRP + CYCLE
+  - 16 Dec: CHK + GRP + CYCLE (no Instagram DMs before 19 Dec: suspended for 5 min on 12 Dec; the 3 partner messages wait until then)
   - 17 Dec: CHK + GRP + CMT + GRPS + STATS (new times and duels vs the old ones, drop the weakest); LAST, after 8:20 PM: did the
     green-screen reveal post? Exams end: remind him of recording (MONITOR.gs is live since 14 Dec; Claude updates it in the browser).
   - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun; CMT Tue, Thu, Sun.
