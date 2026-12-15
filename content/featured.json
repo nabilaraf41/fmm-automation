@@ -3159,9 +3159,9 @@
   "Campbell|Ferdinand",
   "Pelé|Zico"
  ],
- "growth_week": "2026-W50",
- "boost": "guess",
- "drop": "worth",
+ "growth_week": "2026-W51",
+ "boost": "rank10",
+ "drop": "pick3",
  "xi_week": {
   "start": "2026-12-13",
   "team": [
