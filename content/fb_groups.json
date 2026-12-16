@@ -274,24 +274,6 @@
     "removed": 0
    }
   },
-  "nexsura": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
-  "3179901652321102": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
   "265034412144914": {
    "joined": "2026-12-11",
    "stats_15dec": {
@@ -319,15 +301,6 @@
     "removed": 0
    }
   },
-  "2934467500098250": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 1,
-    "declined": 0,
-    "removed": 0
-   }
-  },
   "1690727485089667": {
    "joined": "2026-12-11",
    "stats_15dec": {
@@ -335,15 +308,6 @@
     "pending": 2,
     "declined": 0,
     "removed": 0
-   }
-  },
-  "fcmobilevn": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 1,
-    "declined": 2,
-    "removed": 1
    }
   },
   "477921515415665": {
@@ -364,15 +328,6 @@
     "removed": 0
    }
   },
-  "4493992770697122": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
   "1749405299012029": {
    "joined": "2026-12-11",
    "stats_15dec": {
@@ -382,55 +337,10 @@
     "removed": 0
    }
   },
-  "1056716487806872": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
   "482971584470894": {
    "joined": "2026-12-11",
    "stats_15dec": {
     "published": 1,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
-  "232511567356021": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
-  "EAFIFAMOBILE": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
-  "fifamobilemexico": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   }
-  },
-  "1143930167241937": {
-   "joined": "2026-12-11",
-   "stats_15dec": {
-    "published": 0,
     "pending": 0,
     "declined": 0,
     "removed": 0
@@ -586,13 +496,21 @@
   "456493185538711": "2026-12-09 0 approved",
   "586941966864421": "2026-12-09 0 approved",
   "1293053270820447": "2026-12-09 0 approved",
-  "2934467500098250": "2026-12-09 0 approved",
-  "3179901652321102": "2026-12-09 0 approved",
+  "2934467500098250": "2026-12-16: 0 approved since 11 Dec",
+  "3179901652321102": "2026-12-16: 0 approved since 11 Dec",
   "721158498913120": "2026-12-09 0 approved",
   "1043021520030813": "2026-12-09 0 approved",
   "eafifamobilevietnam": "2026-12-09 0 approved",
   "httpsfacebook.comgroupsfcsuperfcmobile": "2026-12-09 0 approved",
-  "861889935431114": "2026-12-15 removed 6 of 9 posts"
+  "861889935431114": "2026-12-15 removed 6 of 9 posts",
+  "nexsura": "2026-12-16: 0 approved since 11 Dec",
+  "fcmobilevn": "2026-12-16: 0 approved since 11 Dec",
+  "4493992770697122": "2026-12-16: 0 approved since 11 Dec",
+  "1056716487806872": "2026-12-16: 0 approved since 11 Dec",
+  "232511567356021": "2026-12-16: 0 approved since 11 Dec",
+  "EAFIFAMOBILE": "2026-12-16: 0 approved since 11 Dec",
+  "fifamobilemexico": "2026-12-16: 0 approved since 11 Dec",
+  "1143930167241937": "2026-12-16: 0 approved since 11 Dec"
  },
  "photo_rotation": [
   "ubsl",
