@@ -28,3 +28,515 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - New formats/shortcuts: Fan Team Rating (demo 18 Dec, not posted), DM shortcut (owner's prompts from IG @nabilaraf41).
 - Goal set by owner: 4M views in 30 days (by ~16 Jan 2027).
 - Open: duplicate monitor emails at nabilaraf41 come from his own Google account (old script trigger or forward), not from the code.
+
+## Before 16 Dec 2026 (from the code history, one line per change)
+
+### 2026-12-15
+- Memory: ligadobd storage is fine
+- Pick one: readable names and real OVRs; no doubled CODES line; monitor reads the full caption
+- Group stats 15 Dec, CAM vote; fewer and slower Instagram replies after the 12 Dec suspension
+- Goal finder: wait and retry when Gemini is busy
+
+### 2026-12-14
+- Top 10: same group name on picture and title; monitor notes
+- Monitor: Gemini watches every long video and emails a review; note when long videos stop
+- Goal finder: only the models that passed the test
+- Gemini finds goals in long videos; Sunday cheap beasts Shard Guide; drop wrong forum prices
+- GRP: photo is always a vote, reusable posting helper
+
+### 2026-12-13
+- CMT: one command answers YouTube, Instagram and Facebook comments
+
+### 2026-12-12
+- Start includes CMT on 13, 15, 17 Dec, then Tue/Thu/Sun
+- CMT: reply to everyone, squad answer
+- Fix one reply line
+- 40 more YouTube subscribe hooks: dare, challenge, revenge, pride
+- CMT shortcut: reply to and heart every unanswered YouTube comment of 14 days
+- Every stop game goes into the Can you stop on him playlist
+- Memory: YouTube reply hooks
+- YouTube replies: stop-game winners get the 10 subscribe hooks in turn, never a second reply
+- Start shortcut: daily 7:30 PM jobs by date, everything open due by 17 Dec
+- More superstar duels (CR7 vs Neymar next), goalkeeper duels, MSN vs BBC, Shard Guide twice a week, fewer plain Top 10s
+- Top 10: one card per player, printed position must match, always 10 cards; day pill above the logo
+- Week plan: show the real slots (no pack / recap, night stop games, reveal)
+- Green screen: save state after posting (KeyError would have reposted it)
+- Extras only at 10:00, 15:00, 20:00; green screen: create output folder (never posted before)
+- Fewer posts: drop 10:00 + 15:00 stop games, green screen Thursday only
+- Brazilian stop game in the US/Brazil evening, 15:00 back (FB+IG), night guard allows planned windows
+- Country timing: long video 23:00, stop game for UK/Europe evening, monitor allows planned night posts
+- Fix US-evening stop game: own 05:00-06:19 BDT window, no 10:00 catch-up
+- Memory notes: owner exams/to-do, spike lesson, GRPS shortcut
+- Day pill top-left (stopped covering photo titles), Top 10 only cards of that position
+
+### 2026-12-11
+- FB groups: left 14 with 0 approved
+- GRPS shortcut: group stats split from GRP
+- Short titles with hashtags, long keyword tags, All without YT/CYCLE/SPON
+- Add All shortcut
+- spike fixes 11 Dec
+- Spike fixes: no repeat stop games, 6 AM US stop game, legend duels, drop weak formats, named long videos
+- FB groups: left 5 weakest, joined 21
+- Add GreyFCM collab partner
+- Replies by hand 11 Dec
+
+### 2026-12-09
+- SAVE 9 Dec: memory notes
+- Post with FMM Publisher (Live app) token; FB DM bot keeps Poster token
+- Collab outreach sent (9 Dec)
+- 16 new YouTube collab invites (9 Dec)
+- Turn off ATB meme + Tuesday teaser (lowest performers, owner 9 Dec)
+- series numbers start: stop game 31, shard guide 5
+- Numbered series: stop game #N + nightly 10 PM line, Shard Guide part N + next-part line
+- ubsl on 10 Dec 13:00 (LW)
+- New post type: Use 1 Bench 1 Sell 1 Loan 1 (2x2, photo+Reel, FB photo); replaces 'worth' in rotation
+- Shorter replies ending in a question; Comment CODES keyword for DMs
+- Handover: YT invites left for 10 Dec
+- Choose 1 = react-to-pick (3 newest cards of a position) + photo on FB too
+- Green-screen meme Reels (32 templates, rotating; Thu box reveal) + new Drive clips folder
+- stop_queue + van Basten (trending)
+- FB: only winning Reel types, max 3/day (reach fell to 2-8 views at 6-9 posts/day)
+- stop_queue: Ronaldinho, R9, Zidane, Messi
+- Stop-game queue (featured.json stop_queue): owner picks next stop games
+
+### 2026-12-07
+- Group review back to 13 Dec
+- FB group stats 7 Dec
+- 7 new FB groups, review 10 Dec
+- GRP: group by group, check previous post status first
+
+### 2026-12-06
+- Gems Reel IG redo keyed on the post log (state flag got overwritten)
+- redo gems Reel on Instagram only
+- Full-video Reel: IG-safe encode (30 fps, 8M cap) + IG-only redo; gems Reel queued for GRP
+- GRP: no links, comment-hook captions, stats each run; 6 Dec log
+- Post 'free'/'full' Drive videos whole: long (YT+FB) + vertical Reel (FB+IG+YT), calm ATB facecam
+- 15:00 stop game on FB+IG+YT (2 a day everywhere); Ronaldinho fresh stop game weekly; new card order daily
+- Codes: keep dashed codes whole; 3+ new codes -> one list post (was 14 posts, 11 YT uploads)
+- Stop game title: full name (Hamza Choudhury)
+- SPON shortcut: check and reply to sponsor shops
+
+### 2026-12-05
+- CYCLE = whole collab job in one command
+- Fit long names in Reel headlines; CYCLE shortcut; post-and-ghost rules
+
+### 2026-12-04
+- Memory notes (4 Dec)
+- Repost winning stop games (10K+ YouTube views, 3-14 days old) once with a new title
+- Stop games: 56 world-famous stars, 2 extras a day (10:00 + 15:00) famous only
+- ATB meme before the stop-game extra (was blocked 2 days); trial Reels for carousel, VS and Choose Reels
+- Trial Reels back on (owner 4 Dec)
+- Nightly views email; monitor: no false alarms from cut captions
+
+### 2026-12-03
+- Numbered VS series: Tue + Fri 17:00 (instead of Choose 1)
+- Fix poster syntax
+- Facebook: no comment bait, no repeated caption; RADAR 3 Dec
+- Follower pill never covers a title; carousel Reel from the clean slide; code check retries a timeout
+- No weird times: extras spaced 40+ min, nothing at night, codes from 07:00; bad titles never upload
+- Tool: password-locked secrets backup
+- Monitor: fallback Gemini models when one is busy
+- Monitor: Facebook views alert + copy-to-Claude box
+- Stop game: named card always big on the left, so any YouTube frame shows him
+- ATB: 27 new Flow clips, one line per post format
+- Workflow: post one stop game now
+- Memory: new published Meta app
+- Token tool: fix pattern
+- Token tool: read a local gitignored file
+- Token tool: wait for the clipboard
+- Token tool: read the clipboard
+- Tool: make the Page token for the published app
+- Privacy policy for the FMM Poster app (needed to take it out of Development mode)
+- Memory: Flow recipe and clip list
+
+### 2026-12-02
+- MONITOR.gs: Apps Script + Gemini watchdog, emails only on problems; posts log their caption
+- Stop game: named player at YouTube's measured frames + in every frame, clear of badge; guess answer told once, never a title
+- Reposts count toward the 1 extra a day limit (they ran hourly)
+- Photo Reels: bigger post (ATB clip cropped to 470), clear of the sub badge in every frame (pulse 2%)
+- Photo Reels end above the sub badge (hints were hidden under it)
+- Stop game: TARGET LOCKED brackets on the target card (idea: @tonistelk locked-on)
+- Flow rule: phone held sideways like gaming
+- Guess answer goes at the end of the next caption, never the title/first line
+- Flow plan batch 2: 30 more clips (48 total)
+- Flow plan for 19 Dec: 18 ATB clips (one per format, calm, looping) + 6 photos
+- 3 Dec: 1 YouTube extra a day (was 3); every Reel loops (no fades, no progress bar); stop game first 0.4 s = named player
+- Stop game = seamless loop Reel: no intro, no music fade, no progress bar; frame 0 = named player
+- Stop game: 1.5 s YOUR TARGET intro (not 3 s), then the spin
+- Stop game: named player fills the first 3 s (YT app list frame ~1 s in showed another card)
+- Stop game: named player fills the 1st second (Shorts shelf frame); redo 16 stop games from 28 Nov everywhere at the same slots
+- IG watchdog: last 2 posts missed IG -> post without collab until it works
+- Old card database: 323 renders FIFA Mobile 17-20 (PC) + index; dead hosts remapped
+- Old card battles twice a week (Wed + Sun 20:30)
+- Legend 2018 vs 2026 star VS posts (9), queued in old card battles; old card archive downloader
+- Old card battles: VS badge between cards
+- Old card battles: CR7 Madrid vs Juve + 2018 vs now (Messi, Mbappe, Kane, Modric), Wed 20:30 own slot
+- Family concept: 5 pairs (CR7, Messi, Zidane, Maldini, Dinho), one per Saturday; unbuildable card skips
+- CR7 vs CR7 JR silhouette concept: own slot Sat 20:30, 6 s Reel, FMM CONCEPT label
+- HANDOVER + CHK: IG outage note, CHK checks every platform id
+- savestate: number lists (collab counts) are replaced, never unioned
+- Fix: IG posting broken since 27 Nov (collab stats list crash); collab errors never block a post
+
+### 2026-11-30
+- Photo Reels: post image ends at IG safe line (y 1650), ATB clip unchanged
+- Stop game text inside IG safe box (measured from ekkobuild ratio Reel)
+- Design playbook: Reel safe zones + 3:4 grid crop; ekkobuild study note
+- Audio 4 dB quieter (-18 LUFS), ATB voice no boost: viewers said too loud
+- Stop game: 36 famous-first cards (never empty), faster 0.11 s switch
+- ATB auto: different NO player each meme
+- Week plan extras line matches current extras
+- Weekly Tue-night check (followers, IG collab %, RADAR) in report; Guess = 14 s Reel Wed+Sat 17:00; auto ATB memes; clean.py warning
+- 30 Nov stats: Choose 1 Reel 6 s, goal Reels off, Mon 19:00 Front Three
+- Codex handover: AGENTS.md points to full chat history, IG/RADAR shortcuts; memory sync
+- Remind owner of shortcuts in every reply
+- Owner shortcut RADAR: weekly FC Mobile outlier Shorts -> patterns -> 5 original ideas (free, YouTube API)
+
+### 2026-11-26
+- 5 new verified goal Reels from the 16 Nov matches: Kaka hat-trick, Rummenigge, Olise, Rice, Best goal vote
+- Docs: evening slot is 22:00
+- Evening slot 21:00 -> 22:00 BDT (slot research 26 Nov: niche uploads at 22-24 get 1.49x, our 21:00 was the weakest)
+- SAVE 26 Nov: memory notes
+- STATS 26 Nov: goal/special, shard cost, teaser, legends photos -> Reel only (photo copies 200-1,300 views vs Reels 1-7K)
+- CHK fix: stop game now finds all new 122-124 cards of the week (built missing images; was only top 24 with images) and never repeats a player
+- Ponytail ultra in every chat (owner)
+- Covers redesigned from the 16 most-viewed FC Mobile Shorts: bright moment / green pitch, coloured aura on the card, short title, max 2-word name, no arrows; HUD cropped
+- Goal Reel covers: remove the false hard-coded '3 GOALS IN ONE GAME' line (title only, like top Shorts); Nico Williams cover replaced on YT + FB
+- Stop game: every new 122-124 card of the week first (shared by 21:00 + YouTube extras), then famous; weekly report compares new vs famous
+
+### 2026-11-24
+- Sub badge: milestone step grows with the channel (500 / 1K / 10K / 100K)
+- Milestone badge on every post (owner design, approved 26 Nov): '1,499 BE THE 1,500TH!' arrow to Subscribe on Reels; followers pill on photos/carousels
+- clips state
+- Handover for any agent (Codex/Antigravity): AGENTS.md + GEMINI.md point to CLAUDE.md; status 25 Nov; owner clips g5/g6; ig skills
+- SAVE: memory notes backup
+- collab prefs for front three
+- Stats update 24 Nov: Tuesday Front Three replaces Best XI by stat; 3 YouTube-only stop-game Shorts a day
+- savestate keeps collab config + stats from cloud runs
+- not_visible partners
+- CHK fixes: missed slot posts before an early one (07:00 Top 10 was lost); IG collab: drop + remember 'User not visible' partners instead of losing the whole invite
+- Weekly Tuesday 'Guess who's coming?': EA's teaser read from @easfcmobile via business discovery, FMM frame, photo + Reel (the day's extra)
+
+### 2026-11-23
+- Stop game: + national heroes of top-paying YouTube countries (Pulisic, Cahill, Davies, Kane, Muller, Shaqiri, Laudrup, Cruyff, Odegaard)
+- elite_fc.02 preferred on Reels
+- Stop game: owner's famous order (CR7, Messi, Neymar, Yamal, Vini, Haaland, Zlatan, Ronaldinho, Zidane, Hamza, Chhetri) then 3 new cards, repeat; Hamza/Chhetri from FC Mobile Forum
+
+### 2026-11-22
+- Owner shortcuts: YT (YouTube invites by hand), CHK, STATS, SAVE
+- Google Flow prompt sheet (from YouMind library study)
+- Thursday 15:00: new players' shard cost post (photo + Reel), the day's one extra
+- Codes: remove unused YouTube check
+- Unblock RZPROBE
+- Codes: FC Mobile Forum alone is enough (owner: RZPROBE was a real Vietnam code); no YouTube check, no word filter
+- Check-all fixes: goal Reels and specials alternate days; no shared player in Sunday Who-wins pairs
+- Reject RZPROBE test code
+- Codes: never post an unconfirmed code (2+ other YouTube channels must mention it); block test entries (RZPROBE posted by mistake 22 Nov)
+- Partner YouTube handles from Instagram bios
+- YouTube mentions: handles read from partners' Instagram bios; D.E.L.E.T.E F.C (27K) joins the big rotation
+- YouTube handles of partners
+- YouTube: @mention partners with YouTube channels on every Short (no collab API exists)
+- YouTube push for 10M Shorts views: 2 YT-only stop-game Shorts a day (10:00, 15:00) within API quota; collab invites on stop game
+- newcomer_fm only on carousels + Top 10/new-card photos (what he accepts)
+- newcomer_fm always invited
+- Collabs: 'keep' list never held; newcomer_fm on every post (owner 22 Nov)
+- Restore aftab.fc photo-only collab rule
+- Collab stats refresh 22 Nov (accept/pending)
+- Collabs: track pending/accepted per partner; hold partners who ignore invites (5+ pending no accept, or <15% after 10)
+- Top 10 as IG carousel (list + 3 card slides) + 7 s Reel; Best goal vote Reel from verified goals, per-goal scorer card
+- Upgrade (22 Nov): 1 extra post/day 10-22h, Top 10 Reels 7 s + star names, stop game nightly, carousels (+Reel) for Back Four/Best Attack, Sun Legends vs Legends, throttled stats
+- Upgrade plan draft (data + 17 competitor channels)
+
+### 2026-11-21
+- BU text matches the 22 Nov plan
+- Post less, better (22 Nov stats): trial copy Reels off; choose/versus/xi as Reel only
+- Update report 22 Nov: stats + recommendations
+- Attack post Wed+Sat, back four Mon+Thu (2 a week each); 10-post plan tables
+- Goal Reels back: scoreboard-verified goals (Nico Williams, Dembele x2), scorer from in-game pop-up, max 1 a day
+- Attack post: 30 famous trios, no repeats for 10 weeks; 10-week plan table for both formats
+- Mon 13:00: 'Build your back four' (defenders x shard prices + budget)
+- Sat 13:00: 'Which one is the best attack?' (3 famous trios as FC Mobile cards, comment 1/2/3)
+
+### 2026-11-19
+- Playbook: goal + fail Shorts study (138 Shorts)
+- Pause all gameplay clip/goal Reels (owner 19 Nov); slots fall back to card formats
+
+### 2026-11-18
+- Clip Reels only from short owner-cut goal clips (<=40 s); full recordings gave whistle moments, not goals
+- CR7 real ages Reel (21-25, free-licence photos, credited)
+
+### 2026-11-16
+- Collab partner: addon_fcm
+- Fri 13:00: weekly Shard Guide carousel (3 tiers x 6 cards, Forum prices); Forum-only price fallback; weekplan labels
+- Tue 13:00: Best XI by a stat on the pitch (Pace/Dribbling/Shooting/Physical/Defending/Passing, weekly); aftab.fc invited on photos only
+- Guess clue: HEROES spelling
+- Guess the player: extra clue (country / club from other versions, else the card's event)
+- Pitch XI keeps the 'Best Budget XI' title that fits (long title overflowed the logo); Icon Top 10 header says ICONS
+- Pitch design can show a stat label per card (Strongest XI by stat); remove hands-on-head photo badge (looked bald)
+- 16 country hero concept cards (125, FMM CONCEPT) queued after the CR7/ATB specials
+- Handover: custom cards + special queue
+- Custom FMM concept cards (cardmaker) + 5 special posts queued: CR7 x Portugal 2003-2026 timeline, 130 Ronaldo tribute, 130 ATB mascot, follower-card call-out, 125 Hamza Bangladesh Hero
+- CR7 tribute Reel: every Cristiano card 116 -> 122 (he retired from Portugal); goal/special Reels up to 2 a day
+- YouTube: auto playlists per post type + comment replies on Shorts (active after re-login with force-ssl scope)
+- Bug sweep: duplicate-post guard, no stale reposts, stop DM retry spam; collabs + elite_fc.02, dfx_eafc
+- Playbook: watch-hours playlist + compilation plan
+- Month-end recap = long searchable compilation (up to 60 Reels, ~10 min, year in title) for watch hours
+- Top 10 PlayStyle lists (Trickster, Finisher, Speed Dribbler, Finesse, Power Shot, Accelerator) in 07:00 rotation; shard-guide study
+- Fresh card stats cache
+- Top 10 / Cheap XI never fall back to a VS post under their label: card stats cached on every fetch (45 days), XI reuses last lineup when prices are down, fallbacks labelled as their real type
+- Long videos newest first (Kaka today); YPP-by-31-Dec plan with channel stats
+- Collabs: + elite_fc.710
+- Collabs v2: up to 5 per post (fallback 3), invite partners by what they accept per post type, weekly stats refresh
+- Collabs: + hamza.dzn_ (agreed)
+- Handover: goal Reels workflow, auto-save hook
+- Goal Reels from owner-confirmed goals: Ronaldinho hat-trick (33 s, 3 goals, ATB goal voice); cloud posts one a day
+- Collabs: double turns for top 3 acceptors; low acceptors reviewed 23 Nov
+- Cheap Beast H2H Lineup on Wed + Sun; 'BU' schedule command (today -> next Thursday); fix 07:00 Top 10 repeat
+
+### 2026-11-15
+- Study: reliable goal detection from H2H videos (scoreboard change + scorer reveal), 5/5 goals found
+- Leak post: NEW ICONS & HEROES coming soon (owner approved FC Mobile Forum as single source); list layout for players without card art
+- No Reels from H2H videos (owner); + fcthunder_ea collab; stop-game keeps correct name; Icon & Heroes leak pending 2nd source
+
+### 2026-11-13
+- Flash the stop-game target once per loop
+- Show the named player in stop-game Reels
+- Restore scheduled publication timing
+- Restore the standard FMM workflow queue
+- Allow one immediate November 13 cloud run
+- Publish the November 13 evening slot early
+- Allow saved rival cards in stop-game Reels
+
+### 2026-11-12
+- Every Reel: ATB's voice with a line that fits the post type (73 clips transcribed), light music under it
+- Collabs: + delete_fc in rotation
+- Collabs: newcomer_fm on the post kinds he accepts (Top 10 + new-card review photos), rotating elsewhere; + aftab.fc
+- Collabs: + aftab.fc in rotation
+- Backup cron every hour (was every 2 h): a failed chain start is caught within the hour
+- Handbook: self-chaining hourly runs
+- Hourly workflow restarts itself ~55 min after each run (self-chain), so no slot is ever skipped; cron + Apps Script stay as backup
+- Collabs: + eafc_jacobek08, goat_editv; rotate partners every post so all get invited daily
+
+### 2026-11-11
+- Collabs: + fc_bangladesh_402 in rotation
+- Handbook: where local secrets live and how to restore cloud secrets
+- Handbook: repo is public now (free Actions minutes); never commit secrets
+- Collabs: + fc_highlightss in rotation; never invite partners on the stop-game wrong-name Reel
+- Collabs: newcomer_fm on every post, 3 smaller pages rotate (2 per day)
+- Collabs: + theeliteelastico, tazeafc; 'Go' startup instructions for any new Claude; handover + memory backup
+- Collab: invite newcomer_fm on every Instagram post
+- Instagram collab invites on every post/Reel (content/collaborators.json, max 3, rotating; fallback without)
+- Handover + memory backup: stop-game, recaps, research (11 Nov)
+- Stop-game: this week's new cards first (old star's name + new card, then reverse), Fri + Sat 21:00 after the Thursday drop; rival loop after
+- Stop-game: reverse of every rival pair after the first 10 (18 posts per cycle)
+- Stop-game: 10 rival pairs in rotation (one per post), other cards never show the day's pair
+- Stop-game Reel twist (owner): title names Messi, the card is CR7 (and the reverse next day) to spark comments
+- New Reel: 'Can you stop on <star>?' card game (9 s loop, ticks, 3 chances); replaces skipped weak 21:00 Reel slots
+- Playbook: top FC Mobile short-form study 11 Nov
+- Remove phone notifications (owner doesn't want them): ntfy alerts and FB-group share list
+- Handover: 11 Nov additions
+- Recap long videos: Sunday Top 5 of the week + month-end Best of (top 10), our best Reels re-cut 16:9 with countdown tags, YT + FB
+- Trial Reel hook tests on Top 10 and Cheap XI (3 rotating hooks each, non-followers only)
+- Phone alerts (ntfy): failures from every hourly run + 21:30 FB-group share list of the day's 2 best posts; Top 10 'Part N' + Icon label; 07:00 Brazil line + #FCMobileBrasil
+
+### 2026-11-10
+- Remove hands-on-head ATB clip (looked bald); repost the 'Comment 🙌' codes post once, its DMs left to ManyChat
+- Playbook: Meta audit (audience Brazil #1, FB views come from groups, DM works)
+- Every post: '📩 Comment 🙌 and I'll DM you every working code' in the caption + as first comment (IG/FB); fmm.dm answers it
+- Handover: DM bot replaces ManyChat
+- Own ManyChat: comment 🙌/code on a 'Comment 🙌' post -> private DM with the codes page + public 'Sent you a DM'; evergreen codes post published once from the cloud
+- Handover: IG replies on
+- Instagram comment replies on (token already has instagram_manage_comments); never reply to promo/spam comments
+- Top 10: numbered (#N), sub-stat lists (Agility, Balance, Finishing, Curve, Sprint, Long shots) and Icon-only lists at 07:00
+- 07:00 becomes a 2nd daily Top 10 (popular stat lists); review stats photo dropped (under 100 views)
+- Drop hands-on-head thumbnail face (hair lost in cutout, looked bald)
+- Playbook: long-video + pack-opening title/thumbnail study, Day N/365 rule
+- ATB reaction cutouts for long-video thumbnails
+- Long videos: face-50% thumbnail (ATB reaction cutouts) + OVR/player/goals title; every post gets a DAY N/365 series label
+
+### 2026-11-09
+- Code captions point to the pinned 'comment 🙌' post (ManyChat DMs the codes page)
+- Playbook: keyword-DM caption pattern (Comment 🙌), evergreen codes post
+- Codes page moved to its own public repo (self-updating, no token); handover note
+- Reels: kinetic clip title (fade + rise) and 3 punch-zoom pulses on photo Reels (motion-reel study)
+- Public codes page: latest 5 codes + copy buttons, rebuilt every codes check, published to a GitHub Pages repo (PAGES_REPO/PAGES_TOKEN secrets)
+- Playbook: FB groups work (99 likes/37 comments vs Page 0-2), daily group routine
+- Top 10 back to the 3-4-3 card grid (owner prefers it over #1 hero + rows)
+
+### 2026-11-08
+- Design playbook: open-source techniques in use
+- Open-source-inspired finish: photos get bloom + vignette + fine grain (easy-pil/filmgrainer ideas, numpy), every Reel gets a gold progress bar (shortsmith idea, ffmpeg)
+- Design upgrades: Top 10 #1 hero + rows, versus split + giant VS, Budget XI big cards, decluttered review with verdict stamp, ATB safe zone kept free (Top 4, Choose 1, versus, review)
+- Design playbook (Canva refs + review of our 13 formats), linked from CLAUDE.md
+- Memory: PC-posting incident 8 Nov
+- run_cloud refuses to run outside GitHub Actions (a PC run posted the 8 Nov leak by mistake)
+- Leak posted 8 Nov 15:12 (from PC by mistake): mark done so the cloud doesn't repost
+- Skip a weak Reel slot (07:00/21:00) when there's no clip, pack, EA-logic or strong new card; photo slots never skip
+- Long videos as a series ('FMM H2H #N: …'), every Short links the newest full match, Monday report lists long-video views
+- Payoff in frame 0: review, clip and pack Reels open on their cover (verdict / goal / final card + ATB face) for 0.7 s; clip title moved below the ATB box
+- Short reaction titles: Budget XI / Top 10 / Choose 1 / versus / gem / pack first lines = player or topic + emoji, details on line 2; YT adds '| FC Mobile' only to short titles
+- clips.peaks: one highlight per 45 s (3-20), the part missing from the last commit
+- Gameplay Reels: player + moment titles (KANE FREE KICK!!, caption/YT title 'Kane Free Kick💀🥶'), one highlight per 45 s (max 20)
+- ATB guard everywhere: review/clip/EA Reels (atb.box), pack Reels, photo badge and long-video facecam stop instead of posting without ATB
+- SWITCH_CHAT.md: every prompt for moving to a new chat or another Claude; fmm.export_chat saves chats to docs/history
+- make_reel raises when no ATB clip (no Reel without ATB, nothing posts); assert test
+- Creator playbook from 8 Nov research; CLAUDE.md points to it
+- Handover: why 18:00 for long videos, queue.py shadowing; highlight goes to all 3 platforms
+- New chats search the full text of earlier chats (docs/history, PC only, gitignored)
+- Handover + memory backup for the next chat (8 Nov)
+- Photo + Reel stay on all platforms; the Reel gets a shorter caption so the FB Page never shows the same text twice in a row
+- Leaks/predictions: build unreleased cards (old render + new event bg), Week 4 Ballon d'Or prediction queued, posts 11:00 BDT
+- All 3 platforms: retry IG 'Media ID not available', 2nd try for any failed platform, no double code Reel, match highlight to FB+YT too
+
+### 2026-11-07
+- ATB Meme: find cards in card_library too; first meme queued (Mbappé 120 vs 119)
+- ATB Meme: NO/YES template with ATB (Flow images), queue in content/atb_meme.json, one a day at 15:00 BDT
+- FB Reel cover: retry ~4 min while Facebook processes the upload (was 'object does not exist')
+
+### 2026-11-06
+- Facecam: fixed 60 fps output (VFR screen recordings made ffmpeg encode at 90000 fps and time out)
+- Cloud: long video before the slot wait (100-min job limit); 1440p encode with veryfast
+- Long videos post at 18:00 BDT (before the 20-23h BD/India peak; own data: 21:00 best)
+- FMM gameplay look: sharpen + light contrast/colour on every gameplay video (goal, pack, long, highlight)
+- Long videos in 1440p (sharper YouTube VP9 encode), facecam box 640x360
+- Re-queue h2h3 long video with ATB
+- Long videos: 'redo' re-posts a match (replaced the upload that had no ATB)
+- EA-logic Reels get ATB with his voice (atb_ea pool); IG goal-highlight Reel from each long video
+- Facecam: handle silent screen recordings (use ATB's voice track only)
+- ATB: 37 new clips in ~30 real places (11 pack with voice, 26 review/EA-logic/hooks); shuffle unused clips so places mix
+- Long video: goal times for h2h3, skip pack/replay files
+- Long videos: also take full H2H recordings (name has h2h, >100 MB); title fallback
+- ATB jersey Reel clips: 9 pack reactions with voice, 3 review clips (brightened)
+- Long videos: 20 ATB facecam clips (12 calm loops, 4 goal, 4 concede), brightened, 640x360
+- Long videos: ATB facecam bottom-left (calm loops + goal/concede reactions at studied goal times)
+- Pack Reels: ATB pack-reaction clips with his voice, game audio kept, voice once over the opening
+- ATB clips rotate: least-recently-used, newest batch first (no repeats until all 123 are used)
+- Queue Bellingham pack Reel
+- Pack Reels layout: ATB Flow clip big on top (40%), title under it, pack recording below
+- Pack Reels: cover from the last second (card on screen); Bellingham cut 17.2-38
+- Queue Mbappe pack Reel
+- Pack Reels: no database card overlay (version may differ from the packed card)
+- Pack Reels: exact per-video cuts (pack_trims.json): opening -> reveal -> pick -> final card
+- Queue Bellingham for Instagram
+- slots.yml: ig mode (re-post the built video to Instagram only)
+- Pack title: ignore 'got' sentences
+- slots build 'pack': manual pack-opening Reel any day
+- Pack Reels: title from 'got <player>', cover from the reveal screen, ATB box low (never over the title)
+
+### 2026-11-05
+- Re-post Bellingham pack Reel (full reveal)
+- Reaction videos: ATB clip boxed on pack and gameplay Reels too; pack Reels run to the end (never cut before the reveal)
+- Never black covers: no fade-in on frame 0, cover image for every photo Reel and review Reel; ATB video boxed in every review Reel
+- HyperFrames: FMM sting composition (logo + ATB badge), rendered asset
+- ATB: 99 new reaction clips (landscape phone, glasses, brighter) in the Reels pool
+- Reels: quieter music; ATB voice on clips whose line fits any post, music only otherwise
+- Never post a photo without its Reel: make the Reel first; ffmpeg in manual post runs; reel-only mode
+- ATB in review Reels (corner badge on every frame) and covers (real reaction instead of emoji)
+- ATB assets ~20% brighter skin (owner rule: never look dark)
+- ATB in every post: round face badge on photo posts, reaction clip on top of photo Reels
+
+### 2026-11-04
+- Hook learning loop: main Reel uses the best hook style, Trial Reel tests the least-tried one; Tuesday report picks the winner by Instagram views
+- Trial Reels: manual graduation, so no duplicate in the feed
+- Review Reel slots also post the stats review photo
+
+### 2026-11-03
+- Hook test: every review Reel also goes to Instagram as a Trial Reel with a different first line (auto-graduates if it wins)
+- Plan: name the CR7 vs Messi post
+- One-off CR7 vs Messi post (force 'goat'); card stats include detailed attributes
+- Apps Script: write the weekly plan into the owner's Google Doc on Thursdays
+- Weekly 7-day plan (Thursdays) for the owner's Google Doc; savestate keeps whole-file state (prices, card stats)
+- Top 10 series uses all 601 120+ cards with stats (forum filter, saved from PC weekly); cleaner stat labels
+- Top 10 by stat series at 19:00 (31 days from 3 Nov), stat value under each card
+- Review Reels show the full stats review screen
+- Report: posting-hour table, Facebook Reel views, Instagram likes even without insights permission
+- Post exactly on slot time (start 70 min early, build, wait); new 17:00 daily Choose 1 (4 cards, 122+, one position, rotating DEF/ATT/MID)
+
+### 2026-11-02
+- Weekly report: Tuesday night, per-platform totals + top 5, Word file on the owner's PC
+- Budget XI: a forced attack day starts a new team
+- Shard price copy valid 8 days (refreshed weekly on Thursdays)
+- Budget XI: one-off order via dated force 'xi:<part>'; this week Mon attack, Tue defence, Wed midfield, Thu XI
+- Ignore the owner's copy of the music folder
+- Copyright-safe music on every Reel: 14 YouTube Audio Library tracks (attribution not required)
+- PC script: daily shard price refresh
+- Budget XI weekly cycle at 13:00: Thu attack, Fri defence, Sat midfield, Sun XI, Mon all 4 as a swipe post; team picked Thursday
+- Shard prices: cloud uses the PC's saved forum copy (forum refuses cloud servers), cross-checked live with fcmobilesquad
+- Temporary network test
+- 13:00 = Budget XI every day (3 parts + whole); 19:00 keeps the format rotation
+- Budget XI posts in 3 parts (defence/midfield/attack) then the whole XI; dated force can swap photo formats
+- Budget XI: Star Shards under 14k, prices cross-checked on fcmobileforum ShardIQ + fcmobilesquad, price pill per card, exact 4-3-3 positions
+
+### 2026-11-01
+- Restore guide
+- Fix HANDOVER.md encoding
+- Handover update + memory notes backup
+- Versus: both cards 122+ OVR
+- Versus: new card vs best card at the same exact position (old cards allowed), never mixed positions
+- Evergreen Shorts study: player-name clip titles with emoji, #FIFAMobile #EAFC tags
+- RkReddy findings: 8-15 s clip/pack Reels, reaction + number hooks and covers
+- Photo Reels: 4K zoom source, gentler zoom, sharpen, higher bitrate
+- Every photo post also goes out as a 10s zoom Reel/Short
+- Review: clean playstyle names, 2 pills that fit
+- Pack Reels: any Drive video with 'opening' in the name counts as a pack video
+- Review photo: info grid (WF/SM/work rates/body), playstyles, key stats, short pros/cons, alternatives, rating meter
+- Handover notes for the next chat
+- One-off overrides keyed by date-slot (merge-save could never clear them; countdown would repeat daily)
+- Replies: Instagram off until the comments permission is added; Facebook stays on
+- savestate: push local commits even when state is unchanged
+- savestate: keep local code commits (re-apply after syncing)
+- Auto-reply to the 2 best comments per recent post (IG + FB)
+- Captions: keep #FMM within the 5-hashtag limit
+- Captions: humanizer + hook-first line + max 5 hashtags on every post (from instagram-agent-skill, MIT)
+
+### 2026-10-31
+- Handbook: save state via fmm.savestate
+- State save merges with concurrent saves instead of failing (lost save caused a repeated code post)
+- Odd Drive file names; pack builder takes a given video; bad-luck signature Reel posted
+- Poster: platforms independent; never repost others when one fails
+- Workflows check out latest main so queued runs see saved state
+- Fix cloud state save (missing file aborted git add); record today's slots
+- Retire raw recordings from auto goal clips
+- Handbook: Google hourly backup trigger
+- Google Apps Script backup trigger for the 2-hourly job
+- Long videos: animated transitions, GOAL n/N labels, parallel fast rendering; score-style 16:9 cover
+- Facebook long videos: chunked upload; best-of rerun posts Facebook only
+- Long editor: render pieces separately then join (the single-graph version hung)
+- Best-of long video as a cloud job
+- Slots for Asia-first audience (07/13/19/21 BDT); long videos: 16:9 covers, SEO descriptions, titles under 60 chars; best-of long editor
+- Long videos also to the Facebook Page (monetized, in-stream ads)
+- Long YouTube videos from Drive 'long' files, one a day, for watch hours
+- Weekly growth loop: Monday report and more of the best photo format, none of the worst
+- Record R9 pack as used; handbook: pack-opening rule
+- Pack-opening Reels on Thu/Sun 21:00 from Drive 'pack' videos (reuse oldest if none new); silent recordings use on-screen action for highlights
+- Pack opening R9 posted by hand; mark clip used
+- Align 2-hourly runs to slot times (07:05/13:05/21:05/01:05 BDT)
+- Run every 2 hours; catch-up window 5h
+- Handbook: hourly catch-up schedule
+- One hourly job posts any due slot (catch-up within 3h); slots workflow manual-only; trends cached 3h
+- Slots: plain run-name so schedules fire; post only a build from the last 60 min
+- Weekly Top 10 per position from fcmobileforum top-20 (cross-checked, real cards); IG safe area and -14 LUFS from reel kit
+- EA Logic Reels only when a new card is worse than an older version; library grows with each drop
+- EA Sports Logic Reels (two versions of one player over a meme clip), card library, focus players first
+- Stats comparison posts (1v1, top 4), pick-one react post, scorer card on clip Reels and covers
+- Slots: dedupe forum cards, cross-check everywhere, real event names, varied battles
+- Add project handbook for future sessions
+- Cross-check every card's program against a second source (RenderZ or creators' YouTube) before posting
+- Hold TOTW27 until a second source confirms it
+- Reel slots review new cards (trending, then OVR); photo slots rotate 8 formats
+- Slots focus on this week's cards; 07:00 opens with a this-week countdown; skip placeholder players
+- Photo formats: Best Budget XI, Hidden Gem, Is the event worth it?, memes (7-format rotation)
+- New-player drop alerts (Thu 07:15 BDT), more Reels per long video, Guess/Rate photo posts
+- Check the clips inbox before every slot
+- Inbox: use the shared clips folder by ID
+- Gameplay clips: landscape to vertical Reels with highlights, replay, sfx and cover; Drive inbox for the 21:00 slot
+- Cover layout: emoji off the OVR, logo top-left
+- MrBeast-style Reel covers; set as thumbnail on IG, FB and YouTube
+- Cloud card source: fcmobileforum.com players DB (RenderZ blocks cloud)
+- Add PC scheduled-task wrapper for the RenderZ collector
+- YouTube trend check before each slot; trending players featured first
+- Slots fall back to collected cards; add PC collector for RenderZ
+- Add RenderZ new-player watcher, FMM reviews, and 4 daily posting slots
+- Add YouTube Shorts upload to poster and cloud run
+
+### 2026-10-30
+- FMM automation: post maker, reels, redeem-code watcher, Meta poster, cloud schedule
