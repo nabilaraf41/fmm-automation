@@ -31,7 +31,7 @@
 - [Old cards](fmm-oldcards.md) — FIFA Mobile 17-20 card database on PC + battles Wed/Sun 20:30
 - [Monitor alerts](fmm-monitor.md) — Apps Script + Gemini emails owner when a post fails; keep SLOTS/EXTRAS in sync
 - [Flow recipe](fmm-flow-recipe.md) — Omni 1.1 720p 12 credits, real-photo portrait, one-shot prompt; 38 clips waiting to be wired
-- [FB 0 views](fmm-fb-dev-mode.md) — Meta app likely in Development mode; owner must switch Live; FB collab API exists
+- [FB app is Live](fmm-fb-dev-mode.md) — posts via FMM Publisher (Live); dev-mode theory ruled out 16 Dec
 - [Keep long videos](fmm-keep-long-videos.md) — owner keeps daily long YT uploads; never suggest cutting
 - [Never the boss's Gmail](fmm-no-boss-gmail.md) — shawonrealtor Gmail is the boss's; never use it for FMM
 - [Browser logins](fmm-browser-logins.md) — stay logged in to IG/YT Studio/ligadobd Gmail in built-in browser; never log out
@@ -49,3 +49,5 @@
 - [Start shortcut](fmm-start-shortcut.md) — owner types "Start" daily ~7:30 PM; do that day's jobs from the CLAUDE.md table, never make him remember dates
 - [YouTube reply hooks](fmm-yt-reply-hooks.md) — every YT reply carries a subscribe hook + heart; 10 lines in fmm/replies.py
 - [Instagram suspension](fmm-ig-suspension.md) — 12 Dec; cap IG replies, no cold DMs until ~19 Dec
+- [4M views goal](fmm-4m-goal.md) — 17 Dec: 4M views in 30 days mandatory; track in STATS
+- [Fan team rating idea](fmm-fan-team-rating.md) — 17 Dec: rate fans' squads sent to IG; collect DMs first
