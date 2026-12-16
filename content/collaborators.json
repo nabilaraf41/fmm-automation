@@ -22,6 +22,9 @@
    "reel:backfour",
    "carousel:statrank",
    "reel:frontthree"
+  ],
+  "royalty_fc_": [
+   "carousel:statrank"
   ]
  },
  "rotate": [
