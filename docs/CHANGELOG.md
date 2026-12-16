@@ -6,6 +6,7 @@ Read this (plus HANDOVER.md) instead of old chat history.
 ## 17 Dec 2026
 - Instagram collab: @royalty_fc_ added, invited on 1 post a day = the daily Top 10 carousel (weakest daily post). `content/collaborators.json` → `prefer`.
 - NOT done: weekly repost of top Shorts. Repeats killed views in Nov (Ronaldinho x6 → 8 views); stays removed (11 Dec rule).
+- Post times on a 3-hour grid (BDT): 1 AM UK stop game, 4 AM Brazil stop game, 7 AM Top 10, 10 AM US stop game, 1 PM weekly special, 4 PM Choose 1 / duels (was 5 PM), 7 PM Top 10, 10 PM stop game. Was 12:10 / 5 / 7 / 8 AM clustered. Long video stays 11 PM. Extras (ATB meme, leaks) still slot in between.
 - Rule: this log is updated every day something changes.
 
 ## 16 Dec 2026

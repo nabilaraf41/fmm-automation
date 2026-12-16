@@ -15,7 +15,7 @@ from fmm import renderz, review as rv
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "slot"
 STATE = ROOT / "content" / "featured.json"
-SLOTS = {"0700": "photo", "1300": "photo", "1700": "photo", "1900": "photo", "2200": "reel"}  # FC Mobile is biggest in South/SE Asia; 07:00 keeps one high-pay US slot
+SLOTS = {"0700": "photo", "1300": "photo", "1600": "photo", "1900": "photo", "2200": "reel"}  # FC Mobile is biggest in South/SE Asia; 07:00 keeps one high-pay US slot
 VERDICT_COLOR = {"MUST BUY": (0, 200, 83), "WORTH IT": (255, 215, 0), "SITUATIONAL": (255, 152, 0), "SKIP": (225, 6, 44)}
 
 
@@ -221,13 +221,13 @@ def pick(kind, fresh, db, state):
             return "vs", list(fresh.values()), pool
         if slot_now() in ("0700", "1900") and series_today():  # owner: Top 10 by stat at 19:00 (31-day series) + 07:00
             return "statrank", list(fresh.values()), pool
-        if slot_now() == "1700" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
+        if slot_now() == "1600" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
             return "legends", list(fresh.values()), pool
-        if slot_now() == "1700" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
+        if slot_now() == "1600" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
             return "vs", list(fresh.values()), pool
-        if slot_now() == "1700" and force is None and weekday in (2, 5):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess)
+        if slot_now() == "1600" and force is None and weekday in (2, 5):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess)
             return "legendvs", list(fresh.values()), pool
-        elif slot_now() == "1700":  # owner: daily "Choose 1" at 17:00
+        elif slot_now() == "1600":  # owner: daily "Choose 1" at 17:00
             return "choose", list(fresh.values()), pool
         if slot_now() == "1300" and force is None and weekday == 4:  # owner 16 Nov: Fri = Shard Guide carousel
             return "shardguide", list(fresh.values()), pool

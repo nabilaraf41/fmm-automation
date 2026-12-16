@@ -114,7 +114,7 @@ if __name__ == "__main__":
     assert due_slot(dt.datetime(2026, 11, 1, 15, 0, tzinfo=BDT), {"2026-11-01-1300": 1}) is None
     assert due_slot(dt.datetime(2026, 11, 24, 11, 52, tzinfo=BDT), {}) == ("2026-11-24-0700", "0700")  # missed first
 
-    _d = {"2026-12-02-1700": 1, "2026-12-02-1900": 1, "2026-12-02-1300": 1}
+    _d = {"2026-12-02-1600": 1, "2026-12-02-1900": 1, "2026-12-02-1300": 1}
     _t = lambda h, m: dt.datetime(2026, 12, 2, h, m, tzinfo=BDT)
     assert not may_post_extra(_t(17, 3), [{"at": "2026-12-02 17:01:45"}], _d)
     assert may_post_extra(_t(20, 52), [{"at": "2026-12-02 19:02:23"}], _d)
