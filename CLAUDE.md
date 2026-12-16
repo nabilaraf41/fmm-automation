@@ -81,7 +81,9 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   monitor emails the Tue growth report + Thu week plan + a nightly "all checks ran" line. Start/All do NOT repeat CMT or STATS unless asked.
 - **"SAVE"** = end of chat: `python -m fmm.export_chat`, copy memory notes to docs/memory/, commit + push.
 
-New chat? Read HANDOVER.md first (status, open items, what was fixed and must not be reintroduced).
+**Daily change log (owner 17 Dec):** every day something changes, add a block to docs/CHANGELOG.md (what changed, why, what was NOT done) and push it; read it at every Go/Start instead of old chats.
+
+New chat? Read HANDOVER.md + docs/CHANGELOG.md first (status, open items, what was fixed and must not be reintroduced).
 Full text of every earlier chat (owner's words, decisions, fixes) is in docs/history/*.md (PC only, gitignored, secrets removed).
 Whenever the owner refers to something earlier, or you're unsure what was decided, Grep docs/history before answering or asking.
 At the end of a long chat: `python -m fmm.export_chat` (same format, secrets removed). All switch-chat prompts: SWITCH_CHAT.md.

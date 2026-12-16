@@ -51,3 +51,4 @@
 - [Instagram suspension](fmm-ig-suspension.md) — 12 Dec; cap IG replies, no cold DMs until ~19 Dec
 - [4M views goal](fmm-4m-goal.md) — 17 Dec: 4M views in 30 days mandatory; track in STATS
 - [Fan team rating idea](fmm-fan-team-rating.md) — 17 Dec: rate fans' squads sent to IG; collect DMs first
+- [Daily change log](fmm-changelog.md) — write each day's changes to docs/CHANGELOG.md, push
