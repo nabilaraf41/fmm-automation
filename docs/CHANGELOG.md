@@ -1,7 +1,13 @@
 # FMM daily change log
 
 One block per day: what changed, why, and what was decided NOT to do. Newest first.
-Read this (plus HANDOVER.md) instead of old chat history.
+Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a day (first message of the day) before suggesting anything.
+
+## Switched OFF (don't suggest these again without new numbers)
+- ATB meme (9 Dec: ~430 views, 0 follows) · teaser (9 Dec: 92 views) · old cards battles (11 Dec: median 760)
+- Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; manual "pack" still works)
+- Stop-game / winner reposts (11 Dec: repeats killed views) · 10 AM + 3 PM extra stop games (12 Dec, too many posts)
+- Daily green screen (12 Dec; Thursday reveal only)
 
 ## 17 Dec 2026
 - Instagram collab: @royalty_fc_ added, invited on 1 post a day = the daily Top 10 carousel (weakest daily post). `content/collaborators.json` → `prefer`.
