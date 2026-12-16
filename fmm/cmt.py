@@ -194,6 +194,10 @@ def job(p, send):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+    if "aitest" in sys.argv:  # cloud check of the Gemini answers, sends nothing
+        for q in ("how do i get star shards fast?", "pls rate my team 126 ovr", "bhai code koi?", "you are trash"):
+            print("AITEST", q, "->", ai_answer(q, "Can you stop on Cafu 124?", "Subscribe"))
+        sys.exit()
     which = [a for a in sys.argv[1:] if a in JOBS] or list(JOBS)
     with ThreadPoolExecutor(3) as ex:
         for f in [ex.submit(job, p, "send" in sys.argv) for p in which]:

@@ -32,4 +32,4 @@ jobs:
           CMT_IG_CAP: "12"   # Instagram suspended us for 5 min on 12 Dec: few, slow replies
           TZ: Asia/Dhaka
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.send }}" = "yes" ]; then python -u -m fmm.cmt send; else python -u -m fmm.cmt; fi
+          if [ "${{ inputs.send }}" = "test" ]; then python -u -m fmm.cmt aitest; elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.send }}" = "yes" ]; then python -u -m fmm.cmt send; else python -u -m fmm.cmt; fi
