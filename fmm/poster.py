@@ -261,11 +261,11 @@ def no_night():
 
 FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "legendvs", "choose", "greenscreen", "shardguide"}  # 16 Dec: best IG format (4,751) never reached FB  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
 FB_PHOTOS = {"choose", "ubsl"}  # owner 9 Dec: react-to-pick photos go to FB as photos, on top of the 3 Reels
-FB_MAX_DAY = 3  #-> only the winning Reel types, max 3 a day (long videos post through their own path)
+FB_MAX_DAY = 9  # owner 17 Dec: same amount as YT/IG (was 3)  #-> only the winning Reel types, max 3 a day (long videos post through their own path)
 
 
 def fb_ok(kind, ctype):
-    if kind != "reel" or ctype not in FB_TYPES:
+    if kind != "reel":  # owner 17 Dec: FB gets every Reel, same as IG/YT (3 a day still got only 0-20 views)
         return False
     today = time.strftime("%Y-%m-%d")
     log_ = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
