@@ -232,7 +232,22 @@ function nightly() {
   mail('📊 FMM today: YT ' + yt + ' · IG ' + t.ig.toLocaleString() + ' · FB ' + t.fb.toLocaleString(),
     'Views today (' + days[n - 1] + ', numbers from ' + t.at + ' BDT):\n\n' +
     'YouTube: ' + yt + '\nInstagram: ' + t.ig.toLocaleString() + '\nFacebook: ' + t.fb.toLocaleString() + ' (Facebook day ends 14:00 BDT)\n\n' +
-    'Last 7 days\nInstagram: ' + line('ig') + '\nFacebook: ' + line('fb'));
+    'Last 7 days\nInstagram: ' + line('ig') + '\nFacebook: ' + line('fb') + '\n\nMonitor: ' +
+    ((JSON.parse(PropertiesService.getScriptProperties().getProperty('STATE') || '{}').sent || []).length || 'no') + ' problem(s) emailed today. All checks ran.');
+  try { reports(); } catch (ex) { Logger.log(ex); }
+}
+
+// owner 17 Dec: the weekly growth report (Tue) and week plan (Thu) the cloud writes come to you by email, once each
+function reports() {
+  var P = PropertiesService.getScriptProperties();
+  [['weekly_report.md', '📈 FMM weekly report'], ['week_plan.md', '🗓️ FMM plan for the coming week']].forEach(function (f) {
+    var r = UrlFetchApp.fetch(RAW.replace('posted.json', f[0]) + '?t=' + Date.now(), { muteHttpExceptions: true });
+    if (r.getResponseCode() != 200) return;
+    var t = r.getContentText(), h = t.split('\n')[0];
+    if (P.getProperty('REP_' + f[0]) == h) return;   // same week's file: already sent
+    P.setProperty('REP_' + f[0], h);
+    mail(f[1] + ': ' + h.replace(/^#\s*/, '').slice(0, 60), t);
+  });
 }
 
 function setup() {  // run once
