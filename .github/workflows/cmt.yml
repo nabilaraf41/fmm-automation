@@ -1,0 +1,35 @@
+name: FMM comments
+
+# owner 17 Dec: CMT runs in the cloud (no Claude credits). Every 3 h: answer every new comment on YouTube, Instagram and
+# Facebook (fmm.cmt; questions get a Gemini answer, unclear ones are left). Sends nothing to the repo, so no state clash.
+on:
+  schedule:
+    - cron: "35 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      send: {description: "send replies (no = dry run, prints only)", default: "no"}
+
+concurrency:
+  group: fmm-cmt
+  cancel-in-progress: false
+
+jobs:
+  cmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Reply
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          CMT_IG_CAP: "12"   # Instagram suspended us for 5 min on 12 Dec: few, slow replies
+          TZ: Asia/Dhaka
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.send }}" = "yes" ]; then python -u -m fmm.cmt send; else python -u -m fmm.cmt; fi
