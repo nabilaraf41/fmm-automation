@@ -83,6 +83,6 @@ def build_legend(outdir):
     reel = {"id": "slot", "outro": False, "voice": "vs", "scenes": [{"scene": "vs", "part": n + 1, "stats": tuple(GK) if role == "goalkeeper" else STATS,
             "names": (na, nb), "cards": (a["card"], b["card"]), "faces": (a["face"], b["face"])}]}
     media = motion.render_reel(reel, outdir)
-    caption = (f"{na} or {nb}: best {role} ever? 🐐\n\n{a['ovr']} {a['name']} vs {b['ovr']} {b['name']} in FC Mobile, "
+    caption = (f"{na} or {nb}: best {role} ever? {'☠️' if role == 'goalkeeper' else '🐐'}\n\n{a['ovr']} {a['name']} vs {b['ovr']} {b['name']} in FC Mobile, "
                f"five stat rounds.\n\nWho is YOUR best {role} ever? 👇\n\n{slots.TAGS}")
     return media, caption, a, b
