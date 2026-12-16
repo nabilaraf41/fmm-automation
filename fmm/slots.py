@@ -103,7 +103,8 @@ def program_name(code):
     import re as _re
     c = _re.sub(r"^(PROGRAM_?|PROGRAMNAME_?)", "", code or "", flags=_re.I).upper()
     fam = _re.sub(r"\d+$", "", c)
-    return next((v for k, v in PROGRAM_NAMES.items() if fam.startswith(k)), fam.replace("_", " ").title() or "New")
+    name = next((v for k, v in PROGRAM_NAMES.items() if fam.startswith(k)), None)
+    return name or (fam.replace("_", " ").title() if len(fam) > 3 else "New")  # 15 Dec: "SS27" posted as "Ss card"
 
 
 def ensure_card(p, fresh):

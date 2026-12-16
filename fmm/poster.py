@@ -477,7 +477,9 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
             return vid
         steps.append(("youtube", yt))
     steps = [s for s in steps if s[0] not in skip]
-    for attempt in range(2):  # owner rule: every post on all platforms; a failed one gets a 2nd try
+    for attempt in range(3):  # owner rule: every post on all platforms; a failed one gets more tries
+        if attempt == 2 and errors:  # 16 Dec: IG upload server fails twice in a row at times; 3rd try after a pause
+            time.sleep(90)
         for name, fn in steps:
             if name in done:
                 continue
@@ -487,7 +489,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
             except Exception as ex:
                 errors[name] = str(ex)[:200]
                 print(f"{name} failed (try {attempt + 1}):", errors[name])
-        if not errors or attempt:
+        if not errors or attempt == 2:
             break
         time.sleep(60)
     if not done:
