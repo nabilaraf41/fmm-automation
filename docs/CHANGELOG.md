@@ -24,6 +24,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - GRPS 17 Dec: counted 16 groups never counted before (fb_groups.json stats 2026-12-17). No group left: the newest joined ~13 Dec, too early to judge; review again Mon 21 Dec.
 - Instagram DM sent 9:15 AM to 8 weak collab partners (owner said send now, despite the 19 Dec DM pause): "still up for collabs? accept the next one, or we stop the invites". Check replies 18 + 19 Dec; no reply by 19 Dec = drop.
 - Group judging moved to Tue 22 Dec (owner): leave weak groups, join new, update fb_groups.json.
+- Tue 22 Dec also: per-type accept check (groups: photo vs video; IG partners: per post type) so each gets only what they accept (owner).
 - Rule: this log is updated every day something changes.
 
 ## 16 Dec 2026
