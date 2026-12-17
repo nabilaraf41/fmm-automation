@@ -71,6 +71,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   - 16 Dec: CHK + GRP + CYCLE (no Instagram DMs before 19 Dec: suspended for 5 min on 12 Dec; the 3 partner messages wait until then)
   - 17 Dec: CHK + GRP + CMT + GRPS + STATS (new times and duels vs the old ones, drop the weakest); LAST, after 8:20 PM: did the
     green-screen reveal post? Exams end: remind him of recording (MONITOR.gs is live since 14 Dec; Claude updates it in the browser).
+  - 18 + 19 Dec extra: Instagram replies from the 8 weak collab partners messaged 17 Dec 9:15 AM (fcthunder_ea, newcomer_fm, tazeafc, delete_fc, aftab.fc, hatedsurvivorsfcm, fc_highlightss, hamza.dzn_). Yes -> keep (un-hold). No, or still no reply on 19 Dec -> DROP: remove from collaborators.json rotate / prefer / keep (owner 17 Dec).
   - 18 Dec extra: IG DMs -> if @sumbulzaidi6306 / AarishGamerZ sent his squad SS, make a Fan Team Rating DEMO (not posted, docs/memory/fmm-fan-team-rating.md) and show the owner
   - 24 Dec extra: STATS of the 3-hour grid (1/4/7/10 AM + PM, started 17 Dec) vs the week before, per hour and country (US, UK, Brazil, India); tell the owner which hours to move.
   - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun; CMT Tue, Thu, Sun.
