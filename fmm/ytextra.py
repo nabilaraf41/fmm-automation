@@ -32,6 +32,8 @@ def post_due(now):
     from fmm import poster, slots, motion, youtube
     log = json.loads(poster.LOG.read_text(encoding="utf-8")) if poster.LOG.exists() else []
     done_today, due = due_count(now, log)
+    if night_window(now) == "usa" and f"{now:%Y-%m-%d}-1000" in slots.load_state().get("force", {}):
+        return None  # owner 17 Dec: a one-off 10:00 post replaces the US stop game that day
     if done_today >= due or now.hour >= 22:
         return None
     # YouTube API quota: ~6 uploads per Pacific day (resets 14:00 BDT). Only use spare quota, never the main slots'.

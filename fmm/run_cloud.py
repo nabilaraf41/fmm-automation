@@ -22,7 +22,8 @@ def due_slot(now, done):
     for early in (False, True):
         for back in range(2):  # today and yesterday (00:30 belongs to the next calendar day)
             day = (now - dt.timedelta(days=back)).date()
-            for slot in sorted(slots.SLOTS, reverse=True):
+            forced = {k[11:] for k in slots.load_state().get("force", {}) if k[:10] == str(day) and len(k) == 15}  # one-off slots (17 Dec)
+            for slot in sorted(set(slots.SLOTS) | forced, reverse=True):
                 t = dt.datetime.combine(day, dt.time(int(slot[:2]), int(slot[2:])), BDT)
                 key = f"{day}-{slot}"
                 ok = (t - EARLY <= now < t) if early else (t <= now < t + CATCH_UP)

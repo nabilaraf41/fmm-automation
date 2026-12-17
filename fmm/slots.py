@@ -93,7 +93,7 @@ def latest_players():
     return uniq, db, made
 
 
-PROGRAM_NAMES = {"BD": "Ballon d'Or", "TOTW": "Team of the Week", "ICONS": "Icons", "HEROS": "Heroes",
+PROGRAM_NAMES = {"WW": "Winter Wonders", "BD": "Ballon d'Or", "TOTW": "Team of the Week", "ICONS": "Icons", "HEROS": "Heroes",
                  "HOFS": "Hall of Fame", "TOTY": "TOTY", "TOTS": "TOTS", "UCL": "Champions League",
                  "SCR": "Scream Team", "MLS": "MLS", "TWG": "World's Game", "OUTSTANDING": "Outstanding",
                  "ANN": "Anniversary", "CHAMPIONS": "Champions", "NUMERO": "Numero Uno", "SIG": "Signature"}
@@ -207,6 +207,10 @@ def pick(kind, fresh, db, state):
     force = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}")
     if force in ("countdown", "tierlist") and this_week:
         return force, sorted(this_week, key=lambda p: (p.get("ovr") or 0, heat(p)), reverse=True)[:8], pool
+    if str(force).startswith("worth:"):  # owner 17 Dec: "worth:WW27" = Is the <event> worth it? for that program's cards
+        from fmm import cardstats
+        prog = force.split(":", 1)[1]
+        return "worth", [c for c in confirmed_only({c["id"]: c for c in cardstats.load()}).values() if c.get("program") == prog], pool
     wk_unf = sorted([p for p in unfeatured if p in this_week], key=lambda p: (heat(p), p.get("ovr") or 0), reverse=True)
     unfeatured = wk_unf or unfeatured  # this week's cards first: trending, then highest OVR
     if kind == "photo":  # photo slots rotate formats; the "review" turn reviews the next new card
@@ -447,9 +451,9 @@ def build(slot):
         return
     if GAMEPLAY_REELS and build_from_inbox(slot):  # owner 19 Nov: gameplay Reels paused (bad quality)
         return
-    if SLOTS[slot] == "reel" and build_versions(slot):  # every 2nd Reel: "EA Sports Logic"
+    if SLOTS.get(slot) == "reel" and build_versions(slot):  # every 2nd Reel: "EA Sports Logic"
         return
-    kind = SLOTS[slot]
+    kind = SLOTS.get(slot, "photo")  # one-off slots from featured.json "force" (owner 17 Dec: 10:00 Winter Wonders post)
     state = load_state()
     fresh, db, made = latest_players()
     ctype, players, pool = pick(kind, fresh, db, state)

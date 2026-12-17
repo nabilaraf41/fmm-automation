@@ -16,6 +16,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Facebook gets every Reel again, same as Instagram / YouTube (cap 9 a day, was 3 of chosen types). Reason: at 3 a day FB still got only 0-20 views, so the limit didn't help.
 - FIX: the 4 PM change broke a self-check in run_cloud.py, so every cloud run crashed from 2:37 AM to ~8:30 AM BDT on 17 Dec (missed 4 AM Brazil stop game; 7 AM Top 10 caught up). Test fixed, extras now only ~8 PM (EXTRA_HOURS = (20,)) so they don't break the 3-hour grid. Lesson: run the run_cloud self-checks after any slot change.
 - Week plan (BU) shows the new night times (1 AM, 4 AM, 10 AM US).
+- Winter Wonders (WW27) confirmed (FC Mobile Forum cards + creators' YouTube titles). One-off 10 AM post today: "Is Winter Wonders worth it?" (Milinkovic-Savic 124, Oblak, Pulisic, De Bruyne, Dorgu; verdict WORTH IT). Today's 10 AM US stop game is skipped for it. New: featured.json force can add a one-off slot (e.g. "2026-12-17-1000": "worth:WW27").
 - Rule: this log is updated every day something changes.
 
 ## 16 Dec 2026
