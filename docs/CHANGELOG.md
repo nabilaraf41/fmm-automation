@@ -21,6 +21,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - DROPPED: group captions per language. Add groups picks the 9 groups itself, so a Bangla caption would land in Thai / LATAM groups too; doing it right means posting group by group (4x the work). English for all.
 - Thursday 7 AM = "Choose 1: which player will you take?" from 122+ cards (owner). Thu 4 PM Choose 1 became a legend duel (no repeat the same day).
 - 24 Dec: review the 3-hour grid with STATS (per hour + country) and propose changes.
+- GRPS 17 Dec: counted 16 groups never counted before (fb_groups.json stats 2026-12-17). No group left: the newest joined ~13 Dec, too early to judge; review again Mon 21 Dec.
 - Rule: this log is updated every day something changes.
 
 ## 16 Dec 2026
