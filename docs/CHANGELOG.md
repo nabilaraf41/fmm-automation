@@ -17,6 +17,10 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - FIX: the 4 PM change broke a self-check in run_cloud.py, so every cloud run crashed from 2:37 AM to ~8:30 AM BDT on 17 Dec (missed 4 AM Brazil stop game; 7 AM Top 10 caught up). Test fixed, extras now only ~8 PM (EXTRA_HOURS = (20,)) so they don't break the 3-hour grid. Lesson: run the run_cloud self-checks after any slot change.
 - Week plan (BU) shows the new night times (1 AM, 4 AM, 10 AM US).
 - Winter Wonders (WW27) confirmed (FC Mobile Forum cards + creators' YouTube titles). One-off 10 AM post today: "Is Winter Wonders worth it?" (Milinkovic-Savic 124, Oblak, Pulisic, De Bruyne, Dorgu; verdict WORTH IT). Today's 10 AM US stop game is skipped for it. New: featured.json force can add a one-off slot (e.g. "2026-12-17-1000": "worth:WW27").
+- GRP 17 Dec: "Best Winter card?" vote (Milinkovic-Savic / Oblak / Pulisic) in 40 groups (4 batches, English), Endrick stop game video in the top 10 groups.
+- DROPPED: group captions per language. Add groups picks the 9 groups itself, so a Bangla caption would land in Thai / LATAM groups too; doing it right means posting group by group (4x the work). English for all.
+- Thursday 7 AM = "Choose 1: which player will you take?" from 122+ cards (owner). Thu 4 PM Choose 1 became a legend duel (no repeat the same day).
+- 24 Dec: review the 3-hour grid with STATS (per hour + country) and propose changes.
 - Rule: this log is updated every day something changes.
 
 ## 16 Dec 2026

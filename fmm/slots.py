@@ -223,13 +223,15 @@ def pick(kind, fresh, db, state):
             return "frontthree", list(fresh.values()), pool
         if slot_now() == "1900" and force is None and weekday in (3, 6):  # owner 12 Dec: superstar duels instead of plain Top 10s
             return "vs", list(fresh.values()), pool
+        if slot_now() == "0700" and force is None and weekday == 3:  # owner 17 Dec: Thu 07:00 "Which player will you take?" from the 122+ pool
+            return "choose", list(fresh.values()), pool
         if slot_now() in ("0700", "1900") and series_today():  # owner: Top 10 by stat at 19:00 (31-day series) + 07:00
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1600" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
             return "legends", list(fresh.values()), pool
         if slot_now() == "1600" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
             return "vs", list(fresh.values()), pool
-        if slot_now() == "1600" and force is None and weekday in (2, 5):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess)
+        if slot_now() == "1600" and force is None and weekday in (2, 3, 5):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess); Thu too since 17 Dec (Choose 1 moved to 07:00)
             return "legendvs", list(fresh.values()), pool
         elif slot_now() == "1600":  # owner: daily "Choose 1" at 17:00
             return "choose", list(fresh.values()), pool
