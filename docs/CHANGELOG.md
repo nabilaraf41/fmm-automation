@@ -15,6 +15,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Post times on a 3-hour grid (BDT): 1 AM UK stop game, 4 AM Brazil stop game, 7 AM Top 10, 10 AM US stop game, 1 PM weekly special, 4 PM Choose 1 / duels (was 5 PM), 7 PM Top 10, 10 PM stop game. Was 12:10 / 5 / 7 / 8 AM clustered. Long video stays 11 PM. Extras (ATB meme, leaks) still slot in between.
 - Facebook gets every Reel again, same as Instagram / YouTube (cap 9 a day, was 3 of chosen types). Reason: at 3 a day FB still got only 0-20 views, so the limit didn't help.
 - FIX: the 4 PM change broke a self-check in run_cloud.py, so every cloud run crashed from 2:37 AM to ~8:30 AM BDT on 17 Dec (missed 4 AM Brazil stop game; 7 AM Top 10 caught up). Test fixed, extras now only ~8 PM (EXTRA_HOURS = (20,)) so they don't break the 3-hour grid. Lesson: run the run_cloud self-checks after any slot change.
+- Week plan (BU) shows the new night times (1 AM, 4 AM, 10 AM US).
 - Rule: this log is updated every day something changes.
 
 ## 16 Dec 2026

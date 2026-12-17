@@ -31,7 +31,7 @@ def plan(start=None, days=None):
                 datetime=type("T", (dt.datetime,), {"now": classmethod(lambda c, tz=None, d=day: dt.datetime(d.year, d.month, d.day, 12, tzinfo=tz))}),
                 timedelta=dt.timedelta, UTC=dt.UTC)
             lines += [f"## {day:%A %d %b}", "", "| Time | Post |", "|---|---|"]
-            lines += ["| 00:30 | Stop game, YouTube (UK / Europe evening) |", "| 05:30 | Brazilian stop game, Instagram + YouTube |"]
+            lines += ["| 01:00 | Stop game (UK / Europe evening) |", "| 04:00 | Brazilian stop game (Brazil evening) |"]
             for slot in sorted(slots.SLOTS):
                 slots._SLOT["v"] = slot
                 try:
@@ -42,6 +42,8 @@ def plan(start=None, days=None):
                 for p in players[:1] if ctype.startswith("review") else []:
                     st["featured"] += [str(p["id"]), f"{p['name']}|{p['ovr']}|{p['pos']}"]
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")
+                if slot == "0700":
+                    lines.append("| 10:00 | US stop game (New York night, LA evening) |")
                 if slot == "2200":
                     lines.append("| 23:00 | Long video (YouTube + Facebook) if one is waiting in Drive |")
                 if slot == "1900" and day.weekday() == 3:
@@ -51,7 +53,7 @@ def plan(start=None, days=None):
             lines.append("")
     finally:
         slots.dt = real_dt
-    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, stop games at ~00:30 (UK / Europe) and ~05:30 (US / Brazil, Brazilian players).", ""]
+    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, stop games 1 AM (UK / Europe), 4 AM (Brazil), 10 AM (US). Extras only ~8 PM.", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     return "\n".join(lines)
 
