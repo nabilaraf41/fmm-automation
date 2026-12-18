@@ -9,6 +9,10 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Stop-game / winner reposts (11 Dec: repeats killed views) · 10 AM + 3 PM extra stop games (12 Dec, too many posts)
 - Daily green screen (12 Dec; Thursday reveal only)
 
+## 18 Dec 2026
+- IG partner replies: tazeafc "No", hatedsurvivorsfcm "No collabs" -> dropped from IG rotate (tazeafc stays a YouTube partner). fc_highlightss "yes" -> keep (never held). No reply yet: fcthunder_ea, newcomer_fm, delete_fc, aftab.fc, hamza.dzn_ (drop on 19 Dec if still silent).
+- PC internet DNS was down ~7:30 PM; fixed by owner.
+
 ## 17 Dec 2026
 - Instagram collab: @royalty_fc_ added, invited on 1 post a day = the daily Top 10 carousel (weakest daily post). `content/collaborators.json` → `prefer`.
 - NOT done: weekly repost of top Shorts. Repeats killed views in Nov (Ronaldinho x6 → 8 views); stays removed (11 Dec rule).
