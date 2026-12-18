@@ -13,7 +13,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - IG partner replies: tazeafc "No", hatedsurvivorsfcm "No collabs" -> dropped from IG rotate (tazeafc stays a YouTube partner). fc_highlightss "yes" -> keep (never held). No reply yet: fcthunder_ea, newcomer_fm, delete_fc, aftab.fc, hamza.dzn_ (drop on 19 Dec if still silent).
 - GRP 18 Dec: "Best striker?" vote (van Basten / Ronaldo / Torres) in ~50 groups (5 batches); 10 PM Varane stop game video in the top 10 (Argentina + LATINOAMERICA now in top 10).
 - New format: Top 3 podium (brand.post_podium, owner's DM idea from fc_highlightss). Owner said yes: posts Mon + Wed + Sat 7 AM instead of that day's Top 10; position rotates daily (ST, CB, CAM, LW, GK, CDM, RW, CM, LB, RB), top 3 confirmed cards by OVR.
-- Noticed: an auto DM "Hi, <name> It's Nefa (Admin) ... nabilaraf41.github.io/fmm-codes" goes out from @fc_fmm to partners. Not from our code; asked owner.
+- Noticed: an auto DM "Hi, <name> It's Nefa (Admin) ... nabilaraf41.github.io/fmm-codes" goes out from @fc_fmm to partners. Owner set it up himself (Instagram automated reply for everyone); Claude handles creators/partners only. Leave it.
 - PC internet DNS was down ~7:30 PM; fixed by owner.
 
 ## 17 Dec 2026
