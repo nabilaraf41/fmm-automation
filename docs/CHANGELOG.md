@@ -15,6 +15,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Two clips read the scene description aloud instead of the line: deleted and redone. Clips are not downloadable without the site login; saved through a local receiver on the PC (no files posted from the PC).
 
 - Owner: "generate many many photos and videos". +40 more voiced lines (all whisper-checked, 100%), wired for stop game (now 14 lines), top 10, choose, vs, legends, podium, shards, code, new card, review, pack, worth, event, gem, ATB meme. +40 ATB expression photos (10 moods x4: thumbs up, phone amazed, arms crossed, facepalm, celebrate, thinking, angry, pointing, laughing, shocked) in assets/atb_photos, NOT wired into covers yet. Credits left ~44,200.
+- Owner "Yes, add to covers": 10 new ATB face cutouts (assets/atb/thumb_*.png, long-video covers now rotate 13 faces) + 10 new round badges (assets/atb_face/badge_2*, photo posts + Reel covers rotate 18). No code change: both folders are globbed.
 - Gave the owner his face photo + a formal-dress prompt (no FMM) for his university project: output/atb_formal_prompt.md.
 
 ## 18 Dec 2026
