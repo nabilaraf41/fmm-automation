@@ -9,6 +9,11 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Stop-game / winner reposts (11 Dec: repeats killed views) · 10 AM + 3 PM extra stop games (12 Dec, too many posts)
 - Daily green screen (12 Dec; Thursday reveal only)
 
+## 19 Dec 2026
+- Flow (owner's brother's site, member.trendintools.com, Ultra, 5 credits a clip): 37 new ATB clips from the owner's real photo + desk photo, every line checked by whisper. In assets/atb_flow/v2_*.mp4 and wired in fmm/atb.py VOICE: podium, vs, legendvs, choose, top 10, stop game, shard guide/cost, code, new card, review, pack, worth, event, gem. ~205 of 45,000 credits used.
+- NOT wired yet (wait for their moment): TOTY lines (toty_coming/pick/predict, utoty_vote/reveal), christmas_gift, newyear_team, follow_1/follow_part2/sub_1, ubsl_decide/ubsl_comment. toty_pack failed to render, skipped.
+- Two clips read the scene description aloud instead of the line: deleted and redone. Clips are not downloadable without the site login; saved through a local receiver on the PC (no files posted from the PC).
+
 ## 18 Dec 2026
 - IG partner replies: tazeafc "No", hatedsurvivorsfcm "No collabs" -> dropped from IG rotate (tazeafc stays a YouTube partner). fc_highlightss "yes" -> keep (never held). No reply yet: fcthunder_ea, newcomer_fm, delete_fc, aftab.fc, hamza.dzn_ (drop on 19 Dec if still silent).
 - GRP 18 Dec: "Best striker?" vote (van Basten / Ronaldo / Torres) in ~50 groups (5 batches); 10 PM Varane stop game video in the top 10 (Argentina + LATINOAMERICA now in top 10).

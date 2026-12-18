@@ -69,6 +69,25 @@ VOICE.update({
     "family": _F("family_like"),
     "stopgame": _F("stop_bet", "stop_pause", "stop_toofast", "stop_tries", "stop_blink", "stop_99percent"),
 })
+# 19 Dec: 37 more Flow clips (owner's photo, lines whisper-checked); TOTY / Christmas / follow ones wait in atb_flow
+VOICE.update({
+    "podium": _F("podium_top3", "podium_1", "podium_2"),
+    "vs": _F("choose_hard", "vs_1", "vs_2"),
+    "legendvs": _F("choose_hard", "legend_1", "legend_2"),
+    "choose": _F("choose_fast", "choose_hard", "choose_1"),
+    "statrank": _F("top10_favourite", "top10_surprised", "top10_respect", "top10_1"),
+    "rank10": _F("top10_favourite", "top10_surprised", "top10_respect", "top10_1"),
+    "stopgame": _F("stop_bet", "stop_pause", "stop_toofast", "stop_tries", "stop_blink", "stop_99percent", "stop_1", "stop_2"),
+    "shardguide": _F("shards_save", "shards_price", "shard_1", "shard_2", "cheap_beast"),
+    "shardcost": _F("shards_price", "shards_save", "shard_1"),
+    "code": _F("code_new", "code_free", "code_1"),
+    "newcard": _F("newcard_1"),
+    "review": _F("review_1"),
+    "pack": _F("pack_open", "pack_walkout"),
+    "worth": _F("worth_1", "event_new"),
+    "event": _F("event_new", "event_skip"),
+    "gem": _F("gem_1", "gem_2"),
+})
 
 
 def voiced(kind):
