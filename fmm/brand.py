@@ -847,3 +847,31 @@ if __name__ == "__main__":
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     for post in data["posts"]:
         print("made", render(post))
+
+
+def post_podium(p):
+    """Owner 18 Dec (idea from fc_highlightss): Top 3 of a position on a podium, #1 in the middle, higher."""
+    img, d, c = base("event", p.get("background"))
+    d.text((W // 2 + 60, 80), p.get("title", "TOP 3").upper(), font=font("Anton-Regular.ttf", 80), fill=WHITE,
+           anchor="ma", stroke_width=3, stroke_fill=PURPLE)
+    if p.get("subtitle"):
+        d.text((W // 2 + 60, 180), p["subtitle"].upper(), font=label_font(34), fill=GOLD, anchor="ma")
+    base_y = 1200
+    for i, x, sh in [(0, W // 2, 330), (1, W // 2 - 345, 230), (2, W // 2 + 345, 150)]:  # rank, centre x, step height
+        if i >= len(p["cards"]):
+            continue
+        cw = 360 if i == 0 else 300
+        y0 = base_y - sh
+        card = fit_card(p["cards"][i], cw, int(cw * 1.4), GOLD)
+        img.paste(card, (x - card.width // 2, y0 - card.height - 55), card)
+        d = ImageDraw.Draw(img)
+        if p.get("names"):
+            nm, size = p["names"][i].upper(), 40
+            while size > 22 and d.textlength(nm, font=label_font(size)) > 320:
+                size -= 2
+            d.text((x, y0 - 30), nm, font=label_font(size), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=PURPLE)
+        d.rounded_rectangle((x - 160, y0, x + 160, base_y), 18, fill=PURPLE, outline=GOLD, width=5)
+        d.text((x, y0 + sh // 2), str(i + 1), font=font("Anton-Regular.ttf", 150 if i == 0 else 110), fill=GOLD, anchor="mm")
+    d = ImageDraw.Draw(img)
+    footer(d, p.get("footer", "WHO IS YOUR NUMBER 1?"))
+    return img
