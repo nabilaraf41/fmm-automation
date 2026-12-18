@@ -875,3 +875,4 @@ def post_podium(p):
     d = ImageDraw.Draw(img)
     footer(d, p.get("footer", "WHO IS YOUR NUMBER 1?"))
     return img
+TEMPLATES["podium"] = post_podium

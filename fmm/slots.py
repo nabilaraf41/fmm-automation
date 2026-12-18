@@ -223,6 +223,8 @@ def pick(kind, fresh, db, state):
             return "frontthree", list(fresh.values()), pool
         if slot_now() == "1900" and force is None and weekday in (3, 6):  # owner 12 Dec: superstar duels instead of plain Top 10s
             return "vs", list(fresh.values()), pool
+        if (slot_now() == "0700" and force is None and weekday in (0, 2, 5)) or force == "podium":  # owner 18 Dec: Top 3 podium (idea from fc_highlightss) Mon/Wed/Sat 07:00
+            return "podium", list(fresh.values()), pool
         if slot_now() == "0700" and force is None and weekday == 3:  # owner 17 Dec: Thu 07:00 "Which player will you take?" from the 122+ pool
             return "choose", list(fresh.values()), pool
         if slot_now() in ("0700", "1900") and series_today():  # owner: Top 10 by stat at 19:00 (31-day series) + 07:00
@@ -480,7 +482,7 @@ def build(slot):
         except Exception as ex:  # never an empty slot
             print("vs failed, Choose 1 instead:", str(ex)[:150])
             ctype = "choose"
-    if ctype in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10", "ubsl", "choose", "statrank", "goat", "statxi", "shardguide", "attacks", "backfour", "legends", "frontthree"):
+    if ctype in ("xi", "gem", "worth", "meme", "compare4", "pick3", "rank10", "ubsl", "choose", "statrank", "goat", "statxi", "shardguide", "attacks", "backfour", "legends", "frontthree", "podium"):
         media, caption = build_extra(ctype, players, pool, fresh, state)
         ctype = state.pop("_fallback", ctype)  # a fallback post is logged/labelled as its real type
         return finish(slot, kind, ctype, media, caption, players[:1], state)
@@ -1119,6 +1121,26 @@ def build_extra(ctype, latest, pool, fresh, state):
             (OUT / "carousel.json").write_text(json.dumps(["slot.png"] + [f.name for f in slides]), encoding="utf-8")
         except Exception as ex:  # no carousel -> the normal photo + Reel
             print("top 10 carousel skipped:", str(ex)[:120])
+    elif ctype == "podium":  # owner 18 Dec: Top 3 of one position by OVR on a podium, position rotates daily
+        from fmm import cardstats, fmf
+        poss = ["ST", "CB", "CAM", "LW", "GK", "CDM", "RW", "CM", "LB", "RB"]
+        pos = poss[dt.date.today().toordinal() % len(poss)]
+        allc = [c for c in confirmed_only({c["id"]: c for c in cardstats.load()}).values() if c.get("pos") == pos and c.get("name")]
+        top, seen = [], set()
+        for c in sorted(allc, key=lambda c: (-c["ovr"], -sum(c.get("face", {}).values()))):
+            if c["name"] not in seen:
+                seen.add(c["name"]); top.append(c)
+        top = top[:3]
+        for c in top:
+            path = renderz.CARDS / f"{c['id']}.png"
+            if not path.exists():
+                renderz.CARDS.mkdir(parents=True, exist_ok=True)
+                fmf.build_card({**c, "layout": {}, "colors": {}}).save(path)
+            c["card"] = str(path)
+        post = {"id": "slot", "type": "podium", "title": f"Top 3 {pos} in FC Mobile", "subtitle": "best cards right now",
+                "cards": [c["card"] for c in top], "names": [c["name"] for c in top]}
+        caption = (f"Top 3 {pos} in FC Mobile right now 🏆\n\n" + "\n".join(f"{i}. {c['ovr']} {c['name']}" for i, c in enumerate(top, 1))
+                   + "\n\nWho is YOUR number 1? 👇\n\n" + TAGS)
     elif ctype == "choose":  # 17:00 "Choose 1": 4 cards of one position, 122+; defenders/attackers/midfielders by day
         day = dt.date.today().toordinal()
         groups = [["CB", "LB", "RB"], ["ST", "LW", "RW"], ["CM", "CAM", "CDM"]]
