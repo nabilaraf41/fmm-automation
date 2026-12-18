@@ -14,6 +14,9 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - NOT wired yet (wait for their moment): TOTY lines (toty_coming/pick/predict, utoty_vote/reveal), christmas_gift, newyear_team, follow_1/follow_part2/sub_1, ubsl_decide/ubsl_comment. toty_pack failed to render, skipped.
 - Two clips read the scene description aloud instead of the line: deleted and redone. Clips are not downloadable without the site login; saved through a local receiver on the PC (no files posted from the PC).
 
+- Owner: "generate many many photos and videos". +40 more voiced lines (all whisper-checked, 100%), wired for stop game (now 14 lines), top 10, choose, vs, legends, podium, shards, code, new card, review, pack, worth, event, gem, ATB meme. +40 ATB expression photos (10 moods x4: thumbs up, phone amazed, arms crossed, facepalm, celebrate, thinking, angry, pointing, laughing, shocked) in assets/atb_photos, NOT wired into covers yet. Credits left ~44,200.
+- Gave the owner his face photo + a formal-dress prompt (no FMM) for his university project: output/atb_formal_prompt.md.
+
 ## 18 Dec 2026
 - IG partner replies: tazeafc "No", hatedsurvivorsfcm "No collabs" -> dropped from IG rotate (tazeafc stays a YouTube partner). fc_highlightss "yes" -> keep (never held). No reply yet: fcthunder_ea, newcomer_fm, delete_fc, aftab.fc, hamza.dzn_ (drop on 19 Dec if still silent).
 - GRP 18 Dec: "Best striker?" vote (van Basten / Ronaldo / Torres) in ~50 groups (5 batches); 10 PM Varane stop game video in the top 10 (Argentina + LATINOAMERICA now in top 10).
