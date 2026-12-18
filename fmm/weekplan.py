@@ -71,6 +71,8 @@ def describe(ctype, players, st, day):
     if ctype == "statrank":
         s, pos = slots.series_today()
         return f"Top 10 {pos.replace('ALL ', 'all of ')} by {slots.STAT_NAME[s]}"
+    if ctype == "podium":
+        return "Top 3 " + ["ST", "CB", "CAM", "LW", "GK", "CDM", "RW", "CM", "LB", "RB"][day.toordinal() % 10] + " podium"
     if ctype == "choose":
         g = [["CB", "LB", "RB"], ["ST", "LW", "RW"], ["CM", "CAM", "CDM"]][day.toordinal() % 3]
         return f"Choose 1: four 122+ {g[(day.toordinal() // 3) % 3]} cards"
