@@ -1,17 +1,6 @@
 {
  "always": [],
  "prefer": {
-  "newcomer_fm": [
-   "carousel:statrank",
-   "carousel:xi",
-   "carousel:shardguide",
-   "carousel:attacks",
-   "carousel:backfour",
-   "photo:statrank",
-   "photo:newcard",
-   "photo:other",
-   "carousel:frontthree"
-  ],
   "elite_fc.02": [
    "reel:statrank",
    "reel:choose",
@@ -34,27 +23,18 @@
   "hatedsurvivorsfcm",
   "tazeafc",
   "fc_highlightss",
-  "hamza.dzn_",
   "goat_editv",
   "theeliteelastico",
   "eafc_jacobek08",
   "fc_bangladesh_402",
-  "aftab.fc",
-  "delete_fc",
-  "fcthunder_ea",
   "elite_fc.710",
   "elite_fc.02",
   "dfx_eafc",
   "addon_fcm",
   "greyfcm"
  ],
- "only": {
-  "aftab.fc": [
-   "photo"
-  ]
- },
+ "only": {},
  "keep": [
-  "newcomer_fm",
   "elite_fc.02",
   "fc_highlightss"
  ],
