@@ -567,3 +567,9 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 
 ### 2026-10-30
 - FMM automation: post maker, reels, redeem-code watcher, Meta poster, cloud schedule
+
+### 19 Dec (Start + All, afternoon)
+- Dropped 5 silent IG partners (fcthunder_ea, newcomer_fm, delete_fc, aftab.fc, hamza.dzn_) from IG rotate/prefer/keep; YouTube map untouched (delete_fc stays a YT partner).
+- GRP: "Best CB?" vote photo (Beckenbauer / Carvalho / Ferdinand) to ~50 groups in 5 batches; Modric 120 stop game video to the top 10 groups.
+- CYCLE: TazEAFC, ADDON_FCM, delete-fc invited on the Mbappe vs Kane Short (ltN6mdjnQ5Y). No collab emails in ligadobd. Sheet not updated (no new replies); IG DMs not sent (no new cold DMs).
+- NOT done: no posting from the PC; the DM chat had no new prompt.
