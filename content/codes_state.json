@@ -179,6 +179,12 @@
    "code": "WINTERWONDERFUL",
    "reward": "Draft Voucher & 100 Rankup Tokens",
    "date": "15th December"
+  },
+  "CHILLMATCH": {
+   "first_seen": "2026-12-19",
+   "code": "CHILLMATCH",
+   "reward": "300 Shards",
+   "date": "19th December"
   }
  },
  "roundups": [
