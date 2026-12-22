@@ -9,8 +9,8 @@
    15
   ],
   "photo:other": [
-   7,
-   13
+   8,
+   14
   ],
   "reel:other": [
    8,
@@ -21,8 +21,8 @@
    3
   ],
   "reel:statrank": [
-   15,
-   25
+   16,
+   26
   ],
   "reel:pack": [
    5,
@@ -73,8 +73,8 @@
    3
   ],
   "carousel:statrank": [
-   10,
-   24
+   11,
+   25
   ],
   "photo:legends": [
    0,
@@ -109,20 +109,20 @@
    4
   ],
   "reel:stopgame": [
-   10,
-   25
+   11,
+   26
   ],
   "photo:shardcost": [
    0,
    1
   ],
   "reel:shardcost": [
-   1,
-   2
+   2,
+   3
   ],
   "reel:shardguide": [
-   2,
-   4
+   5,
+   7
   ],
   "reel:guess": [
    1,
@@ -145,8 +145,8 @@
    3
   ],
   "reel:attacks": [
-   1,
-   3
+   2,
+   4
   ],
   "photo:rate": [
    1,
@@ -158,7 +158,7 @@
   ],
   "photo:gem": [
    1,
-   1
+   2
   ],
   "reel:oldcards": [
    1,
@@ -173,20 +173,20 @@
    3
   ],
   "reel:vs": [
-   0,
-   2
+   2,
+   4
   ],
   "photo:worth": [
-   0,
-   1
+   1,
+   2
   ],
   "reel:worth": [
-   0,
-   1
+   1,
+   2
   ],
   "reel:ubsl": [
-   0,
-   1
+   1,
+   2
   ],
   "photo:review_post": [
    0,
@@ -205,8 +205,8 @@
    1
   ],
   "reel:family": [
-   0,
-   1
+   1,
+   2
   ],
   "reel:frontthree": [
    0,
@@ -215,16 +215,20 @@
   "photo:pick3": [
    0,
    1
+  ],
+  "photo:podium": [
+   1,
+   1
   ]
  },
  "_status": {
   "theeliteelastico": {
-   "Pending": 110,
-   "Accepted": 133
+   "Pending": 111,
+   "Accepted": 149
   },
   "newcomer_fm": {
    "Pending": 56,
-   "Accepted": 6
+   "Accepted": 7
   },
   "tazeafc": {
    "Accepted": 12,
@@ -235,15 +239,15 @@
    "Pending": 24
   },
   "eafc_jacobek08": {
-   "Accepted": 284,
-   "Pending": 9
+   "Accepted": 326,
+   "Pending": 10
   },
   "goat_editv": {
-   "Accepted": 106,
-   "Pending": 93
+   "Accepted": 107,
+   "Pending": 119
   },
   "fc_highlightss": {
-   "Pending": 13,
+   "Pending": 17,
    "Accepted": 1
   },
   "fc_bangladesh_402": {
@@ -259,7 +263,7 @@
    "Pending": 53
   },
   "fcthunder_ea": {
-   "Pending": 61,
+   "Pending": 72,
    "Accepted": 18
   },
   "hamza.dzn_": {
@@ -270,16 +274,20 @@
    "Pending": 39
   },
   "elite_fc.02": {
-   "Accepted": 86,
-   "Pending": 80
+   "Accepted": 101,
+   "Pending": 93
   },
   "dfx_eafc": {
-   "Accepted": 94,
-   "Pending": 45
+   "Accepted": 107,
+   "Pending": 65
   },
   "greyfcm": {
-   "Accepted": 5,
-   "Pending": 9
+   "Accepted": 9,
+   "Pending": 23
+  },
+  "__elite.fcm__": {
+   "Accepted": 94,
+   "Pending": 38
   }
  },
  "newcomer_fm": {
@@ -292,8 +300,8 @@
    4
   ],
   "photo:other": [
-   2,
-   15
+   3,
+   16
   ],
   "reel:other": [
    0,
@@ -554,8 +562,8 @@
    14
   ],
   "reel:statrank": [
-   33,
-   33
+   36,
+   37
   ],
   "reel:clip": [
    9,
@@ -578,12 +586,12 @@
    7
   ],
   "photo:other": [
-   11,
-   11
+   12,
+   12
   ],
   "reel:other": [
-   10,
-   10
+   11,
+   11
   ],
   "photo:xi": [
    3,
@@ -602,12 +610,12 @@
    3
   ],
   "carousel:shardguide": [
-   5,
-   5
+   7,
+   7
   ],
   "carousel:statrank": [
-   26,
-   26
+   29,
+   29
   ],
   "photo:legends": [
    1,
@@ -626,8 +634,8 @@
    5
   ],
   "reel:stopgame": [
-   37,
-   37
+   47,
+   47
   ],
   "photo:statxi": [
    1,
@@ -646,24 +654,24 @@
    2
   ],
   "carousel:attacks": [
-   6,
-   6
+   7,
+   7
   ],
   "reel:attacks": [
-   5,
-   5
+   6,
+   6
   ],
   "photo:shardcost": [
    1,
    1
   ],
   "reel:shardcost": [
-   3,
-   3
-  ],
-  "reel:shardguide": [
    4,
    4
+  ],
+  "reel:shardguide": [
+   8,
+   8
   ],
   "reel:guess": [
    4,
@@ -682,8 +690,8 @@
    3
   ],
   "reel:vs": [
-   5,
-   5
+   7,
+   8
   ],
   "photo:rank10": [
    2,
@@ -702,12 +710,12 @@
    1
   ],
   "reel:family": [
-   2,
-   2
+   3,
+   3
   ],
   "photo:gem": [
-   1,
-   1
+   2,
+   2
   ],
   "reel:gem": [
    1,
@@ -722,20 +730,20 @@
    3
   ],
   "reel:frontthree": [
-   3,
-   3
+   4,
+   4
   ],
   "photo:worth": [
-   0,
-   1
+   1,
+   2
   ],
   "reel:worth": [
-   1,
-   1
+   2,
+   2
   ],
   "reel:ubsl": [
-   1,
-   1
+   2,
+   2
   ],
   "photo:review_post": [
    1,
@@ -746,14 +754,30 @@
    1
   ],
   "reel:legendvs": [
-   1,
-   2
+   4,
+   4
   ],
   "photo:pick3": [
    1,
    1
   ],
   "reel:pick3": [
+   1,
+   1
+  ],
+  "photo:podium": [
+   1,
+   1
+  ],
+  "reel:podium": [
+   1,
+   1
+  ],
+  "photo:meme": [
+   1,
+   1
+  ],
+  "reel:meme": [
    1,
    1
   ]
@@ -765,7 +789,7 @@
   ],
   "reel:statrank": [
    14,
-   21
+   25
   ],
   "reel:xi": [
    5,
@@ -800,8 +824,8 @@
    7
   ],
   "photo:other": [
-   2,
-   6
+   3,
+   7
   ],
   "reel:other": [
    4,
@@ -833,11 +857,11 @@
   ],
   "carousel:statrank": [
    5,
-   16
+   17
   ],
   "reel:stopgame": [
    8,
-   27
+   29
   ],
   "reel:backfour": [
    1,
@@ -849,7 +873,7 @@
   ],
   "reel:shardguide": [
    2,
-   4
+   8
   ],
   "reel:guess": [
    0,
@@ -865,7 +889,7 @@
   ],
   "reel:vs": [
    0,
-   2
+   5
   ],
   "photo:atb_meme": [
    0,
@@ -877,11 +901,11 @@
   ],
   "carousel:attacks": [
    0,
-   3
+   4
   ],
   "reel:attacks": [
    0,
-   2
+   3
   ],
   "photo:rate": [
    0,
@@ -893,11 +917,11 @@
   ],
   "reel:family": [
    0,
-   1
+   2
   ],
   "photo:gem": [
    0,
-   1
+   2
   ],
   "reel:oldcards": [
    0,
@@ -913,11 +937,11 @@
   ],
   "reel:frontthree": [
    0,
-   1
+   2
   ],
   "photo:worth": [
    0,
-   1
+   2
   ],
   "reel:worth": [
    0,
@@ -925,11 +949,11 @@
   ],
   "reel:ubsl": [
    0,
-   1
+   2
   ],
   "reel:shardcost": [
    0,
-   1
+   2
   ],
   "photo:review_post": [
    0,
@@ -944,6 +968,14 @@
    1
   ],
   "reel:legendvs": [
+   0,
+   3
+  ],
+  "photo:podium": [
+   0,
+   1
+  ],
+  "reel:meme": [
    0,
    1
   ]
@@ -986,6 +1018,14 @@
    1
   ],
   "reel:xi": [
+   0,
+   1
+  ],
+  "reel:stopgame": [
+   0,
+   3
+  ],
+  "reel:legendvs": [
    0,
    1
   ]
@@ -1235,11 +1275,11 @@
   ],
   "reel:other": [
    0,
-   4
+   5
   ],
   "reel:stopgame": [
    3,
-   9
+   13
   ],
   "photo:atb_meme": [
    1,
@@ -1251,7 +1291,7 @@
   ],
   "carousel:shardguide": [
    0,
-   1
+   2
   ],
   "reel:atb_meme": [
    0,
@@ -1267,7 +1307,7 @@
   ],
   "photo:other": [
    0,
-   2
+   3
   ],
   "reel:gem": [
    0,
@@ -1302,6 +1342,22 @@
    1
   ],
   "reel:pick3": [
+   0,
+   1
+  ],
+  "photo:gem": [
+   0,
+   1
+  ],
+  "reel:worth": [
+   0,
+   1
+  ],
+  "reel:shardguide": [
+   0,
+   1
+  ],
+  "reel:podium": [
    0,
    1
   ]
@@ -1492,16 +1548,16 @@
    1
   ],
   "reel:statrank": [
-   14,
-   26
+   17,
+   30
   ],
   "reel:backfour": [
    3,
    4
   ],
   "reel:stopgame": [
-   17,
-   37
+   23,
+   47
   ],
   "photo:teaser": [
    1,
@@ -1513,11 +1569,11 @@
   ],
   "reel:attacks": [
    4,
-   5
+   6
   ],
   "carousel:statrank": [
-   6,
-   11
+   7,
+   13
   ],
   "carousel:backfour": [
    2,
@@ -1528,8 +1584,8 @@
    5
   ],
   "reel:shardcost": [
-   2,
-   3
+   3,
+   4
   ],
   "reel:pack": [
    2,
@@ -1541,7 +1597,7 @@
   ],
   "reel:other": [
    3,
-   4
+   5
   ],
   "carousel:attacks": [
    1,
@@ -1565,15 +1621,15 @@
   ],
   "carousel:shardguide": [
    1,
-   2
+   4
   ],
   "reel:shardguide": [
-   1,
-   2
+   2,
+   3
   ],
   "reel:vs": [
    3,
-   5
+   6
   ],
   "photo:rank10": [
    0,
@@ -1616,8 +1672,8 @@
    2
   ],
   "reel:frontthree": [
-   1,
-   3
+   2,
+   4
   ],
   "photo:worth": [
    0,
@@ -1628,6 +1684,18 @@
    1
   ],
   "reel:pick3": [
+   0,
+   1
+  ],
+  "reel:legendvs": [
+   1,
+   2
+  ],
+  "reel:podium": [
+   1,
+   1
+  ],
+  "photo:meme": [
    0,
    1
   ]
@@ -1646,8 +1714,8 @@
    1
   ],
   "reel:statrank": [
-   9,
-   13
+   11,
+   17
   ],
   "photo:goal_reel": [
    2,
@@ -1662,8 +1730,8 @@
    2
   ],
   "reel:stopgame": [
-   14,
-   21
+   17,
+   28
   ],
   "reel:attacks": [
    1,
@@ -1682,12 +1750,12 @@
    1
   ],
   "carousel:statrank": [
-   9,
-   17
+   11,
+   20
   ],
   "carousel:attacks": [
    2,
-   5
+   6
   ],
   "reel:guess": [
    4,
@@ -1710,20 +1778,20 @@
    3
   ],
   "reel:shardcost": [
-   1,
-   1
+   2,
+   2
   ],
   "carousel:shardguide": [
+   2,
+   5
+  ],
+  "reel:shardguide": [
    1,
    3
   ],
-  "reel:shardguide": [
-   0,
-   2
-  ],
   "reel:vs": [
    0,
-   2
+   3
   ],
   "photo:rank10": [
    1,
@@ -1743,11 +1811,11 @@
   ],
   "reel:family": [
    2,
-   2
+   3
   ],
   "reel:other": [
    5,
-   6
+   7
   ],
   "reel:legends": [
    1,
@@ -1755,7 +1823,7 @@
   ],
   "photo:gem": [
    1,
-   1
+   2
   ],
   "reel:gem": [
    1,
@@ -1771,7 +1839,256 @@
   ],
   "reel:frontthree": [
    2,
+   4
+  ],
+  "photo:worth": [
+   2,
+   2
+  ],
+  "reel:worth": [
+   2,
+   2
+  ],
+  "reel:ubsl": [
+   1,
+   2
+  ],
+  "photo:review_post": [
+   1,
+   1
+  ],
+  "reel:review_post": [
+   1,
+   1
+  ],
+  "reel:legendvs": [
+   2,
+   4
+  ],
+  "photo:pick3": [
+   0,
+   1
+  ],
+  "reel:pick3": [
+   0,
+   1
+  ],
+  "photo:podium": [
+   0,
+   1
+  ],
+  "reel:podium": [
+   0,
+   1
+  ],
+  "photo:meme": [
+   0,
+   1
+  ],
+  "reel:meme": [
+   0,
+   1
+  ]
+ },
+ "_updated": 1797941315.8262331,
+ "greyfcm": {
+  "reel:other": [
+   2,
+   2
+  ],
+  "reel:stopgame": [
+   3,
+   7
+  ],
+  "reel:vs": [
+   1,
+   4
+  ],
+  "carousel:statrank": [
+   1,
    3
+  ],
+  "reel:statrank": [
+   1,
+   4
+  ],
+  "reel:frontthree": [
+   0,
+   2
+  ],
+  "carousel:shardguide": [
+   0,
+   2
+  ],
+  "reel:shardguide": [
+   0,
+   2
+  ],
+  "photo:other": [
+   0,
+   1
+  ],
+  "reel:legendvs": [
+   1,
+   2
+  ],
+  "carousel:attacks": [
+   0,
+   1
+  ],
+  "photo:meme": [
+   0,
+   1
+  ],
+  "reel:meme": [
+   0,
+   1
+  ]
+ },
+ "__elite.fcm__": {
+  "reel:choose": [
+   3,
+   7
+  ],
+  "reel:clip": [
+   1,
+   1
+  ],
+  "photo:xi": [
+   1,
+   1
+  ],
+  "photo:choose": [
+   1,
+   1
+  ],
+  "reel:goal_reel": [
+   3,
+   5
+  ],
+  "reel:statrank": [
+   10,
+   15
+  ],
+  "carousel:statrank": [
+   11,
+   15
+  ],
+  "reel:xi": [
+   1,
+   1
+  ],
+  "photo:legends": [
+   1,
+   1
+  ],
+  "reel:legends": [
+   2,
+   2
+  ],
+  "reel:pack": [
+   1,
+   3
+  ],
+  "carousel:backfour": [
+   0,
+   2
+  ],
+  "reel:backfour": [
+   1,
+   2
+  ],
+  "photo:goal_reel": [
+   1,
+   2
+  ],
+  "reel:stopgame": [
+   17,
+   20
+  ],
+  "photo:other": [
+   1,
+   5
+  ],
+  "reel:other": [
+   2,
+   4
+  ],
+  "photo:statxi": [
+   1,
+   1
+  ],
+  "reel:statxi": [
+   1,
+   1
+  ],
+  "photo:teaser": [
+   0,
+   1
+  ],
+  "reel:teaser": [
+   2,
+   2
+  ],
+  "carousel:attacks": [
+   2,
+   3
+  ],
+  "reel:attacks": [
+   2,
+   3
+  ],
+  "photo:shardcost": [
+   0,
+   1
+  ],
+  "reel:shardcost": [
+   0,
+   1
+  ],
+  "reel:versus": [
+   0,
+   1
+  ],
+  "carousel:shardguide": [
+   4,
+   5
+  ],
+  "reel:shardguide": [
+   0,
+   1
+  ],
+  "photo:atb_meme": [
+   4,
+   4
+  ],
+  "photo:rank10": [
+   3,
+   3
+  ],
+  "reel:guess": [
+   1,
+   1
+  ],
+  "reel:vs": [
+   5,
+   5
+  ],
+  "carousel:frontthree": [
+   1,
+   1
+  ],
+  "photo:pick3": [
+   1,
+   1
+  ],
+  "reel:pick3": [
+   1,
+   1
+  ],
+  "reel:legendvs": [
+   1,
+   1
   ],
   "photo:worth": [
    1,
@@ -1785,67 +2102,24 @@
    1,
    1
   ],
-  "photo:review_post": [
+  "photo:podium": [
    1,
    1
   ],
-  "reel:review_post": [
+  "reel:podium": [
    1,
    1
   ],
-  "reel:legendvs": [
-   1,
-   2
-  ],
-  "photo:pick3": [
-   0,
-   1
-  ],
-  "reel:pick3": [
-   0,
-   1
-  ]
- },
- "_updated": 1797420829.9210076,
- "greyfcm": {
-  "reel:other": [
-   1,
-   2
-  ],
-  "reel:stopgame": [
-   2,
-   4
-  ],
-  "reel:vs": [
+  "photo:meme": [
    1,
    1
   ],
-  "carousel:statrank": [
+  "reel:meme": [
    1,
    1
   ],
-  "reel:statrank": [
-   0,
-   1
-  ],
-  "reel:frontthree": [
-   0,
-   1
-  ],
-  "carousel:shardguide": [
-   0,
-   1
-  ],
-  "reel:shardguide": [
-   0,
-   1
-  ],
-  "photo:other": [
-   0,
-   1
-  ],
-  "reel:legendvs": [
-   0,
+  "reel:family": [
+   1,
    1
   ]
  }
