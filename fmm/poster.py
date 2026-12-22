@@ -181,6 +181,11 @@ def yt_mentions():
         return ""
 
 
+def _bad_name(ex):
+    """Instagram refuses the whole invite when one partner is hidden or renamed (22 Dec: elite_fc.710 -> "Invalid user id")."""
+    return any(x in str(ex).lower() for x in ("not visible", "invalid user id"))
+
+
 def ig_container(data):
     """Create a media container with the collab invite: try 5, then 3 (older API limit), then none.
     A bad/ineligible username never blocks the post."""
@@ -200,14 +205,14 @@ def ig_container(data):
             return call("POST", f"{IG}/media", data={**data, "collaborators": json.dumps(names)})
         except Exception as ex:
             print(f"collab invite with {len(names)} skipped:", str(ex)[:150])
-            if "not visible" in str(ex).lower():  # 24 Nov: find the blocked name(s), drop them, remember them
+            if _bad_name(ex):  # 24 Nov: find the blocked name(s), drop them, remember them
                 good = []
                 for n in names:
                     try:
                         call("POST", f"{IG}/media", data={**data, "collaborators": json.dumps([n])})  # unpublished test
                         good.append(n)
                     except Exception as e2:
-                        if "not visible" in str(e2).lower():
+                        if _bad_name(e2):
                             cfg = json.loads(COLLAB.read_text(encoding="utf-8"))
                             cfg["not_visible"] = sorted(set(cfg.get("not_visible", [])) | {n})
                             COLLAB.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -304,13 +309,16 @@ def ig_reel(path, caption, share_to_feed=True, trial=False):
         data["trial_params"] = json.dumps({"graduation_strategy": "MANUAL"})
     if cover_for(path):
         data["cover_url"] = public_url_for(cover_for(path))
-    j = call("POST", f"{IG}/media", data=data) if trial else ig_container(data)  # trial Reels: no collab
-    size = os.path.getsize(path)
-    with open(path, "rb") as f:
-        r = requests.post(j["uri"], data=f, timeout=600,
-                          headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)})
-    if not r.ok:
-        raise RuntimeError(f"IG reel upload failed: {r.text[:300]}")
+    for n in range(1, 6):  # 22 Dec: Instagram's server refuses ~half of all uploads at random (~34 s timeout), any file
+        j = call("POST", f"{IG}/media", data=data) if trial else ig_container(data)  # trial Reels: no collab
+        with open(path, "rb") as f:
+            r = requests.post(j["uri"], data=f, timeout=600,
+                              headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(os.path.getsize(path))})
+        if r.ok:
+            break
+        if n == 5:
+            raise RuntimeError(f"IG reel upload failed: {r.text[:300]}")
+        print(f"IG refused the upload (try {n}):", r.text[:120])
     ig_wait(j["id"])
     return ig_publish(j["id"])
 
