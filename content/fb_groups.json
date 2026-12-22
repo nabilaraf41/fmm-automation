@@ -221,52 +221,6 @@
     "video"
    ]
   },
-  "eafcmobile": {
-   "joined": "2026-12-01",
-   "stats_11dec": {
-    "published": 15,
-    "pending": 7,
-    "declined": 2
-   },
-   "stats_15dec": {
-    "published": 15,
-    "pending": 9,
-    "declined": 3,
-    "removed": 5
-   },
-   "stats_22dec": {
-    "published": 15,
-    "pending": 9,
-    "declined": 3,
-    "removed": 6
-   },
-   "likes": [
-    "photo"
-   ]
-  },
-  "2999540823706019": {
-   "joined": "2026-12-06",
-   "stats_11dec": {
-    "published": 3,
-    "pending": 6,
-    "declined": 1
-   },
-   "stats_15dec": {
-    "published": 3,
-    "pending": 8,
-    "declined": 2,
-    "removed": 0
-   },
-   "stats_22dec": {
-    "published": 3,
-    "pending": 8,
-    "declined": 6,
-    "removed": 0
-   },
-   "likes": [
-    "photo"
-   ]
-  },
   "2734589486736971": {
    "joined": "2026-12-06",
    "stats_11dec": {
@@ -407,29 +361,6 @@
    "likes": [
     "photo",
     "video"
-   ]
-  },
-  "1289485825138045": {
-   "joined": "2026-12-09",
-   "stats_11dec": {
-    "published": 22,
-    "pending": 27,
-    "declined": 0
-   },
-   "stats_15dec": {
-    "published": 22,
-    "pending": 27,
-    "declined": 0,
-    "removed": 0
-   },
-   "stats_22dec": {
-    "published": 22,
-    "pending": 27,
-    "declined": 0,
-    "removed": 0
-   },
-   "likes": [
-    "photo"
    ]
   },
   "mahamudfc": {
@@ -809,7 +740,7 @@
   "721158498913120": "2026-12-09 0 approved",
   "1043021520030813": "2026-12-09 0 approved",
   "eafifamobilevietnam": "2026-12-09 0 approved",
-  "httpsfacebook.comgroupsfcsuperfcmobile": "2026-12-09 0 approved",
+  "httpsfacebook.comgroupsfcsuperfcmobile": "22 Dec: 0 published",
   "861889935431114": "2026-12-15 removed 6 of 9 posts",
   "nexsura": "2026-12-16: 0 approved since 11 Dec",
   "fcmobilevn": "2026-12-16: 0 approved since 11 Dec",
@@ -818,7 +749,10 @@
   "232511567356021": "2026-12-16: 0 approved since 11 Dec",
   "EAFIFAMOBILE": "2026-12-16: 0 approved since 11 Dec",
   "fifamobilemexico": "2026-12-16: 0 approved since 11 Dec",
-  "1143930167241937": "2026-12-16: 0 approved since 11 Dec"
+  "1143930167241937": "2026-12-16: 0 approved since 11 Dec",
+  "2999540823706019": "22 Dec: 6 declined",
+  "eafcmobile": "22 Dec: 6 removed",
+  "1289485825138045": "22 Dec: 27 pending, nothing approved since 11 Dec"
  },
  "photo_rotation": [
   "ubsl",
