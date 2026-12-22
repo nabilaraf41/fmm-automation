@@ -580,7 +580,8 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - The email says "reply no and I will not write again": keep that promise. Next follow-up at the earliest at the next CYCLE, only for people who answered.
 - SPON: no shop replied (Gmail, Instagram, Page inbox). The Page's chats with A2Z and Gamekharido are EMPTY: the 5 Dec Facebook pitches are not in the Page inbox. Not re-sent, owner decides.
 - FB groups: joined EA SPORTS FC ✅, FC Mobile Nepal, FC Mobile Việt Nam (652K), FC mobile 2025, FC MOBILE Arab-27; requested EA FC 26 MOBILE BRASIL + EA SPORTS FC MOBILE INDONESIA (private). Ea Sports FC Mobile Community (537K, private) was already joined but missing from the list. Tip: a "Pending admin approval: N posts" banner on a group we are not in = tried before, never approved, skip it.
-- Two sample Reels built, NOT posted, wait for owner's yes: "Prime Messi" edit and "Card vs real life" (output/samples, PC only).
+- New formats, owner said yes: "Prime ..." edit (type `prime`, Fri 4 PM, first 25 Dec = Messi, 8 players) and "Card vs real life" (type `real`, Sat 4 PM, first 26 Dec = Henry / Ronaldinho / Maradona, 5 sets). Code: fmm/edits.py, old pictures in assets/prime. They REPLACE one VS (Fri) and one legend duel (Sat), so the number of posts stays the same. Judge after 3 weeks against stop games.
+- Emails: FARDIN FC + Devansh GAMER accepted, both answered. Devansh invited us on his Winter Wonders Short, but Studio shows "No new requests yet": asked him to press Save; accept it when it appears (link in his 22 Dec mail).
 
 ## 22 Dec (All + stats study)
 - FIX: Instagram collab invites failed ("Invalid user id") because elite_fc.710 is now __elite.fcm__. Name updated; a renamed / hidden partner is now dropped by itself instead of killing the whole invite.

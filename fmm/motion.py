@@ -607,6 +607,8 @@ def whip(a, b, p):
 
 # ---------- sound design: (time, sound, volume) per scene ----------
 def scene_sfx(s, dur):
+    if s.get("ev"):  # scene brings its own sound list (fmm.edits)
+        return s["ev"]
     n = s["scene"]
     if n == "reveal":
         return [(0, "riser", .6), (0.85, "sparkle", .6), (1.0, "impact", .9)]

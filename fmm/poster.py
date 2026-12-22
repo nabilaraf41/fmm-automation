@@ -264,7 +264,7 @@ def no_night():
         raise RuntimeError("night (00:00-05:59 BDT): not posting")
 
 
-FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "legendvs", "choose", "greenscreen", "shardguide"}  # 16 Dec: best IG format (4,751) never reached FB  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
+FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "legendvs", "prime", "real", "choose", "greenscreen", "shardguide"}  # 16 Dec: best IG format (4,751) never reached FB  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
 FB_PHOTOS = {"choose", "ubsl"}  # owner 9 Dec: react-to-pick photos go to FB as photos, on top of the 3 Reels
 FB_MAX_DAY = 9  # owner 17 Dec: same amount as YT/IG (was 3)  #-> only the winning Reel types, max 3 a day (long videos post through their own path)
 

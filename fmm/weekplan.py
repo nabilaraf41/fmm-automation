@@ -56,6 +56,8 @@ def plan(start=None, days=None):
 
 def describe(ctype, players, st, day):
     p = players[0] if players else {}
+    if ctype in ("prime", "real"):
+        return "Prime legend edit Reel" if ctype == "prime" else "Card vs real life Reel (3 legends)"
     if ctype == "legendvs":
         return "Legend duel: who was the best ever?"
     if ctype in ("review_reel", "review_post"):

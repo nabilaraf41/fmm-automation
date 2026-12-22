@@ -231,9 +231,11 @@ def pick(kind, fresh, db, state):
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1600" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
             return "legends", list(fresh.values()), pool
-        if slot_now() == "1600" and force is None and weekday in (1, 4):  # owner 3 Dec: numbered VS series
+        if force in ("prime", "real") or (slot_now() == "1600" and force is None and weekday in (4, 5)):  # owner 22 Dec: Fri "Prime ..." edit, Sat card vs real life (1 each a week)
+            return force or ("prime" if weekday == 4 else "real"), list(fresh.values()), pool
+        if slot_now() == "1600" and force is None and weekday == 1:  # owner 3 Dec: numbered VS series
             return "vs", list(fresh.values()), pool
-        if slot_now() == "1600" and force is None and weekday in (2, 3, 5):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess); Thu too since 17 Dec (Choose 1 moved to 07:00)
+        if slot_now() == "1600" and force is None and weekday in (2, 3):  # owner 11 Dec: Wed + Sat "best ___ ever?" legend duel (was Guess); Thu too since 17 Dec (Choose 1 moved to 07:00)
             return "legendvs", list(fresh.values()), pool
         elif slot_now() == "1600":  # owner: daily "Choose 1" at 17:00
             return "choose", list(fresh.values()), pool
@@ -466,6 +468,14 @@ def build(slot):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    if ctype in ("prime", "real"):
+        try:
+            from fmm import edits
+            media, caption, used = (edits.build_prime if ctype == "prime" else edits.build_real)(OUT)
+            return finish(slot, kind, ctype, media, caption, used, state)
+        except Exception as ex:  # never an empty slot
+            print(ctype, "failed, VS instead:", str(ex)[:150])
+            ctype = "vs"
     if ctype == "legendvs":
         try:
             from fmm import vs

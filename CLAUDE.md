@@ -120,6 +120,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
   (`fmm.newplayers`) and redeem codes (`fmm.codes`). Slots (BDT, 3-hour grid since 17 Dec): 07:00 Top 10 (Mon/Wed/Sat: Top 3 podium, 18 Dec), 13:00 weekly special, 16:00 Choose 1, 19:00 Top 10, 22:00 Reel (stop game / pack; moved from 21:00 on 26 Nov after slot research).
   Extra stop games (`ytextra.night_window`, 17 Dec): 01:00 UK / Europe, 04:00 Brazil, 10:00 US evening (Brazilian player, IG + YT). 10:00 + 15:00 stop games and the daily 20:00 green screen dropped 12 Dec (too many posts; green screen Thursday only).
   22 Dec: extras (leak, shard cost, CR7 family) dropped; only the Thursday 20:00 green screen stays. New codes / new-player drops go out at once.
+  22 Dec: Fri 16:00 = "Prime ..." edit (`prime`), Sat 16:00 = "Card vs real life" (`real`), both in fmm/edits.py, replacing one VS and one legend duel.
   12 Dec (RADAR): superstar duels (`vs`) also Thu + Sun 19:00; Shard Guide Tue (attackers / midfielders / defenders in turn) + Fri (all) + Sun (cheap beasts under 5,000 shards, 14 Dec, replaces Sunday XI); plain Top 10 half as often at 19:00; goalkeeper duels use DIV HAN KIC REF POS.
 - Self-chain (12 Nov): each codes.yml run ends by dispatching the next one ~55 min after it started ("Start the next run" step), so runs never stop; cron + Apps Script only restart the chain if it breaks.
 - Backup trigger: Google Apps Script (owner's Google account, GOOGLE_TRIGGER.gs) dispatches codes.yml every hour,
