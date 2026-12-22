@@ -579,5 +579,5 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - FIX: Instagram's server refuses about half of all Reel uploads at random (~34 s timeout; tested 9 unpublished uploads, file does not matter). Now 5 tries inside each of the 3 rounds. Lost on IG before the fix: vs 20 Dec, choose + stopgame 21 Dec, shardguide Reel 22 Dec.
 - YouTube: most Shorts from 19 Dec 4 PM to 21 Dec 7 AM got 9-312 views, back to 1,100-2,000 from 21 Dec 10 AM. No restriction shown by the API; cause unknown. 19 Dec had the most uploads of any day (11).
 - GRP: Best LW vote to 40 groups; Totti stop game only to the 6 groups that publish videos (new "video_groups" in fb_groups.json; the other 4 of the old top 10 leave videos pending).
-- CYCLE: TazEAFC / ADDON_FCM / DELETE FC still pending. Sparrow (42K YT) answered "DM me at Instagram" -> DM sent.
+- CYCLE: TazEAFC / ADDON_FCM / DELETE FC still pending. Sparrow (42K YT) answered "DM me at Instagram", but Instagram blocked our DM ("Not everyone can message this profile"): NOT delivered.
 - NOT done: schedule and formats unchanged (waiting for the owner's yes); no group left.
