@@ -574,7 +574,15 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - CYCLE: TazEAFC, ADDON_FCM, delete-fc invited on the Mbappe vs Kane Short (ltN6mdjnQ5Y). No collab emails in ligadobd. Sheet not updated (no new replies); IG DMs not sent (no new cold DMs).
 - NOT done: no posting from the PC; the DM chat had no new prompt.
 
-### 22 Dec (All + stats study)
+### 22 Dec 2026 (afternoon: "do all also the emails")
+- YouTube collabs: 40 invites on 4 fresh Shorts (Modrić, Xavi, Sócrates, De Bruyne; 10 each) incl. 7 new channels (Fidelis FC, NALAN FC, Gamer Guy, MANNANX, FC MOBILE ZONE + Ronit, GreyFCM re-invited). 37 emails from ligadobd with the accept link, no bounce in the first 30 min. SnaKenBlackZer0 + iLoveRocky said no: never write again.
+- Active now: FARDIN FC (108K, accepted within minutes), Devansh GAMER, GreyFCM (plus Jacob, Newcomer from 4 Dec). The earlier "only 2 accepted" was out of date. Sheet updated (52 rows + 10 new).
+- The email says "reply no and I will not write again": keep that promise. Next follow-up at the earliest at the next CYCLE, only for people who answered.
+- SPON: no shop replied (Gmail, Instagram, Page inbox). The Page's chats with A2Z and Gamekharido are EMPTY: the 5 Dec Facebook pitches are not in the Page inbox. Not re-sent, owner decides.
+- FB groups: joined EA SPORTS FC ✅, FC Mobile Nepal, FC Mobile Việt Nam (652K), FC mobile 2025, FC MOBILE Arab-27; requested EA FC 26 MOBILE BRASIL + EA SPORTS FC MOBILE INDONESIA (private). Ea Sports FC Mobile Community (537K, private) was already joined but missing from the list. Tip: a "Pending admin approval: N posts" banner on a group we are not in = tried before, never approved, skip it.
+- Two sample Reels built, NOT posted, wait for owner's yes: "Prime Messi" edit and "Card vs real life" (output/samples, PC only).
+
+## 22 Dec (All + stats study)
 - FIX: Instagram collab invites failed ("Invalid user id") because elite_fc.710 is now __elite.fcm__. Name updated; a renamed / hidden partner is now dropped by itself instead of killing the whole invite.
 - FIX: Instagram's server refuses about half of all Reel uploads at random (~34 s timeout; tested 9 unpublished uploads, file does not matter). Now 5 tries inside each of the 3 rounds. Lost on IG before the fix: vs 20 Dec, choose + stopgame 21 Dec, shardguide Reel 22 Dec.
 - YouTube: most Shorts from 19 Dec 4 PM to 21 Dec 7 AM got 9-312 views, back to 1,100-2,000 from 21 Dec 10 AM. No restriction shown by the API; cause unknown. 19 Dec had the most uploads of any day (11).
