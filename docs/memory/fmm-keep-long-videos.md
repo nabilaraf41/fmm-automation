@@ -1,14 +1,9 @@
 ---
 name: fmm-keep-long-videos
-description: "Owner keeps the daily long YouTube videos even with ~0 views; don't suggest cutting them again"
+description: "22 Dec 2026: owner dropped the daily long videos (~48 views); replaces the old keep rule"
 metadata:
-  node_type: memory
   type: feedback
-  originSessionId: fd031bbe-eab2-42b6-ba9e-fd167f7ffafc
-  modified: 2026-12-04T13:05:21.171Z
 ---
-
-Owner (4 Dec 2026): "i cannot stop yt long videos" — long H2H/full uploads stay, even at ~130 views/month.
-
-**Why:** owner's own decision (likely watch hours / YPP); not up for debate.
-**How to apply:** never propose stopping them; only suggest ways to improve them (titles, thumbnails, length). See [[fmm-creator-playbook]].
+On 22 Dec 2026 the owner put long videos on the drop list (median ~48 YouTube views). They are off in fmm/run_cloud.py.
+**Why:** almost no views. Before that he wanted them kept for watch hours, so the old "never suggest cutting" rule no longer holds.
+**How to apply:** don't re-enable unless he asks (put `inbox.post_long()` back). See [[fmm-money-goal]], [[fmm-top-formats]].

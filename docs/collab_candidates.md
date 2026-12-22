@@ -34,3 +34,8 @@ Accept link pattern: studio.youtube.com/channel/<THEIR_ID>/collaboration/UCsM21u
 Messaged 9 Dec: email (ligadobd) COSTE FC, MAZ_FC, EXP Strike, VEXOR FC; IG DM GreyFCM (replied: up for more collabs), StrikasFC, FC Soham, Mr flash.
 No contact found on YouTube: Kgames, Thanu FC, David FC, Peak FC, FC vishnu, Epitaxial FC, Leom_Gaming, FC NOVA.
 Owner 9 Dec: outreach text must be polite + persuasive (who we are, what they gain, one click, "means a lot", offer more Shorts).
+
+# Instagram partner queue (22 Dec 2026, active FC Mobile creators; max 5 DMs a day, follow first, skip anyone with an old chat)
+Next: firsthalffcmobile (23.5K), kgamesfc (1.4K), fcmuniverse (678), fc_mobile_boy (6.3K), mahamudfc (19K), flash.eafc (16.7K), legas1710 (6.4K)
+Retry: fidelisfc7, joyanta_67, nalanfire_fc (chat gave an error on 22 Dec)
+Waiting for a yes: ggs_playz, felpz_eafc

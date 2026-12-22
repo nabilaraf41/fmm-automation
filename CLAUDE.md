@@ -75,6 +75,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   - 18 Dec extra: IG DMs -> if @sumbulzaidi6306 / AarishGamerZ sent his squad SS, make a Fan Team Rating DEMO (not posted, docs/memory/fmm-fan-team-rating.md) and show the owner
   - 22 Dec (Tue) extra: GRPS judge ALL groups (owner 17 Dec): leave the ones at 0 approved / declining (watch FC Mobile BD Official), join replacements (never FCMBD/FMBD), update content/fb_groups.json + top-10 video list. ALSO per group: which post type gets approved (vote photo vs Reel video) -> store likes:[photo|video] per group and post only what each group accepts; IG partners: check collab_stats per-type accept % and confirm collabs.py invites each partner on the types they accept.
   - 24 Dec extra: STATS of the 3-hour grid (1/4/7/10 AM + PM, started 17 Dec) vs the week before, per hour and country (US, UK, Brazil, India); tell the owner which hours to move.
+  - 23 Dec on: IG DMs, look for a yes from ggs_playz + felpz_eafc (yes -> add to collaborators.json rotate), then message max 5 more from the queue in docs/collab_candidates.md.
   - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun; CMT Tue, Thu, Sun.
   Missed a day: do that day's special job (not its GRP) together with today's. Job already done today: don't repeat it.
 - **"DM"** (owner 17 Dec; also part of every Start) = owner's phone inbox: built-in browser -> instagram.com/direct (logged in as @fc_fmm) ->
@@ -118,7 +119,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
   5 h and not yet done (`featured.json` → `done_slots`; GitHub cron can be late or skip runs), then new-player drops
   (`fmm.newplayers`) and redeem codes (`fmm.codes`). Slots (BDT, 3-hour grid since 17 Dec): 07:00 Top 10 (Mon/Wed/Sat: Top 3 podium, 18 Dec), 13:00 weekly special, 16:00 Choose 1, 19:00 Top 10, 22:00 Reel (stop game / pack; moved from 21:00 on 26 Nov after slot research).
   Extra stop games (`ytextra.night_window`, 17 Dec): 01:00 UK / Europe, 04:00 Brazil, 10:00 US evening (Brazilian player, IG + YT). 10:00 + 15:00 stop games and the daily 20:00 green screen dropped 12 Dec (too many posts; green screen Thursday only).
-  Extras (leak, shard cost, CR7 family, green screen) go only at ~10:00, ~15:00, ~20:00 (`run_cloud.EXTRA_HOURS`); new codes / new-player drops go out at once.
+  22 Dec: extras (leak, shard cost, CR7 family) dropped; only the Thursday 20:00 green screen stays. New codes / new-player drops go out at once.
   12 Dec (RADAR): superstar duels (`vs`) also Thu + Sun 19:00; Shard Guide Tue (attackers / midfielders / defenders in turn) + Fri (all) + Sun (cheap beasts under 5,000 shards, 14 Dec, replaces Sunday XI); plain Top 10 half as often at 19:00; goalkeeper duels use DIV HAN KIC REF POS.
 - Self-chain (12 Nov): each codes.yml run ends by dispatching the next one ~55 min after it started ("Start the next run" step), so runs never stop; cron + Apps Script only restart the chain if it breaks.
 - Backup trigger: Google Apps Script (owner's Google account, GOOGLE_TRIGGER.gs) dispatches codes.yml every hour,
@@ -134,7 +135,7 @@ PUBLIC repo `nabilaraf41/fmm-automation` (made public 11 Nov 2026: free unlimite
    in the Reel and as the cover subject (`inbox.scorer_card`).
    Pack openings: Drive videos named "pack …" → Thu + Sun 21:00 Reel (`slots.build_pack`, caption from
    content/pack_caption.txt); newest unused first, else the least recently used. "meme …" videos feed EA-logic Reels.
-   "long …" / full "h2h" videos → one long YouTube + Facebook upload a day at 23:00 BDT, 1440p, ATB facecam, plus a
+   (OFF since 22 Dec, owner: ~48 views) "long …" / full "h2h" videos → one long YouTube + Facebook upload a day at 23:00 BDT, 1440p, ATB facecam, plus a
   goal-highlight Reel on FB + IG + YT (`inbox.post_long`, goal times in content/long_goals.json, else Gemini finds them: fmm.goals, GitHub secret GEMINI_KEY).
 2. Reel slots: review Reel of next unreviewed confirmed card from this week (trending on YouTube first, then OVR).
 3. Photo slots rotate: review, 1v1 stats comparison, pick-one (3 cards + reactions), guess, top-4 stats table,

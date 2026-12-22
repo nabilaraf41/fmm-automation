@@ -581,3 +581,11 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - GRP: Best LW vote to 40 groups; Totti stop game only to the 6 groups that publish videos (new "video_groups" in fb_groups.json; the other 4 of the old top 10 leave videos pending).
 - CYCLE: TazEAFC / ADDON_FCM / DELETE FC still pending. Sparrow (42K YT) answered "DM me at Instagram", but Instagram blocked our DM ("Not everyone can message this profile"): NOT delivered.
 - NOT done: schedule and formats unchanged (waiting for the owner's yes); no group left.
+
+### 22 Dec, later (owner's yes after the stats study)
+- DROPPED: the 8 PM extra (shard cost, leaks); only Thursday's 8 PM green-screen reveal stays. Codes and new-player drops still go out.
+- DROPPED: long videos (~48 views; replaces the older "keep long videos" rule), father vs son, hidden gem, pick one of 3. Guess, "worth it", pack and ATB meme were already off. The weekly growth loop can no longer bring dropped formats back.
+- Instagram partners dropped: tazeafc, fc_highlightss. hatedsurvivorsfcm stays held automatically.
+- Facebook: left Fc Mobile Arabs, EA SPORTS FC Mobile Community (eafcmobile), FC MOBILE 26 LATINO AMERICA, EA SPORTS FC MOBILE Arabic Community.
+- New Instagram partners: DM shown as sent to ggs_playz + felpz_eafc (both followed). redax_fcm: not delivered ("Not everyone can message this profile"). nalanfire_fc: followed, chat did not open. _ind_insane already got the collab text earlier (seen, no reply): not sent again. Add to collaborators.json "rotate" only after a yes.
+- NOT done: no more DMs today (max 5 a day after the 12 Dec suspension). The queued Ballon d'Or leak will not post.
