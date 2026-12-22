@@ -130,7 +130,7 @@ if __name__ == "__main__":
     # long video first: run_slot may wait up to an hour for the next slot, and the job has a 100-minute limit
     try:  # one long YouTube video a day from Drive 'long …' files (watch hours for the Partner Program)
         from fmm import inbox
-        v = inbox.post_long()
+        v = None  # owner 22 Dec: long videos dropped (~48 views); back on: inbox.post_long()
         if v:
             print("long video uploaded:", v)
         v = inbox.post_full()
@@ -158,14 +158,14 @@ if __name__ == "__main__":
         print("teaser skipped:", str(ex)[:150])
     try:  # Thursday (or Friday) 15:00: this week's new players with their shard cost (it is that day's extra post)
         from fmm import shardcost
-        sc = shardcost.post_due(now) if extra_ok() else None
+        sc = None  # owner 22 Dec: 8 PM extra dropped (Thursday green screen stays)
         if sc:
             print("shard cost posted:", sc)
     except Exception as ex:
         print("shard cost skipped:", str(ex)[:150])
     try:  # leaks / predictions made on the PC (content/leaks.json): one a day from 11:00 BDT, photo + Reel
         from fmm import leaks
-        m = leaks.post_due() if extra_ok() else None
+        m = None  # owner 22 Dec: 8 PM extra dropped
         if m:
             print("leak posted:", m)
     except Exception as ex:
@@ -200,7 +200,7 @@ if __name__ == "__main__":
         print("youtube extra skipped:", str(ex)[:150])
     try:  # owner 2 Dec: "CR7 vs CR7 JR" silhouette concept, own slot Sat 20:30 (not the daily extra)
         from fmm import family
-        fm = family.post_due(now) if quiet() else None
+        fm = None  # owner 22 Dec: father vs son dropped (312 views)
         if fm:
             print("family concept posted:", fm)
     except Exception as ex:

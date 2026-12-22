@@ -249,7 +249,7 @@ def pick(kind, fresh, db, state):
             return "shardguide", list(fresh.values()), pool  # owner 12 Dec: best Instagram post (7k views) -> 2 a week; Front Three stays Mon 19:00
         if slot_now() == "1300" and (str(force).startswith("xi") or (force is None and weekday != 1)):  # Budget XI Thu-Mon + Wed full lineup
             return "xi", list(fresh.values()), pool
-        ROT = ["review_post", "rank10", "versus", "pick3", "compare4", "rate", "gem", "ubsl", "meme"]  # 9 Dec: ubsl replaced "worth" (weakest, 208)
+        ROT = ["review_post", "rank10", "versus", "compare4", "rate", "ubsl", "meme"]  # 22 Dec: pick3 + gem dropped; 9 Dec: ubsl replaced "worth" (weakest, 208)
         n = state.get("photo_n", 0)
         state["photo_n"] = n + 1
         ROT = [r for r in ROT if r != state.get("drop")] + [state["boost"]] * 2 if state.get("boost") else             [r for r in ROT if r != state.get("drop")]  # weekly growth loop: more of the best format, none of the worst

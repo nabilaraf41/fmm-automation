@@ -101,7 +101,7 @@ def run(force=False):
                 stop_lines.append(f"| {k} | {len(g)} | {a('yt_views'):,.0f} | {a('ig_views'):,.0f} | {a('comments'):.1f} |")
     else:
         stop_lines = []
-    rotation = {"review_post", "rank10", "versus", "pick3", "guess", "compare4", "xi", "rate", "gem", "worth", "meme"}
+    rotation = {"review_post", "rank10", "versus", "compare4", "xi", "rate", "meme"}  # 22 Dec: dropped formats can never be boosted back
     photo = [r for r in ranked if r[0] in rotation]  # only formats the photo slots can actually schedule
     st["growth_week"] = week
     st["boost"] = photo[0][0] if photo else None

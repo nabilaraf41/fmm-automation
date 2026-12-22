@@ -21,8 +21,6 @@
   "theeliteelastico",
   "eafc_jacobek08",
   "hatedsurvivorsfcm",
-  "tazeafc",
-  "fc_highlightss",
   "goat_editv",
   "theeliteelastico",
   "eafc_jacobek08",
@@ -35,8 +33,7 @@
  ],
  "only": {},
  "keep": [
-  "elite_fc.02",
-  "fc_highlightss"
+  "elite_fc.02"
  ],
  "youtube": {
   "tazeafc": "@tazeafc",

@@ -44,16 +44,12 @@ def plan(start=None, days=None):
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")
                 if slot == "0700":
                     lines.append("| 10:00 | US stop game (New York night, LA evening) |")
-                if slot == "2200":
-                    lines.append("| 23:00 | Long video (YouTube + Facebook) if one is waiting in Drive |")
                 if slot == "1900" and day.weekday() == 3:
                     lines.append("| 20:00 | Green-screen reveal of the new card |")
-                if slot == "1900" and day.weekday() == 5:
-                    lines.append("| 20:00 | CR7 family Reel, if one is left |")
             lines.append("")
     finally:
         slots.dt = real_dt
-    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), Thu shard cost, leaks, stop games 1 AM (UK / Europe), 4 AM (Brazil), 10 AM (US). Extras only ~8 PM.", ""]
+    lines += ["Extras any day: new redeem codes, new-player drop (Thursday), stop games 1 AM (UK / Europe), 4 AM (Brazil), 10 AM (US).", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     return "\n".join(lines)
 
