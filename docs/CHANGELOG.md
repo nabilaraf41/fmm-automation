@@ -15,7 +15,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - YouTube collabs: 30 invites on 5 Shorts (Totti stop, Top 10 RW, Vanderson stop, Pirlo stop, Vidic stop), 6 each: TazEAFC, ADDON_FCM, delete-fc, FARDIN FC, Devansh GAMER, GreyFCM. NEW active: NALAN FC (56.5K) on the Modric Short, next to FARDIN FC and Devansh. We joined Devansh's Winter Wonders Short.
 - Emails: COSTE FC said no (never write again). Samrat FC only does paid collabs (answered: no budget, no more invites). Devansh answered. Sheet updated.
 - Instagram: partner texts delivered to fcmuniverse, kgamesfc, flash.eafc, legas1710. fc_mobile_boy blocked ("Not everyone can message this profile"). firsthalffcmobile + mahamudfc skipped: they got our text on 11 Nov.
-- GRP: Best RW vote (Bale / Gerrard / Figo) to 40 groups; Rooney 124 stop game to the 6 video groups.
+- GRP: Best RW vote (Bale / Gerrard / Figo) to 50 groups (5 batches); Rooney 124 stop game to the 6 video groups. FC Mobile Viet Nam (652K) gives the Page no post box; FC mobile 2025 + FC MOBILE Arab-27 not reached yet; Brazil + Indonesia requests show 0 posts.
 - Instagram upload refusals: tested unpublished uploads with a small file, a big file and by link. About 2 of 3 fail whatever the file, so it is Instagram's side. No code change: main Reels get up to 15 tries.
 - `statrank` builds nothing outside its 31-day series: the series is over and the schedule already falls back to the plain Top 10. Not a bug.
 - NOT done: Facebook sponsor pitches not re-sent (owner decides); no mass emails (next CYCLE 25 Dec).
