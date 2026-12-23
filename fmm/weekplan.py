@@ -44,7 +44,7 @@ def plan(start=None, days=None):
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")
                 if slot == "0700":
                     lines.append("| 10:00 | US stop game (New York night, LA evening) |")
-                if slot == "1900" and day.weekday() == 3:
+                if slot == "1600" and day.weekday() == 3:
                     lines.append("| 20:00 | Green-screen reveal of the new card |")
             lines.append("")
     finally:

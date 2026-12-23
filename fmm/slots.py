@@ -3,7 +3,7 @@
     python -m fmm.slots build <slot>   -> 30 min before: check RenderZ, pick + render content into output/slot/
     python -m fmm.slots post           -> at slot time: publish output/slot/ to FB + IG (+ YouTube for Reels)
 
-Slots (BDT): 0700 (USA evening, Reel) · 1300 (Asia lunch, photo) · 1900 (Indonesia 20:00 WIB, photo) · 2200 (BD/India + niche peak, Reel; was 21:00 until 26 Nov)
+Slots (BDT): 0700 (USA evening) · 1300 (Asia lunch) · 1600 · 2200 (BD/India + niche peak; was 21:00 until 26 Nov). 19:00 dropped 23 Dec (worst slot)
 New cards are featured first (newest/highest OVR); with nothing new, slots fall back to card battles,
 tier lists and countdowns built from the latest cards.
 """
@@ -15,7 +15,7 @@ from fmm import renderz, review as rv
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "slot"
 STATE = ROOT / "content" / "featured.json"
-SLOTS = {"0700": "photo", "1300": "photo", "1600": "photo", "1900": "photo", "2200": "reel"}  # FC Mobile is biggest in South/SE Asia; 07:00 keeps one high-pay US slot
+SLOTS = {"0700": "photo", "1300": "photo", "1600": "photo", "2200": "photo"}  # FC Mobile is biggest in South/SE Asia; 07:00 keeps one high-pay US slot
 VERDICT_COLOR = {"MUST BUY": (0, 200, 83), "WORTH IT": (255, 215, 0), "SITUATIONAL": (255, 152, 0), "SKIP": (225, 6, 44)}
 
 
@@ -173,11 +173,9 @@ def part_no(state, key):  # owner 9 Dec: numbered series -> people follow for th
 
 def series_today():
     i = (dt.date.today() - SERIES_START).days
-    if slot_now() == "0700":
-        main = SERIES[i] if 0 <= i < len(SERIES) else None
-        pick = POPULAR[i % len(POPULAR)]  # fixed position per day (filtering first shifted the list: same post twice)
-        return POPULAR[(i + 1) % len(POPULAR)] if pick == main else pick
-    return SERIES[i] if 0 <= i < len(SERIES) else None
+    # fixed position per day (filtering first shifted the list: same post twice); 22:00 runs half the list away from
+    # 07:00, so the same list is never closer than 15 days; other slots only get here as a flop's replacement
+    return POPULAR[(i + {"0700": 0, "2200": 15}.get(slot_now(), 8)) % len(POPULAR)]
 
 
 def weak_reel(p, this_week, heat):
@@ -190,6 +188,16 @@ def weak_reel(p, this_week, heat):
 
 
 def pick(kind, fresh, db, state):
+    """The slot's post; a format with 3 flops in a row (growth.flops, weekly) is replaced by the stat Top 10."""
+    got = _pick(kind, fresh, db, state)
+    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}")
+    if not forced and got[0] != "statrank" and got[0] in (state.get("flops") or "").split(","):
+        print(got[0], "dropped after 3 flops: Top 10 instead")
+        return "statrank", list(fresh.values()), got[2]
+    return got
+
+
+def _pick(kind, fresh, db, state):
     pool = list(db.values())
     hot = trend_boost()
     from fmm.versions import FOCUS  # CR7, Messi, Neymar, Kane, BD & Indian players: always near the front
@@ -219,15 +227,13 @@ def pick(kind, fresh, db, state):
             cards = list(confirmed_only({c["id"]: c for c in cardstats.load()}).values())
             best = lambda n: max([c for c in cards if c["name"] == n], key=lambda c: c["ovr"])
             return "goat", [best("C. Ronaldo"), best("Messi")], pool
-        if slot_now() == "1900" and force is None and weekday == 0:  # 30 Nov stats: line-ups 17k vs Top 10 2.7k
+        if slot_now() == "2200" and force is None and weekday == 0:  # 30 Nov stats: line-ups 17k vs Top 10 2.7k
             return "frontthree", list(fresh.values()), pool
-        if slot_now() == "1900" and force is None and weekday in (3, 6):  # owner 12 Dec: superstar duels instead of plain Top 10s
-            return "vs", list(fresh.values()), pool
         if (slot_now() == "0700" and force is None and weekday in (0, 2, 5)) or force == "podium":  # owner 18 Dec: Top 3 podium (idea from fc_highlightss) Mon/Wed/Sat 07:00
             return "podium", list(fresh.values()), pool
         if slot_now() == "0700" and force is None and weekday == 3:  # owner 17 Dec: Thu 07:00 "Which player will you take?" from the 122+ pool
             return "choose", list(fresh.values()), pool
-        if slot_now() in ("0700", "1900") and series_today():  # owner: Top 10 by stat at 19:00 (31-day series) + 07:00
+        if slot_now() in ("0700", "2200") and force is None:  # owner 23 Dec: 22:00 = best formats (stat Top 10 ~2,000 views) instead of the weakest stop game
             return "statrank", list(fresh.values()), pool
         if slot_now() == "1600" and force is None and weekday == 6:  # 22 Nov upgrade: Sun 17:00 = Legends vs Legends
             return "legends", list(fresh.values()), pool
@@ -686,7 +692,9 @@ def stop_target(players, famous_only=False, brazil=False):
                  key=lambda p: (p.get("nation") != "Brazil", -(p.get("ovr") or 0)))  # owner 12 Dec: new Brazilians first
     if brazil:
         new = [p for p in new if p.get("nation") == "Brazil"]
-    for p in ([] if famous_only and not brazil else new):  # 26 Nov: new cards often have no image yet -> build it (RenderZ, else FC Mobile Forum art)
+        br = brazilians(players)  # owner 23 Dec: famous Brazilians first, then the others
+        br = [n for n in STOP_GAME_STARS if n in br] + [n for n in br if n not in STOP_GAME_STARS]
+    for p in ([] if famous_only else new):  # 26 Nov: new cards often have no image yet -> build it (RenderZ, else FC Mobile Forum art)
         p = dict(p)
         try:
             p["card"] = p.get("card") or ensure_card(p, {})
@@ -703,7 +711,7 @@ def stop_target(players, famous_only=False, brazil=False):
     month_ago = (dt.datetime.now() - dt.timedelta(days=30)).strftime("%Y-%m-%d")
     cards = confirmed_only({c["id"]: c for c in cardstats.load(max_age_days=30)})
     have = {c["name"] for c in cards.values()}
-    pool_names = list(dict.fromkeys([n for n in (brazilians(players) if brazil else []) if n in have] + list(STOP_GAME_STARS) + [c["name"] for c in sorted(cards.values(), key=lambda c: -c["ovr"]) if c["ovr"] >= 121 and c.get("name")]))
+    pool_names = list(dict.fromkeys([n for n in (br if brazil else []) if n in have] + list(STOP_GAME_STARS) + [c["name"] for c in sorted(cards.values(), key=lambda c: -c["ovr"]) if c["ovr"] >= 121 and c.get("name")]))
     said = lambda e: e.get("stop_name") or ((e.get("caption") or "")[:60] if "stop on" in (e.get("caption") or "")[:30] else "")
     last = {n: max((e.get("at", "") for e in log if (SAY.get(n) or n) in said(e) or n in said(e)), default="")
             for n in pool_names}

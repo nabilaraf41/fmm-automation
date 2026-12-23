@@ -9,6 +9,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Stop-game / winner reposts (11 Dec: repeats killed views) · 10 AM + 3 PM extra stop games (12 Dec, too many posts)
 - Daily green screen (12 Dec; Thursday reveal only)
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
+- 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
 ## 23 Dec 2026 (START ALL: every shortcut)
 - MONITOR: the live Apps Script still had the old 17:00 slot (last saved 16 Dec), so it mailed "17:00 post MISSED" every day. Changed to 16, saved and checked after a reload: same text as MONITOR.gs now.
@@ -21,7 +22,16 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - SPON (owner said send): tried as the Page to Jubaly + Voucher BD, both "Couldn't send". The Page cannot start these chats, which is why the 5 Dec Facebook pitches never arrived. Stopped after 2; no public email on the 8 shops' sites. Only way: the owner writes to them (WhatsApp / site chat). Don't retry from the Page.
 - LOW VIEWS scan (Studio, 24 Nov - 21 Dec): 637.0k views, 258.9k engaged; 55.5% stayed / 44.5% swiped; 89.4% new viewers, 0.0% regular; 1.0% of watch time from subscribers; Shorts feed 89.5%, search 9.5%. Weekly median 2,037 (W48) -> 1,302 (W51). Last 35 days: 9-12 s median 1,725, 13-20 s 997; Sunday 1,097, Monday 2,070; "Can you stop on" = 97 of 293 Shorts.
 - YPP (Studio Earn, data to 17 Dec): 2,257 subs, 384k of 10M qualified Shorts views, 2 of 4,000 qualified hours. From 1 Feb 2027 new applicants need 20M or 8,000 h. Risk: YouTube refuses channels that look templated.
-- NOT done: no mass emails (next CYCLE 25 Dec); no schedule change.
+- NOT done: no mass emails (next CYCLE 25 Dec).
+
+### Low-views fixes (owner approved 23 Dec)
+- Stop games 4 -> 3 a day: he guessed the Brazilian one was weakest; it is not. Median YT 12-21 Dec without the 19-21 Dec slump: 1 AM 5,530 (2 posts), 4 AM Brazil 4,335 (2), 10 AM 2,210, 10 PM 1,863. So 10 PM went, Brazil stays (small samples: re-check 6 Jan).
+- 7 PM slot dropped. 10 PM now: Mon Front Three, other days stat Top 10 (`POPULAR`, 15 days away from the 7 AM list). 7 posts a day, 8 on Thursday (box reveal).
+- 3 flops in a row = format dropped (`growth.flops`, weekly Tue; flop = under half the views of posts within a day; may retry after 45 days; replaced by the stat Top 10). Today: nothing dropped.
+- VS + Legend duels 12 s -> 9.5 s, first round falls after 0.5 s (was 1.9 s).
+- Stop games: famous Brazilians before new unknown ones; the other two were already famous-only.
+- MONITOR.gs slots 7, 13, 16, 22.
+- NOT done: weekly series (owner: tried before, failed); Prime edit instead of a stop game and the rest of the 12-job list (not answered yet).
 
 ## 22 Dec 2026
 

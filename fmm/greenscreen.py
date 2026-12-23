@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "assets" / "greenscreen"
-HOUR = 20  # BDT: between the 19:00 and 22:00 slots
+HOUR = 20  # BDT: between the 16:00 and 22:00 slots
 SKIP = {"its_time_cats", "test_box_henry"}  # its_time_cats ends on the account's own promo slide
 # where the card goes (720x1280 frame): (centre x, centre y, card height); default = upper middle, behind the subject
 PLACE = {"box_reveal": (360, 640, 560), "boxer_tv": (400, 730, 470)}

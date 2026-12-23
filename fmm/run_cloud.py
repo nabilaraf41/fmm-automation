@@ -1,6 +1,6 @@
 """The 2-hourly cloud run (.github/workflows/codes.yml, every 2 hours at :05).
 
-1. Due slot: if a slot time (07:00/13:00/17:00/19:00/22:00 BDT) has passed in the last 5 hours and wasn't posted,
+1. Due slot: if a slot time (07:00/13:00/16:00/22:00 BDT) has passed in the last 5 hours and wasn't posted,
    build it and post it now. GitHub cron can be late or skip runs, so every slot is caught up by the next run.
 2. New-player drops and redeem codes (extra posts).
 Safe to run any number of times: featured.json "done_slots", codes_state.json and posted.json stop repeats.

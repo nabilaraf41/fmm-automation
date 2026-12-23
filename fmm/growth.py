@@ -4,7 +4,7 @@ Reads last week's posts from content/posted.json, fetches results (YouTube views
 Facebook likes/comments), scores each post type, writes content/weekly_report.md and sets
 featured.json -> "boost" (best photo format, gets extra turns) and "drop" (worst, skipped) for the photo rotation.
 """
-import time, collections, datetime as dt, json
+import time, collections, datetime as dt, json, statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,6 +72,30 @@ def type_of(e):
             else "code" if n.startswith("code_") else "pack" if n.startswith("pack") else None)
 
 
+def flops(log, views, today):
+    """Owner 23 Dec: formats whose last 3 posts (last 45 days, 2+ days old) ALL got under half the views of the posts
+    around them (+-1 day, so a bad week for the whole channel drops nothing). After 45 days a format may try again."""
+    day = lambda e: dt.date.fromisoformat(e["at"][:10])
+    ok = [e for e in log if e.get("youtube") in views and e.get("type") and e.get("kind") != "long"
+          and 2 <= (today - day(e)).days <= 45]
+    near = lambda e: statistics.median(views[x["youtube"]] for x in ok if abs((day(x) - day(e)).days) <= 1)
+    out = []
+    for t in sorted({e["type"] for e in ok}):
+        last = sorted((e for e in ok if e["type"] == t), key=lambda e: e["at"])[-3:]
+        if len(last) == 3 and all(views[e["youtube"]] < near(e) / 2 for e in last):
+            out.append(t)
+    return out
+
+
+def yt_views(ids):
+    from fmm import youtube
+    s, out = youtube.service(), {}
+    for i in range(0, len(ids), 50):
+        for v in s.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute()["items"]:
+            out[v["id"]] = int(v["statistics"].get("viewCount", 0))
+    return out
+
+
 def run(force=False):
     from fmm import slots
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
@@ -106,6 +130,11 @@ def run(force=False):
     st["growth_week"] = week
     st["boost"] = photo[0][0] if photo else None
     st["drop"] = photo[-1][0] if len(photo) >= 4 else None  # only drop when there's enough to compare
+    try:  # text, not a list: savestate unions lists, so a format could never leave it again
+        since45 = (now - dt.timedelta(days=45)).strftime("%Y-%m-%d")
+        st["flops"] = ",".join(flops(log, yt_views([e["youtube"] for e in log if e.get("youtube") and e.get("at", "") >= since45]), now.date()))
+    except Exception as ex:
+        print("flop check skipped:", str(ex)[:120])
     slots.STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
     lines = [f"# FMM weekly report — {week}", "", f"{len(posts)} posts checked.", "",
              "| Type | Avg score | Posts |", "|---|---|---|"]
@@ -140,7 +169,7 @@ def run(force=False):
         lines += ["", f"Total long-video views: {sum(n for *_, n in lv):,} (watch hours: YouTube Studio → Analytics)"]
     lines += ["", "## Top 5 posts", ""] + [f"{i}. {p['at']} {p['type']} ({p['kind']}): score {p['score']:,}"
                                            for i, p in enumerate(sorted(posts, key=lambda p: -p["score"])[:5], 1)]
-    lines += ["", f"More of: **{st['boost'] or '—'}** · less of: **{st['drop'] or '—'}**",
+    lines += ["", f"More of: **{st['boost'] or '—'}** · less of: **{st['drop'] or '—'}** · dropped after 3 flops: **{st.get('flops') or '—'}**",
               "", "Score = views + 10 × (likes + comments), summed over Facebook, Instagram and YouTube."]
     lines += weekly_check(log)  # owner 30 Nov: the full CHK/STATS/IG/RADAR cycle every Tuesday night
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")

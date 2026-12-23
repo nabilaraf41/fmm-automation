@@ -5,7 +5,7 @@
 // Script property:  GEMINI_KEY = your key from aistudio.google.com   ->  run setup() once, then testAlert().
 
 var RAW = 'https://raw.githubusercontent.com/nabilaraf41/fmm-automation/main/content/posted.json';
-var SLOTS = [7, 13, 16, 19, 22];      // BDT; posts must be out by slot + LATE minutes
+var SLOTS = [7, 13, 16, 22];      // BDT; posts must be out by slot + LATE minutes
 var LATE = 20, MISSED = 45;           // minutes
 var MAX_YT = 10;                      // more YouTube uploads than this in one day = over-posting
 var MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'], MAX_WATCH = 25;

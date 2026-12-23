@@ -514,7 +514,7 @@ def sc_stopgame(s):
 def sc_vs(s):
     """Numbered duel: both cards big in every frame, five stat rounds revealed one by one, then the score."""
     fa, fb = s["faces"]
-    dur, step = 12.0, 1.9
+    dur, step, first = 9.5, 1.5, 0.5  # owner 23 Dec: 9-12 s, and a round falls in the first half second (was 12 s, first at 1.9 s)
     def draw(t):
         f = background("event")
         headline(f, f"{s['names'][0]} VS {s['names'][1]}".upper(), 480, 84 if len("".join(s["names"])) < 18 else 64, WHITE, BLUE)
@@ -522,7 +522,7 @@ def sc_vs(s):
         for path, cx in zip(s["cards"], (270, 810)):
             paste_center(f, card_img(path, 500), cx, 880)
         d = ImageDraw.Draw(f)
-        k = min(len(s["stats"]), int(t / step))  # rounds already shown
+        k = min(len(s["stats"]), int((t - first) / step) + 1) if t >= first else 0  # rounds already shown
         wins = [sum(fa[x] > fb[x] for x in s["stats"][:k]), sum(fb[x] > fa[x] for x in s["stats"][:k])]
         d.ellipse((RW / 2 - 78, 802, RW / 2 + 78, 958), fill=(10, 10, 10), outline=RED, width=8)
         d.text((RW / 2, 880), f"{wins[0]}-{wins[1]}" if k else "VS", font=font("Anton-Regular.ttf", 66), fill=GOLD, anchor="mm")
