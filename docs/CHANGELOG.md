@@ -18,7 +18,10 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - GRP: Best RW vote (Bale / Gerrard / Figo) to 50 groups (5 batches); Rooney 124 stop game to the 6 video groups. FC Mobile Viet Nam (652K) gives the Page no post box; FC mobile 2025 + FC MOBILE Arab-27 not reached yet; Brazil + Indonesia requests show 0 posts.
 - Instagram upload refusals: tested unpublished uploads with a small file, a big file and by link. About 2 of 3 fail whatever the file, so it is Instagram's side. No code change: main Reels get up to 15 tries.
 - `statrank` builds nothing outside its 31-day series: the series is over and the schedule already falls back to the plain Top 10. Not a bug.
-- NOT done: Facebook sponsor pitches not re-sent (owner decides); no mass emails (next CYCLE 25 Dec).
+- SPON (owner said send): tried as the Page to Jubaly + Voucher BD, both "Couldn't send". The Page cannot start these chats, which is why the 5 Dec Facebook pitches never arrived. Stopped after 2; no public email on the 8 shops' sites. Only way: the owner writes to them (WhatsApp / site chat). Don't retry from the Page.
+- LOW VIEWS scan (Studio, 24 Nov - 21 Dec): 637.0k views, 258.9k engaged; 55.5% stayed / 44.5% swiped; 89.4% new viewers, 0.0% regular; 1.0% of watch time from subscribers; Shorts feed 89.5%, search 9.5%. Weekly median 2,037 (W48) -> 1,302 (W51). Last 35 days: 9-12 s median 1,725, 13-20 s 997; Sunday 1,097, Monday 2,070; "Can you stop on" = 97 of 293 Shorts.
+- YPP (Studio Earn, data to 17 Dec): 2,257 subs, 384k of 10M qualified Shorts views, 2 of 4,000 qualified hours. From 1 Feb 2027 new applicants need 20M or 8,000 h. Risk: YouTube refuses channels that look templated.
+- NOT done: no mass emails (next CYCLE 25 Dec); no schedule change.
 
 ## 22 Dec 2026
 
