@@ -8,6 +8,45 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; manual "pack" still works)
 - Stop-game / winner reposts (11 Dec: repeats killed views) · 10 AM + 3 PM extra stop games (12 Dec, too many posts)
 - Daily green screen (12 Dec; Thursday reveal only)
+- 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
+
+## 23 Dec 2026 (START ALL: every shortcut)
+- MONITOR: the live Apps Script still had the old 17:00 slot (last saved 16 Dec), so it mailed "17:00 post MISSED" every day. Changed to 16, saved and checked after a reload: same text as MONITOR.gs now.
+- YouTube collabs: 30 invites on 5 Shorts (Totti stop, Top 10 RW, Vanderson stop, Pirlo stop, Vidic stop), 6 each: TazEAFC, ADDON_FCM, delete-fc, FARDIN FC, Devansh GAMER, GreyFCM. NEW active: NALAN FC (56.5K) on the Modric Short, next to FARDIN FC and Devansh. We joined Devansh's Winter Wonders Short.
+- Emails: COSTE FC said no (never write again). Samrat FC only does paid collabs (answered: no budget, no more invites). Devansh answered. Sheet updated.
+- Instagram: partner texts delivered to fcmuniverse, kgamesfc, flash.eafc, legas1710. fc_mobile_boy blocked ("Not everyone can message this profile"). firsthalffcmobile + mahamudfc skipped: they got our text on 11 Nov.
+- GRP: Best RW vote (Bale / Gerrard / Figo) to 40 groups; Rooney 124 stop game to the 6 video groups.
+- Instagram upload refusals: tested unpublished uploads with a small file, a big file and by link. About 2 of 3 fail whatever the file, so it is Instagram's side. No code change: main Reels get up to 15 tries.
+- `statrank` builds nothing outside its 31-day series: the series is over and the schedule already falls back to the plain Top 10. Not a bug.
+- NOT done: Facebook sponsor pitches not re-sent (owner decides); no mass emails (next CYCLE 25 Dec).
+
+## 22 Dec 2026
+
+### All + stats study
+- FIX: Instagram collab invites failed ("Invalid user id") because elite_fc.710 is now __elite.fcm__. Name updated; a renamed / hidden partner is now dropped by itself instead of killing the whole invite.
+- FIX: Instagram's server refuses about half of all Reel uploads at random (~34 s timeout; tested 9 unpublished uploads, file does not matter). Now 5 tries inside each of the 3 rounds. Lost on IG before the fix: vs 20 Dec, choose + stopgame 21 Dec, shardguide Reel 22 Dec.
+- YouTube: most Shorts from 19 Dec 4 PM to 21 Dec 7 AM got 9-312 views, back to 1,100-2,000 from 21 Dec 10 AM. No restriction shown by the API; cause unknown. 19 Dec had the most uploads of any day (11).
+- GRP: Best LW vote to 40 groups; Totti stop game only to the 6 groups that publish videos (new "video_groups" in fb_groups.json; the other 4 of the old top 10 leave videos pending).
+- CYCLE: TazEAFC / ADDON_FCM / DELETE FC still pending. Sparrow (42K YT) answered "DM me at Instagram", but Instagram blocked our DM ("Not everyone can message this profile"): NOT delivered.
+- NOT done: schedule and formats unchanged (waiting for the owner's yes); no group left.
+
+### 22 Dec, later (owner's yes after the stats study)
+- DROPPED: the 8 PM extra (shard cost, leaks); only Thursday's 8 PM green-screen reveal stays. Codes and new-player drops still go out.
+- DROPPED: long videos (~48 views; replaces the older "keep long videos" rule), father vs son, hidden gem, pick one of 3. Guess, "worth it", pack and ATB meme were already off. The weekly growth loop can no longer bring dropped formats back.
+- Instagram partners dropped: tazeafc, fc_highlightss. hatedsurvivorsfcm stays held automatically.
+- Facebook: left Fc Mobile Arabs, EA SPORTS FC Mobile Community (eafcmobile), FC MOBILE 26 LATINO AMERICA, EA SPORTS FC MOBILE Arabic Community.
+- New Instagram partners: DM shown as sent to ggs_playz + felpz_eafc (both followed). redax_fcm: not delivered ("Not everyone can message this profile"). nalanfire_fc: followed, chat did not open. _ind_insane already got the collab text earlier (seen, no reply): not sent again. Add to collaborators.json "rotate" only after a yes.
+- NOT done: no more DMs today (max 5 a day after the 12 Dec suspension). The queued Ballon d'Or leak will not post.
+
+### 22 Dec 2026 (afternoon: "do all also the emails")
+- YouTube collabs: 40 invites on 4 fresh Shorts (Modrić, Xavi, Sócrates, De Bruyne; 10 each) incl. 7 new channels (Fidelis FC, NALAN FC, Gamer Guy, MANNANX, FC MOBILE ZONE + Ronit, GreyFCM re-invited). 37 emails from ligadobd with the accept link, no bounce in the first 30 min. SnaKenBlackZer0 + iLoveRocky said no: never write again.
+- Active now: FARDIN FC (108K, accepted within minutes), Devansh GAMER, GreyFCM (plus Jacob, Newcomer from 4 Dec). The earlier "only 2 accepted" was out of date. Sheet updated (52 rows + 10 new).
+- The email says "reply no and I will not write again": keep that promise. Next follow-up at the earliest at the next CYCLE, only for people who answered.
+- SPON: no shop replied (Gmail, Instagram, Page inbox). The Page's chats with A2Z and Gamekharido are EMPTY: the 5 Dec Facebook pitches are not in the Page inbox. Not re-sent, owner decides.
+- FB groups: joined EA SPORTS FC ✅, FC Mobile Nepal, FC Mobile Việt Nam (652K), FC mobile 2025, FC MOBILE Arab-27; requested EA FC 26 MOBILE BRASIL + EA SPORTS FC MOBILE INDONESIA (private). Ea Sports FC Mobile Community (537K, private) was already joined but missing from the list. Tip: a "Pending admin approval: N posts" banner on a group we are not in = tried before, never approved, skip it.
+- New formats, owner said yes: "Prime ..." edit (type `prime`, Fri 4 PM, first 25 Dec = Messi, 8 players) and "Card vs real life" (type `real`, Sat 4 PM, first 26 Dec = Henry / Ronaldinho / Maradona, 5 sets). Code: fmm/edits.py, old pictures in assets/prime. They REPLACE one VS (Fri) and one legend duel (Sat), so the number of posts stays the same. Judge after 3 weeks against stop games.
+- Instagram upload fix (5 tries) first live test, 4 PM VS Reel: refused twice, posted on try 3 (FB + IG + YT all ok); its trial Reel was refused 4 times, posted on try 5, the last one. Instagram still refuses many first uploads: if a Reel goes missing again, look for the cause, not only more tries.
+- Emails: FARDIN FC + Devansh GAMER accepted, both answered. Devansh invited us on his Winter Wonders Short, but Studio shows "No new requests yet": asked him to press Save; accept it when it appears (link in his 22 Dec mail).
 
 ## 19 Dec 2026
 - Flow (owner's brother's site, member.trendintools.com, Ultra, 5 credits a clip): 37 new ATB clips from the owner's real photo + desk photo, every line checked by whisper. In assets/atb_flow/v2_*.mp4 and wired in fmm/atb.py VOICE: podium, vs, legendvs, choose, top 10, stop game, shard guide/cost, code, new card, review, pack, worth, event, gem. ~205 of 45,000 credits used.
@@ -573,29 +612,3 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - GRP: "Best CB?" vote photo (Beckenbauer / Carvalho / Ferdinand) to ~50 groups in 5 batches; Modric 120 stop game video to the top 10 groups.
 - CYCLE: TazEAFC, ADDON_FCM, delete-fc invited on the Mbappe vs Kane Short (ltN6mdjnQ5Y). No collab emails in ligadobd. Sheet not updated (no new replies); IG DMs not sent (no new cold DMs).
 - NOT done: no posting from the PC; the DM chat had no new prompt.
-
-### 22 Dec 2026 (afternoon: "do all also the emails")
-- YouTube collabs: 40 invites on 4 fresh Shorts (Modrić, Xavi, Sócrates, De Bruyne; 10 each) incl. 7 new channels (Fidelis FC, NALAN FC, Gamer Guy, MANNANX, FC MOBILE ZONE + Ronit, GreyFCM re-invited). 37 emails from ligadobd with the accept link, no bounce in the first 30 min. SnaKenBlackZer0 + iLoveRocky said no: never write again.
-- Active now: FARDIN FC (108K, accepted within minutes), Devansh GAMER, GreyFCM (plus Jacob, Newcomer from 4 Dec). The earlier "only 2 accepted" was out of date. Sheet updated (52 rows + 10 new).
-- The email says "reply no and I will not write again": keep that promise. Next follow-up at the earliest at the next CYCLE, only for people who answered.
-- SPON: no shop replied (Gmail, Instagram, Page inbox). The Page's chats with A2Z and Gamekharido are EMPTY: the 5 Dec Facebook pitches are not in the Page inbox. Not re-sent, owner decides.
-- FB groups: joined EA SPORTS FC ✅, FC Mobile Nepal, FC Mobile Việt Nam (652K), FC mobile 2025, FC MOBILE Arab-27; requested EA FC 26 MOBILE BRASIL + EA SPORTS FC MOBILE INDONESIA (private). Ea Sports FC Mobile Community (537K, private) was already joined but missing from the list. Tip: a "Pending admin approval: N posts" banner on a group we are not in = tried before, never approved, skip it.
-- New formats, owner said yes: "Prime ..." edit (type `prime`, Fri 4 PM, first 25 Dec = Messi, 8 players) and "Card vs real life" (type `real`, Sat 4 PM, first 26 Dec = Henry / Ronaldinho / Maradona, 5 sets). Code: fmm/edits.py, old pictures in assets/prime. They REPLACE one VS (Fri) and one legend duel (Sat), so the number of posts stays the same. Judge after 3 weeks against stop games.
-- Instagram upload fix (5 tries) first live test, 4 PM VS Reel: refused twice, posted on try 3 (FB + IG + YT all ok); its trial Reel was refused 4 times, posted on try 5, the last one. Instagram still refuses many first uploads: if a Reel goes missing again, look for the cause, not only more tries.
-- Emails: FARDIN FC + Devansh GAMER accepted, both answered. Devansh invited us on his Winter Wonders Short, but Studio shows "No new requests yet": asked him to press Save; accept it when it appears (link in his 22 Dec mail).
-
-## 22 Dec (All + stats study)
-- FIX: Instagram collab invites failed ("Invalid user id") because elite_fc.710 is now __elite.fcm__. Name updated; a renamed / hidden partner is now dropped by itself instead of killing the whole invite.
-- FIX: Instagram's server refuses about half of all Reel uploads at random (~34 s timeout; tested 9 unpublished uploads, file does not matter). Now 5 tries inside each of the 3 rounds. Lost on IG before the fix: vs 20 Dec, choose + stopgame 21 Dec, shardguide Reel 22 Dec.
-- YouTube: most Shorts from 19 Dec 4 PM to 21 Dec 7 AM got 9-312 views, back to 1,100-2,000 from 21 Dec 10 AM. No restriction shown by the API; cause unknown. 19 Dec had the most uploads of any day (11).
-- GRP: Best LW vote to 40 groups; Totti stop game only to the 6 groups that publish videos (new "video_groups" in fb_groups.json; the other 4 of the old top 10 leave videos pending).
-- CYCLE: TazEAFC / ADDON_FCM / DELETE FC still pending. Sparrow (42K YT) answered "DM me at Instagram", but Instagram blocked our DM ("Not everyone can message this profile"): NOT delivered.
-- NOT done: schedule and formats unchanged (waiting for the owner's yes); no group left.
-
-### 22 Dec, later (owner's yes after the stats study)
-- DROPPED: the 8 PM extra (shard cost, leaks); only Thursday's 8 PM green-screen reveal stays. Codes and new-player drops still go out.
-- DROPPED: long videos (~48 views; replaces the older "keep long videos" rule), father vs son, hidden gem, pick one of 3. Guess, "worth it", pack and ATB meme were already off. The weekly growth loop can no longer bring dropped formats back.
-- Instagram partners dropped: tazeafc, fc_highlightss. hatedsurvivorsfcm stays held automatically.
-- Facebook: left Fc Mobile Arabs, EA SPORTS FC Mobile Community (eafcmobile), FC MOBILE 26 LATINO AMERICA, EA SPORTS FC MOBILE Arabic Community.
-- New Instagram partners: DM shown as sent to ggs_playz + felpz_eafc (both followed). redax_fcm: not delivered ("Not everyone can message this profile"). nalanfire_fc: followed, chat did not open. _ind_insane already got the collab text earlier (seen, no reply): not sent again. Add to collaborators.json "rotate" only after a yes.
-- NOT done: no more DMs today (max 5 a day after the 12 Dec suspension). The queued Ballon d'Or leak will not post.

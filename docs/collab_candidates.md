@@ -36,6 +36,7 @@ No contact found on YouTube: Kgames, Thanu FC, David FC, Peak FC, FC vishnu, Epi
 Owner 9 Dec: outreach text must be polite + persuasive (who we are, what they gain, one click, "means a lot", offer more Shorts).
 
 # Instagram partner queue (22 Dec 2026, active FC Mobile creators; max 5 DMs a day, follow first, skip anyone with an old chat)
-Next: firsthalffcmobile (23.5K), kgamesfc (1.4K), fcmuniverse (678), fc_mobile_boy (6.3K), mahamudfc (19K), flash.eafc (16.7K), legas1710 (6.4K)
+Next: queue is empty, find new ones (23 Dec)
 Retry: fidelisfc7, joyanta_67, nalanfire_fc (chat gave an error on 22 Dec)
-Waiting for a yes: ggs_playz, felpz_eafc
+Waiting for a yes: ggs_playz, felpz_eafc, fcmuniverse, kgamesfc, flash.eafc, legas1710
+Cannot be messaged: redax_fcm, fc_mobile_boy, Sparrow. Already asked 11 Nov, no yes: firsthalffcmobile, mahamudfc
