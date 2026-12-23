@@ -110,7 +110,7 @@
   ],
   "reel:stopgame": [
    11,
-   27
+   26
   ],
   "photo:shardcost": [
    0,
@@ -218,7 +218,7 @@
   ],
   "photo:podium": [
    1,
-   2
+   1
   ],
   "reel:podium": [
    0,
@@ -227,7 +227,7 @@
  },
  "_status": {
   "theeliteelastico": {
-   "Pending": 116,
+   "Pending": 113,
    "Accepted": 149
   },
   "newcomer_fm": {
@@ -243,12 +243,12 @@
    "Pending": 24
   },
   "eafc_jacobek08": {
-   "Accepted": 331,
-   "Pending": 12
+   "Accepted": 330,
+   "Pending": 8
   },
   "goat_editv": {
    "Accepted": 107,
-   "Pending": 122
+   "Pending": 120
   },
   "fc_highlightss": {
    "Pending": 17,
@@ -274,20 +274,24 @@
    "Pending": 5
   },
   "__elite.fcm__": {
-   "Accepted": 97,
-   "Pending": 42
+   "Accepted": 96,
+   "Pending": 38
   },
   "elite_fc.02": {
-   "Accepted": 107,
-   "Pending": 93
+   "Accepted": 101,
+   "Pending": 94
   },
   "dfx_eafc": {
    "Accepted": 107,
-   "Pending": 70
+   "Pending": 67
   },
   "greyfcm": {
    "Accepted": 9,
-   "Pending": 25
+   "Pending": 23
+  },
+  "elite_fc.710": {
+   "Accepted": 65,
+   "Pending": 39
   }
  },
  "newcomer_fm": {
@@ -634,8 +638,8 @@
    5
   ],
   "reel:stopgame": [
-   48,
-   50
+   47,
+   47
   ],
   "photo:statxi": [
    1,
@@ -767,11 +771,11 @@
   ],
   "photo:podium": [
    1,
-   2
+   1
   ],
   "reel:podium": [
    1,
-   2
+   1
   ],
   "photo:meme": [
    1,
@@ -861,7 +865,7 @@
   ],
   "reel:stopgame": [
    8,
-   30
+   29
   ],
   "reel:backfour": [
    1,
@@ -973,7 +977,7 @@
   ],
   "photo:podium": [
    0,
-   2
+   1
   ],
   "reel:meme": [
    0,
@@ -1442,8 +1446,8 @@
    2
   ],
   "reel:stopgame": [
-   18,
-   23
+   17,
+   20
   ],
   "photo:other": [
    1,
@@ -1543,11 +1547,11 @@
   ],
   "photo:podium": [
    1,
-   2
+   1
   ],
   "reel:podium": [
    1,
-   2
+   1
   ],
   "photo:meme": [
    1,
@@ -1596,8 +1600,8 @@
    4
   ],
   "reel:stopgame": [
-   25,
-   50
+   23,
+   47
   ],
   "photo:teaser": [
    1,
@@ -1668,7 +1672,7 @@
    3
   ],
   "reel:vs": [
-   4,
+   3,
    6
   ],
   "photo:rank10": [
@@ -1732,15 +1736,15 @@
    2
   ],
   "reel:podium": [
-   2,
-   2
+   1,
+   1
   ],
   "photo:meme": [
    0,
    1
   ],
   "reel:review_post": [
-   1,
+   0,
    1
   ],
   "photo:podium": [
@@ -1779,7 +1783,7 @@
   ],
   "reel:stopgame": [
    17,
-   30
+   28
   ],
   "reel:attacks": [
    1,
@@ -1927,7 +1931,7 @@
   ],
   "reel:podium": [
    0,
-   2
+   1
   ],
   "photo:meme": [
    0,
@@ -1945,7 +1949,7 @@
   ],
   "reel:stopgame": [
    3,
-   9
+   7
   ],
   "reel:vs": [
    1,
@@ -1992,5 +1996,151 @@
    1
   ]
  },
- "_updated": 1798006773.6871486
+ "_updated": 1797948860.5029988,
+ "elite_fc.710": {
+  "reel:choose": [
+   3,
+   7
+  ],
+  "reel:clip": [
+   1,
+   1
+  ],
+  "photo:xi": [
+   1,
+   1
+  ],
+  "photo:choose": [
+   1,
+   1
+  ],
+  "reel:goal_reel": [
+   3,
+   5
+  ],
+  "reel:statrank": [
+   10,
+   15
+  ],
+  "carousel:statrank": [
+   8,
+   12
+  ],
+  "reel:xi": [
+   1,
+   1
+  ],
+  "photo:legends": [
+   1,
+   1
+  ],
+  "reel:legends": [
+   2,
+   2
+  ],
+  "reel:pack": [
+   1,
+   3
+  ],
+  "carousel:backfour": [
+   0,
+   2
+  ],
+  "reel:backfour": [
+   1,
+   2
+  ],
+  "photo:goal_reel": [
+   1,
+   2
+  ],
+  "reel:stopgame": [
+   7,
+   10
+  ],
+  "photo:other": [
+   1,
+   5
+  ],
+  "reel:other": [
+   1,
+   3
+  ],
+  "photo:statxi": [
+   1,
+   1
+  ],
+  "reel:statxi": [
+   1,
+   1
+  ],
+  "photo:teaser": [
+   0,
+   1
+  ],
+  "reel:teaser": [
+   2,
+   2
+  ],
+  "carousel:attacks": [
+   1,
+   2
+  ],
+  "reel:attacks": [
+   1,
+   2
+  ],
+  "photo:shardcost": [
+   0,
+   1
+  ],
+  "reel:shardcost": [
+   0,
+   1
+  ],
+  "reel:versus": [
+   0,
+   1
+  ],
+  "carousel:shardguide": [
+   2,
+   3
+  ],
+  "reel:shardguide": [
+   0,
+   1
+  ],
+  "photo:atb_meme": [
+   4,
+   4
+  ],
+  "photo:rank10": [
+   3,
+   3
+  ],
+  "reel:guess": [
+   1,
+   1
+  ],
+  "reel:vs": [
+   3,
+   3
+  ],
+  "carousel:frontthree": [
+   1,
+   1
+  ],
+  "photo:pick3": [
+   1,
+   1
+  ],
+  "reel:pick3": [
+   1,
+   1
+  ],
+  "reel:legendvs": [
+   0,
+   1
+  ]
+ }
 }
