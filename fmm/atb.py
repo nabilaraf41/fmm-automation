@@ -90,6 +90,8 @@ VOICE.update({
     "atb_meme": _F("meme_ea_again", "meme_2", "meme_3"),
     "prime": _F("prime_1", "prime_2", "prime_3"),  # 25 Dec: own lines for the Fri / Sat edits (TOTY lines: fmm/toty.py)
     "real": _F("real_1", "real_2"),
+    "formation": _F("top10_surprised", "podium_1"),  # countdown to number 1 (fmm/formation.py)
+    "toty": _F("toty_out"),  # release day only (fmm/newplayers.py)
 })
 
 
@@ -143,13 +145,13 @@ def box(mp4, seed, y=140, pool=None, voice=None):
     fc = f"[1:v]scale=440:248,pad=452:260:6:6:color=0xE11D2E[p];[0:v][p]overlay=W-w-28:{y}:shortest=1[v]"
     amap, acodec = ["-map", "0:a?"], ["-c:a", "copy"]
     if (pool == "ea" or voice) and _has_audio(c):
-        voice = f"[1:a]atrim=0:{secs(c)},asetpts=PTS-STARTPTS,volume=1.0,apad"
+        voice = f"[2:a]atrim=0:{secs(c)},asetpts=PTS-STARTPTS,volume=1.0,apad"
         if _has_audio(mp4):
             fc += f";{voice}[vo];[0:a]volume=0.6[g];[g][vo]amix=inputs=2:duration=first:normalize=0[a]"
         else:
             fc += f";{voice}[a]"
         amap, acodec = ["-map", "[a]", "-shortest"], ["-c:a", "aac", "-b:a", "160k"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-stream_loop", "-1", "-i", str(c), "-filter_complex",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-stream_loop", "-1", "-an", "-i", str(c), "-i", str(c), "-filter_complex",  # voice from a 2nd, unlooped input: one looped input for both ended Reels at 8 s (25 Dec)
                     fc, "-map", "[v]", *amap, "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                     "-pix_fmt", "yuv420p", *acodec, "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(mp4)

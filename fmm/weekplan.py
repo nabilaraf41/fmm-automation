@@ -56,6 +56,9 @@ def plan(start=None, days=None):
 
 def describe(ctype, players, st, day):
     p = players[0] if players else {}
+    if ctype == "formation":
+        from fmm import formation
+        return "Formation Reel: " + formation.MODES[formation.PLAN[f"{day.isoformat()}-{slots.slot_now()}"]][0].title()
     if ctype in ("prime", "real"):
         return "Prime legend edit Reel" if ctype == "prime" else "Card vs real life Reel (3 legends)"
     if ctype == "legendvs":
@@ -73,9 +76,10 @@ def describe(ctype, players, st, day):
         return "Top 3 " + ["ST", "CB", "CAM", "LW", "GK", "CDM", "RW", "CM", "LB", "RB"][day.toordinal() % 10] + " podium"
     if ctype == "choose":
         from fmm import toty
-        k = toty.PLAN.get(f"{day.isoformat()}-{slots.slot_now()}")
+        k = toty.due(f"{day.isoformat()}-{slots.slot_now()}")
         if k:
-            return f"TOTY vote: {toty.VOTES[k][0]} " + " / ".join(n for n, _ in toty.VOTES[k][2])
+            v = toty.VOTES.get(k) or toty.CONCEPTS[k]
+            return f"TOTY {'vote' if k in toty.VOTES else '27 concept'}: {v[0]} " + " / ".join(n for n, _ in v[2])
         g = [["CB", "LB", "RB"], ["ST", "LW", "RW"], ["CM", "CAM", "CDM"]][day.toordinal() % 3]
         return f"Choose 1: four 122+ {g[(day.toordinal() // 3) % 3]} cards"
     if ctype == "versus":

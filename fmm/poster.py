@@ -264,7 +264,7 @@ def no_night():
         raise RuntimeError("night (00:00-05:59 BDT): not posting")
 
 
-FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "legendvs", "prime", "real", "choose", "greenscreen", "shardguide"}  # 16 Dec: best IG format (4,751) never reached FB  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
+FB_TYPES = {"stopgame", "yt_stopgame", "pack", "vs", "legendvs", "prime", "real", "formation", "choose", "greenscreen", "shardguide"}  # 16 Dec: best IG format (4,751) never reached FB  # 9 Dec: FB Reels fell from 400-1,200 views (2025) to 2-8 at 6-9 posts/day
 FB_PHOTOS = {"choose", "ubsl"}  # owner 9 Dec: react-to-pick photos go to FB as photos, on top of the 3 Reels
 FB_MAX_DAY = 9  # owner 17 Dec: same amount as YT/IG (was 3)  #-> only the winning Reel types, max 3 a day (long videos post through their own path)
 
@@ -447,7 +447,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
     pair = None
     if kind == "photo" and where == "both" and reel:  # owner rule: never a photo alone; make its Reel first
         from fmm import reel as reelmod
-        pair = reelmod.make_reel(media, seconds=7 if ctype == "statrank" else 6 if ctype in ("choose", "family", "oldcards") else 14 if ctype == "guess" else 10, kind=ctype or ("code" if "code" in Path(media).name else None))  # raises (nothing posted) if the Reel can't be made
+        pair = reelmod.make_reel(media, seconds=7 if ctype in ("statrank", "choose") else 6 if ctype in ("family", "oldcards") else 14 if ctype == "guess" else 10, kind=ctype or ("code" if "code" in Path(media).name else None))  # raises (nothing posted) if the Reel can't be made
         if ctype in REEL_ONLY:  # 22 Nov stats: these photo copies got ~800-1,000 vs 4,700-6,400 for their Reel
             extra = {}
             if ctype in FB_PHOTOS:  # owner 9 Dec: the react-to-pick photo is THE Facebook format -> photo on FB too

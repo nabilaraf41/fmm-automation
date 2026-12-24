@@ -70,15 +70,17 @@ def run(dry=False):
     program = (top[0].get("program") or "NEW").replace("_", " ")
     names = "\n".join(f"{i + 1}. {p['ovr']} {p['pos']} {p['name']}" for i, p in enumerate(top[:10]))
     tags = "#FCMobile #FIFAMobile #EAFC #NewPlayers #FCMobileCards #FMM"
+    toty = "TOTY" in program.upper()  # 25 Dec: Team of the Year release day gets its own title, cover and ATB line
     # 1) announcement Reel
-    reel = {"id": "a_drop_reel",
-            "cover": {"subject": top[0]["card"], "text": "NEW PLAYERS\nARE HERE!!", "sub": f"UP TO {top[0]['ovr']} OVR",
+    reel = {"id": "a_drop_reel", "voice": "toty" if toty else "newcard",
+            "cover": {"subject": top[0]["card"], "text": "TOTY IS\nHERE!!" if toty else "NEW PLAYERS\nARE HERE!!", "sub": f"UP TO {top[0]['ovr']} OVR",
                       "color": "gold"},
             "scenes": [{"scene": "countdown", "position": "NEW CARDS",
                         "players": [{"name": p["name"], "card": p["card"]} for p in top[:7]][::-1]}]}
     motion.render_reel(reel, OUT)
     (OUT / "a_drop_reel.txt").write_text(
-        f"🚨 NEW FC MOBILE PLAYERS JUST DROPPED ({program})\n\n{names}\n\nWho are you going for? 👇\n\n{tags}",
+        (f"🚨 TOTY IS OUT: the best Team of the Year cards, up to {top[0]['ovr']} OVR" if toty else f"🚨 NEW FC MOBILE PLAYERS JUST DROPPED ({program})")
+        + f"\n\n{names}\n\nWho are you going for? 👇\n\n{tags}",
         encoding="utf-8")
     # 2) grid photo
     grid = {"id": "b_drop_grid", "type": "top10", "position": "NEW", "title": "PLAYERS",

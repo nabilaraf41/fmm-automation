@@ -24,6 +24,12 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - GRP: "TOTY striker?" vote in 58 groups, Milinkovic-Savic video in the 6 video groups. GRPS saved (stats_25dec); 4 groups at 0 approved, judge 29 Dec.
 - SPON: no shop replied (Gmail, Instagram, Page inbox).
 - Later the same night: 2 fan DMs answered (owner: send both); collab text to guizindoeafc (Brazil, 32K) and himshotgaming (24K): 5 of 5 daily messages used. No new clips or edit entries: Prime has 8 weeks, Card vs real life 5 weeks; ~220 Flow credits kept for the TOTY release. Emails to FARDIN FC (8 invites waiting) and NALAN FC (3); Devansh was told on 23 Dec, the other ~30 got theirs on 22 Dec, so no second mail.
+- 27 tags on every post (owner): one place, `captions.tag27` (FB, IG, YT text), plus YouTube titles end with #fcmobile #fc27 #eafc27. Never write 26 again.
+- Formation Reels (owner: "it always works"; his 87k Short was one): `fmm/formation.py`, countdown 3 -> 1 on a pitch with real cards. H2H 25 Dec 1 PM (4-2-3-1 Wide, 4-2-2-2, 4-3-3 Holding), VSA 27 Dec 1 PM (4-2-4, 4-2-1-3, 4-1-2-1-2 Narrow), Manager Mode 29 Dec 1 PM (4-3-3 Attack, 4-1-2-1-2 Narrow, 4-4-1-1). They replace that day's Shard Guide. FC Forum has a Manager Mode tactic guide but NO H2H / VSA ranking, so those two come from this season's creators + SportsDunia; VSA evidence is thin.
+- TOTY 27 every day (owner): 19 concept posts at 10 PM, 25 Dec - 14 Jan (`CONCEPTS` in fmm/toty.py), instead of the stat Top 10; Mondays keep Front Three (two votes that day). Last year's official TOTY design + this season's nominees, "FMM CONCEPT" on every card, caption says 126 OVR is not confirmed. They stop by themselves when a TOTY27 card is in the card list. Research: 6-second TOTY concept Shorts make 200-375k views.
+- TOTY release day: new-player drop gets its own title, cover and voice; normal new-card drops now use the new-card voice line (was a general one).
+- FIX (my own bug from this night): playing ATB's whole voice line cut about half of the animated Reels at 8 s, so the ending was lost. Caught in tests; every Short posted since 10 Dec has its full length. Voice and picture are now two inputs (atb.box, reel.make_reel, pack Reel).
+- Start calendar cleaned, HANDOVER has a 25 Dec status, docs/RECORDING_SCRIPT.md is optional gameplay for the owner.
 - NOT done: no hour moved, no group left, no bulk emails, no long video.
 
 ## 23 Dec 2026 (START ALL: every shortcut)

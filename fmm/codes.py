@@ -61,7 +61,7 @@ def caption_new(c):
             f"Reward: {c['reward']}\n"
             f"Redeem now at {REDEEM_SITE} before it expires ⏳\n\n"
             f"👇 Did it work for you? Tell us what you got!\n\n{PINNED}\n\n"
-            f"#FCMobile #FCMobile26 #FCMobileCodes #RedeemCode #FMM")
+            f"#FCMobile #FCMobile27 #FCMobileCodes #RedeemCode #FMM")
 
 
 def caption_roundup(active):
@@ -69,7 +69,7 @@ def caption_roundup(active):
     return (f"📋 ALL ACTIVE FC MOBILE CODES ({dt.date.today():%d %b})\n\n{lines}\n\n"
             f"Redeem at {REDEEM_SITE}\n"
             f"🔔 Follow FMM — we post every new code first.\n{PINNED}\n\n"
-            f"#FCMobile #FCMobile26 #FCMobileCodes #FreeRewards #FMM")
+            f"#FCMobile #FCMobile27 #FCMobileCodes #FreeRewards #FMM")
 
 
 def pick_card(reward):

@@ -761,6 +761,15 @@ def post_pick3(p):
     if p.get("subtitle"):
         d.text((W // 2 + 60, 165), p["subtitle"].upper(), font=label_font(34), fill=GOLD, anchor="ma")
     cards = p["cards"][:3]
+    if p.get("big"):  # TOTY concepts: the card design is the post, so 2 big cards on top + 1 below, reaction on each
+        for cd, r, (x, y) in zip(cards, ("love", "wow", "haha"), ((275, 485), (805, 485), (540, 985))):
+            card = fit_card(cd, 490, 490, GOLD)
+            img.paste(card, (x - card.width // 2, y - card.height // 2), card)
+            em = Image.open(EMOJI / f"{r}.png").convert("RGBA")
+            em = em.resize((125, int(125 * em.height / em.width)), Image.LANCZOS)
+            img.paste(em, (x - 240, y + 115), em)
+        footer(ImageDraw.Draw(img), p.get("footer", "WHICH ONE ARE YOU PICKING?"))
+        return img
     pw, ph, gap = 310, 820, 25
     x0 = (W - (3 * pw + 2 * gap)) // 2
     reacts = ["love", "wow", "haha"]

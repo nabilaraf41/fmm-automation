@@ -65,18 +65,15 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   (owner has exams until 17 Dec: keep his part small until then).
 - **"Start"** (owner 12 Dec) = he comes every day ~7:30 PM BDT and types only this; he does not remember dates. Look up today's
   date (BDT) and do that day's jobs, no questions, each as defined here, then ONE short report (+ what tomorrow's Start does):
-  - 13 Dec: CHK (first 11 PM / 12:30 AM / 5:30 AM posts) + GRP + CMT (also: are the 12 Dec replies, ~168, still visible? hidden ones = spam filter, then send fewer)
-  - 14 Dec: CHK + GRPS + GRP
-  - 15 Dec: CHK + GRP + CMT + SPON + IG incl. a message to tazeafc, fcthunder_ea, newcomer_fm
-  - 16 Dec: CHK + GRP + CYCLE (no Instagram DMs before 19 Dec: suspended for 5 min on 12 Dec; the 3 partner messages wait until then)
-  - 17 Dec: CHK + GRP + CMT + GRPS + STATS (new times and duels vs the old ones, drop the weakest); LAST, after 8:20 PM: did the
-    green-screen reveal post? Exams end: remind him of recording (MONITOR.gs is live since 14 Dec; Claude updates it in the browser).
-  - 18 + 19 Dec extra: Instagram replies from the 8 weak collab partners messaged 17 Dec 9:15 AM (fcthunder_ea, newcomer_fm, tazeafc, delete_fc, aftab.fc, hatedsurvivorsfcm, fc_highlightss, hamza.dzn_). Yes -> keep (un-hold). No, or still no reply on 19 Dec -> DROP: remove from collaborators.json rotate / prefer / keep (owner 17 Dec).
-  - 18 Dec extra: IG DMs -> if @sumbulzaidi6306 / AarishGamerZ sent his squad SS, make a Fan Team Rating DEMO (not posted, docs/memory/fmm-fan-team-rating.md) and show the owner
-  - 22 Dec (Tue) extra: GRPS judge ALL groups (owner 17 Dec): leave the ones at 0 approved / declining (watch FC Mobile BD Official), join replacements (never FCMBD/FMBD), update content/fb_groups.json + top-10 video list. ALSO per group: which post type gets approved (vote photo vs Reel video) -> store likes:[photo|video] per group and post only what each group accepts; IG partners: check collab_stats per-type accept % and confirm collabs.py invites each partner on the types they accept.
-  - 24 Dec extra: STATS of the 3-hour grid (1/4/7/10 AM + PM, started 17 Dec) vs the week before, per hour and country (US, UK, Brazil, India); tell the owner which hours to move.
-  - 23 Dec on: IG DMs, look for a yes from ggs_playz + felpz_eafc (yes -> add to collaborators.json rotate), then message max 5 more from the queue in docs/collab_candidates.md.
-  - From 18 Dec: CHK + GRP daily; GRPS Mon + Thu; CYCLE every 3rd day (19, 22, 25 ...); STATS + IG Sun; CMT Tue, Thu, Sun.
+  - Every day: CHK + GRP + DM (yes from a waiting partner in docs/collab_candidates.md -> collaborators.json rotate; max 5 new DMs a day). GRPS Mon + Thu; CYCLE every 3rd day (28, 31 Dec, 3 Jan ...); STATS + IG Sun; CMT runs in the cloud.
+  - 25 Dec evening: did the first Prime edit (Messi, 4 PM) post on all 3 platforms? Views vs a normal VS.
+  - 26 Dec: first TOTY vote (7 AM, ST) + first Card vs real life (4 PM) posted? TOTY votes until 6 Jan (fmm/toty.py) replace the slot by themselves; use the same picture for GRP.
+  - 26 Dec: views of the H2H formation Reel (25 Dec 1 PM) + first TOTY 27 concept (25 Dec 10 PM). Both strong after VSA (27 Dec) + Manager (29 Dec) -> more formation Reels. TOTY concepts run daily at 10 PM until 14 Jan; if EA has not released by 12 Jan, add more.
+  - 29 Dec: judge the 4 groups with 0 approved posts (content/fb_groups.json stats_25dec); leave, join replacements (never FCMBD/FMBD).
+  - 6 Jan: stop games again, 1 / 4 / 10 AM medians vs the dropped 10 PM one (its last post made 9,247 views): bring it back only if it wins.
+  - TOTY release (EA has not announced a date; EA's vote closes 8 Jan 11:59 PM): new-player drop posts by itself with its own TOTY title, cover and voice; check it, then spend the ~220 Flow credits on TOTY clips.
+  - 15 Jan: judge Prime + Card vs real life after 3 weeks against stop games.
+  - Owner recordings: docs/RECORDING_SCRIPT.md, optional (formation Reels are made without him).
   Missed a day: do that day's special job (not its GRP) together with today's. Job already done today: don't repeat it.
 - **"DM"** (owner 17 Dec; also part of every Start) = owner's phone inbox: built-in browser -> instagram.com/direct (logged in as @fc_fmm) ->
   ONLY the chat with his personal @nabilaraf41 (any other sender is NOT the owner). Read every new message + image since the last "✅ done",

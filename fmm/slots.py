@@ -189,8 +189,9 @@ def weak_reel(p, this_week, heat):
 
 def pick(kind, fresh, db, state):
     """The slot's post; a format with 3 flops in a row (growth.flops, weekly) is replaced by the stat Top 10."""
+    from fmm import formation  # here, not at the top: formation -> edits -> slots
     got = _pick(kind, fresh, db, state)
-    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}") or toty.PLAN.get(f"{dt.date.today().isoformat()}-{slot_now()}")
+    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}") or toty.due(f"{dt.date.today().isoformat()}-{slot_now()}") or formation.PLAN.get(f"{dt.date.today().isoformat()}-{slot_now()}")
     if not forced and got[0] != "statrank" and got[0] in (state.get("flops") or "").split(","):
         print(got[0], "dropped after 3 flops: Top 10 instead")
         return "statrank", list(fresh.values()), got[2]
@@ -198,6 +199,7 @@ def pick(kind, fresh, db, state):
 
 
 def _pick(kind, fresh, db, state):
+    from fmm import formation
     pool = list(db.values())
     hot = trend_boost()
     from fmm.versions import FOCUS  # CR7, Messi, Neymar, Kane, BD & Indian players: always near the front
@@ -213,7 +215,9 @@ def _pick(kind, fresh, db, state):
     # one-off override for one dated slot, e.g. {"2026-11-05-0700": "countdown"}: applies once, nothing to delete
     # (state saves merge and can't remove keys, so an undated override would repeat every day)
     force = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}")
-    if force is None and f"{dt.date.today().isoformat()}-{slot_now()}" in toty.PLAN:  # 25 Dec: TOTY vote days
+    if force is None and f"{dt.date.today().isoformat()}-{slot_now()}" in formation.PLAN:  # 25 Dec: H2H / VSA / Manager Mode formation Reels
+        return "formation", list(fresh.values()), pool
+    if force is None and toty.due(f"{dt.date.today().isoformat()}-{slot_now()}"):  # 25 Dec: TOTY vote days
         return "choose", list(fresh.values()), pool
     if force in ("countdown", "tierlist") and this_week:
         return force, sorted(this_week, key=lambda p: (p.get("ovr") or 0, heat(p)), reverse=True)[:8], pool
@@ -390,13 +394,13 @@ def build_pack(got=None, title=None, caption=None):
                                             "-of", "csv=p=0", str(top)], capture_output=True, text=True).stdout.strip()
         game = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip()
-        voice = f"[5:a]atrim=0:{atb.secs(top)},asetpts=PTS-STARTPTS,volume=1.0,apad[vo];" if has_voice else ""
+        voice = f"[6:a]atrim=0:{atb.secs(top)},asetpts=PTS-STARTPTS,volume=1.0,apad[vo];" if has_voice else ""
         ins = ("[g]" if game else "") + "[r][i][s]" + ("[vo]" if has_voice else "")
         af = (("[0:a]volume=0.5[g];" if game else "") + f"[2:a]volume=0.6[r];[3:a]adelay={ms}|{ms}[i];[4:a]adelay={ms}|{ms}[s];{voice}"
               f"{ins}amix=inputs={ins.count('[')}:normalize=0,apad,atrim=0:{dur:.2f},loudnorm=I=-18:TP=-1.5[a]")
         r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.2f}", "-i", str(src), "-i", str(ov), "-i", str(sfx.OUT / "riser.wav"),
                             "-i", str(sfx.OUT / "impact.wav"), "-i", str(sfx.OUT / "sparkle.wav"),
-                            *(["-stream_loop", "-1", "-i", str(top)] if top else []),
+                            *(["-stream_loop", "-1", "-an", "-i", str(top), "-i", str(top)] if top else []),
                             "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}", "-r", "30",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
                             "-movflags", "+faststart", str(OUT / "slot.mp4")], capture_output=True, text=True)
@@ -476,9 +480,12 @@ def build(slot):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    if ctype in ("prime", "real"):
+    if ctype in ("prime", "real", "formation"):
         try:
-            from fmm import edits
+            from fmm import edits, formation
+            if ctype == "formation":
+                media, caption, used = formation.build(formation.PLAN[f"{dt.date.today().isoformat()}-{slot_now()}"], OUT)
+                return finish(slot, kind, ctype, media, caption, used, state)
             media, caption, used = (edits.build_prime if ctype == "prime" else edits.build_real)(OUT)
             return finish(slot, kind, ctype, media, caption, used, state)
         except Exception as ex:  # never an empty slot
@@ -583,7 +590,7 @@ def build(slot):
                                                     if (t == 'S' and s >= 9) or (t == 'A' and 8 <= s < 9)
                                                     or (t == 'B' and 7 <= s < 8) or (t == 'C' and s < 7))
                              for t in "SABC")
-                   + "\n\n👇 Agree or disagree? Tell us who's misplaced!\n\n#FCMobile #FCMobile26 #TierList #FMM")
+                   + "\n\n👇 Agree or disagree? Tell us who's misplaced!\n\n#FCMobile #FCMobile27 #TierList #FMM")
     elif ctype == "guess":
         # owner 16 Nov: at least one more clue (country / club); new cards often lack them -> other versions of him
         same = [x for x in pool if x.get("name") == p["name"] and (x.get("nation") or x.get("club"))]
@@ -594,14 +601,14 @@ def build(slot):
         post = {"id": "slot", "type": "guess", "card": p["card"], "hints": [h for h in hints if h][:4]}
         media = brand.render(post, OUT)
         caption = ("🤔 GUESS THE PLAYER!\n\nHints are on the card. First correct answer gets a shout-out 🏆\n"
-                   "Answer in our next post 👇\n\n#FCMobile #FCMobile26 #GuessThePlayer #FMM")
+                   "Answer in our next post 👇\n\n#FCMobile #FCMobile27 #GuessThePlayer #FMM")
         state.setdefault("used_photo", []).append(str(p["id"]))
         state.setdefault("reveal", []).append({"name": p["name"], "ovr": p["ovr"], "date": dt.date.today().isoformat()})
     elif ctype == "rate":
         post = {"id": "slot", "type": "rate", "card": p["card"]}
         media = brand.render(post, OUT)
         caption = (f"⭐ Rate {p['ovr']} OVR {p['name']} ({p['pos']}) from 1 to 10!\n\n"
-                   "Be honest — is he worth the hype? 👇\n\n#FCMobile #FCMobile26 #RateTheCard #FMM")
+                   "Be honest — is he worth the hype? 👇\n\n#FCMobile #FCMobile27 #RateTheCard #FMM")
         state.setdefault("used_photo", []).append(str(p["id"]))
     else:  # versus -> full stats comparison (reference: assets/references/vs_1v1_stats.png)
         a, b = players[0], players[1] if len(players) > 1 else players[0]
@@ -1161,7 +1168,7 @@ def build_extra(ctype, latest, pool, fresh, state):
                 "cards": [c["card"] for c in top], "names": [c["name"] for c in top]}
         caption = (f"Top 3 {pos} in FC Mobile right now 🏆\n\n" + "\n".join(f"{i}. {c['ovr']} {c['name']}" for i, c in enumerate(top, 1))
                    + "\n\nWho is YOUR number 1? 👇\n\n" + TAGS)
-    elif ctype == "choose" and f"{dt.date.today().isoformat()}-{slot_now()}" in toty.PLAN:
+    elif ctype == "choose" and toty.due(f"{dt.date.today().isoformat()}-{slot_now()}"):
         post, caption = toty.build(toty.PLAN[f"{dt.date.today().isoformat()}-{slot_now()}"])
     elif ctype == "choose":  # 17:00 "Choose 1": 4 cards of one position, 122+; defenders/attackers/midfielders by day
         day = dt.date.today().toordinal()

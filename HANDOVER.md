@@ -1,6 +1,18 @@
-# Handover (updated 25 Nov 2026)
+# Handover (updated 25 Dec 2026)
 
 Any agent (Claude, Codex, Antigravity): handbook = CLAUDE.md, this file = status. Memory notes: docs/memory/.
+
+## Status 25 Dec (read this; everything below it is older history)
+- 7 posts a day, 8 on Thursday (BDT): 1 AM stop game (UK), 4 AM stop game (Brazil), 7 AM Top 10 (Mon/Wed/Sat Top 3 podium), 10 AM stop game (US),
+  1 PM weekly special, 4 PM duel / Shard Guide / Prime (Fri) / Card vs real life (Sat), 10 PM stat Top 10 (Mon Front Three), Thu 8 PM box reveal.
+  Codes and new-player drops go out at once. Switched-off formats: top of docs/CHANGELOG.md.
+- Every post uses 27 tags (captions.tag27). Formation Reels 25 / 27 / 29 Dec 1 PM (fmm/formation.py). TOTY 27 concept daily 10 PM until 14 Jan (fmm/toty.py).
+- 26 Dec - 6 Jan: 9 TOTY votes take their slots (fmm/toty.py). TOTY release day: fmm/newplayers.py (own title, cover, voice).
+- Numbers: YT 2,319 subs, IG 4,064, FB 3,742. YPP: 400k of 10M Shorts views (90 days), 3 of 4,000 hours. 4M-in-30-days goal: 271k in the first 8 days
+  (about 34k a day, 133k needed).
+- YouTube collabs: active FARDIN FC, Devansh, NALAN FC; 51 invites pending. Partners waiting for a yes: docs/collab_candidates.md.
+- Optional from the owner: gameplay recordings (docs/RECORDING_SCRIPT.md).
+- Dates and jobs: "Start" in CLAUDE.md.
 
 ## Status 25 Nov
 - Daily (BDT): 07:00 Top 10 (IG carousel + 7 s Reel, star names in title), 13:00 weekly special

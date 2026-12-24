@@ -73,14 +73,15 @@ def make_reel(src, music=None, seconds=8, kind=None):
         cov.paste(Image.open(snap).convert("RGB"), (0, 0))
         snap.unlink()
         cov.save(out.with_name(out.stem + "_cover.jpg"), quality=92)
-        cmd = ["ffmpeg", "-y", "-loop", "1", "-i", str(frame), "-stream_loop", "-1", "-i", str(top)]
+        cmd = ["ffmpeg", "-y", "-loop", "1", "-i", str(frame), "-stream_loop", "-1", "-an", "-i", str(top)]
         cmd += ["-ss", str(start), "-i", str(music)] if music else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+        cmd += ["-i", str(top)]  # voice from a 2nd, unlooped input: one looped input for both ended Reels at 8 s (25 Dec)
         # owner: music low under everything; ATB's voice only on clips whose line fits any post (those keep audio)
         voice = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                 "-of", "csv=p=0", str(top)], capture_output=True, text=True).stdout.strip()
         fc += f";[2:a]volume={0.3 if voice else 0.45}[m]"
         if voice:  # voice once (not looped), then music only
-            fc += f";[1:a]atrim=0:{atb.secs(top)},asetpts=PTS-STARTPTS,volume=1.0,apad[vo];[vo][m]amix=inputs=2:duration=longest:normalize=0[a]"
+            fc += f";[3:a]atrim=0:{atb.secs(top)},asetpts=PTS-STARTPTS,volume=1.0,apad[vo];[vo][m]amix=inputs=2:duration=longest:normalize=0[a]"
         else:
             fc += ";[m]anull[a]"
         cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(seconds), "-c:v", "libx264", "-preset", "slow",

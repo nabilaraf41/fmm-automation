@@ -186,13 +186,13 @@ def post_long():
     thumb_text = thumb_text if fixed else (f"{goals} GOALS?!" if goals >= 2 else who or name).upper()
     # first 2 lines hook the scroller, then summary, links, then the words people actually search
     caption = (f"{title}{nl}{nl}"
-               f"Watch how this one plays out in FC Mobile 26 🔥 Stay till the end.{nl}"
+               f"Watch how this one plays out in FC Mobile 27 🔥 Stay till the end.{nl}"
                f"Full gameplay with real tactics, skill moves and finishing you can copy in your own matches.{nl}{nl}"
                f"FMM H2H #{n}. In this video: {name} — full FC Mobile gameplay, H2H / VSA match, best formation and the cards I used.{nl}{nl}"
                f"🔔 Subscribe for daily FC Mobile cards, redeem codes and gameplay{nl}"
                f"📘 Facebook: https://www.facebook.com/61577183936749{nl}"
                f"📸 Instagram: https://www.instagram.com/fc_fmm/{nl}{nl}"
-               f"FC Mobile gameplay, FC Mobile 26 H2H, EA Sports FC Mobile best formation, FC Mobile tips{nl}{nl}"
+               f"FC Mobile gameplay, FC Mobile 27 H2H, EA Sports FC Mobile best formation, FC Mobile tips{nl}{nl}"
                "#FCMobile #FIFAMobile #EAFC #Gameplay #FMM")
     from fmm import youtube
     # owner rule: ATB facecam bottom-left (calm loops, goal reactions from content/long_goals.json); fails -> no upload
