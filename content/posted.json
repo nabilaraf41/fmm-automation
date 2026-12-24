@@ -6380,5 +6380,20 @@
   "stop": "famous",
   "stop_id": "f24049504",
   "stop_name": "121 Saka"
+ },
+ {
+  "at": "2026-12-25 04:35:14",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/ytextra/slot.mp4",
+  "type": "stopgame",
+  "stop": "famous",
+  "stop_id": "f24055158",
+  "stop_name": "124 Raphinha",
+  "skip": [
+   "facebook"
+  ],
+  "caption": "Can you stop on Raphinha 124? 🤔\n\nPause on him and comment how many tries it took 👇\n\n📩 Comment CODES and I'll DM you every working FC Mobile code\n\n#FCMobile #FCMobile27 #FIFAMobile #EAFC27 #FMM",
+  "instagram": "18134410303830061",
+  "youtube": "U2OK0XYrzrQ"
  }
 ]
