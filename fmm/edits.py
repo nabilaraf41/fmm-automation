@@ -144,7 +144,7 @@ def build_prime(outdir):
     else:
         raise RuntimeError("no prime card")
     top = sorted((s for s in LABEL if c["stats"].get(s)), key=lambda s: -c["stats"][s])[:3]
-    reel = {"id": "slot", "outro": False, "voice": "oldcards", "scenes": [{"scene": "prime", "card": card(c), "name": title,
+    reel = {"id": "slot", "outro": False, "voice": "prime", "scenes": [{"scene": "prime", "card": card(c), "name": title,
             "ovr": c["ovr"], "olds": olds, "big": big, "small": small, "stats": [(LABEL[s], c["stats"][s]) for s in top]}]}
     media = motion.render_reel(reel, outdir)
     say = slots.SAY.get(name, name)
@@ -171,7 +171,7 @@ def build_real(outdir):
     if len(items) < 2:
         raise RuntimeError("no real-life cards")
     items[-1]["verdict"] = "TOO LOW?"
-    media = motion.render_reel({"id": "slot", "outro": False, "voice": "legendvs", "scenes": [{"scene": "real", "items": items}]}, outdir)
+    media = motion.render_reel({"id": "slot", "outro": False, "voice": "real", "scenes": [{"scene": "real", "items": items}]}, outdir)
     names = ", ".join(slots.SAY.get(c["name"], c["name"]) for c in used[:-1]) + " and " + slots.SAY.get(used[-1]["name"], used[-1]["name"])
     caption = (f"Did EA get these cards right? Card vs real life 👀\n\n{names}: the FC Mobile card next to the real moment."
                f"\n\nWhose card should be higher? 👇\n\n{slots.TAGS}")

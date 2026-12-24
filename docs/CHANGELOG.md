@@ -11,6 +11,20 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 25 Dec 2026 (every shortcut + TOTY + Flow)
+- TOTY votes ready (owner: YES): `fmm/toty.py`, 9 react-to-pick photo + Reel votes. 26 Dec ST, 28 Dec RW and 4 PM "Not nominated!" (Hakimi / Valverde / Neymar), 30 Dec CB, 31 Dec CM, 2 Jan LW, 4 Jan GK and 4 PM LB, 6 Jan CDM (7 AM unless said). They take that slot's normal post and stop by themselves. Nominees checked on games.gg, unplayed.gg, fifplay. EA's vote closes 8 Jan, 11:59 PM BDT. EA has NOT announced the TOTY start date: never claim one.
+- FIX: ATB's voice was cut at 6 s; about 40 of 137 clips lost their last word(s). Now the whole line plays once (`atb.secs`, used by all three Reel builders).
+- Flow (new project "Dec 25"): 17 clips wired or saved: Prime edit (3), Card vs real life (2), stop game (4), TOTY (8, of which toty_out / toty_xi / toty_save wait for the TOTY release). 3 new faces on photo posts, 6 new ATB photos. Rejected: takes with a sportswear logo, fake subtitles or mumbling.
+- Prime + Card vs real life use their own voice lines (were oldcards / legendvs).
+- STATS: YT 2,310, IG 4,064, FB 3,742. YT views a day 15.1k (22) -> 22.8k (23) -> 23.4k (24 Dec). Best hours, YT median 17-24 Dec: 10 AM 3,636, 4 AM 2,888, 1 AM 2,548, 10 PM 2,086; weakest 8 PM 960 (Thursday only). Countries 17-23 Dec: US 13.4%, Indonesia 8.9%, India 8.4%, Vietnam 4.4%, Bangladesh 4.0%, Brazil 2.2%, UK 1.7% (28 days: India 15.5%, US 15.3%, UK 2.1%, Brazil 1.7%). No hour moved.
+- Open question: the 22 Dec 10 PM stop game made 9,247 views, the week's best, one day before that slot was dropped. One post only; compare on 6 Jan before bringing it back.
+- YouTube collabs: 21 invites (NALAN FC, FARDIN FC, Devansh, TazEAFC, ADDON_FCM, delete-fc, GreyFCM) on Milinkovic-Savic, Buffon, Rooney stops. The 30 invites of 23 Dec are all still pending. Sheet updated.
+- Instagram: collab text to nalanfire_fc + joyanta_67. fidelisfc7 can't be messaged. hatedsurvivorsfcm (said no on 17 Dec) was still in rotate: removed. goat_editv's 2nd turn went to __elite.fcm__ (73%). dfx_eafc, goat_editv, greyfcm accepted nothing since 22 Dec: watch.
+- CMT: YT 7/7, IG 20 of 27 (safety cap, cloud does the rest); 63 YouTube comments hearted.
+- GRP: "TOTY striker?" vote in 58 groups, Milinkovic-Savic video in the 6 video groups. GRPS saved (stats_25dec); 4 groups at 0 approved, judge 29 Dec.
+- SPON: no shop replied (Gmail, Instagram, Page inbox).
+- NOT done: no hour moved, no group left, no bulk emails, no long video, no new Instagram partners searched (3 of the 5 daily messages tried).
+
 ## 23 Dec 2026 (START ALL: every shortcut)
 - MONITOR: the live Apps Script still had the old 17:00 slot (last saved 16 Dec), so it mailed "17:00 post MISSED" every day. Changed to 16, saved and checked after a reload: same text as MONITOR.gs now.
 - YouTube collabs: 30 invites on 5 Shorts (Totti stop, Top 10 RW, Vanderson stop, Pirlo stop, Vidic stop), 6 each: TazEAFC, ADDON_FCM, delete-fc, FARDIN FC, Devansh GAMER, GreyFCM. NEW active: NALAN FC (56.5K) on the Modric Short, next to FARDIN FC and Devansh. We joined Devansh's Winter Wonders Short.

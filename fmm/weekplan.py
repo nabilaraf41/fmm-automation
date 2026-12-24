@@ -72,6 +72,10 @@ def describe(ctype, players, st, day):
     if ctype == "podium":
         return "Top 3 " + ["ST", "CB", "CAM", "LW", "GK", "CDM", "RW", "CM", "LB", "RB"][day.toordinal() % 10] + " podium"
     if ctype == "choose":
+        from fmm import toty
+        k = toty.PLAN.get(f"{day.isoformat()}-{slots.slot_now()}")
+        if k:
+            return f"TOTY vote: {toty.VOTES[k][0]} " + " / ".join(n for n, _ in toty.VOTES[k][2])
         g = [["CB", "LB", "RB"], ["ST", "LW", "RW"], ["CM", "CAM", "CDM"]][day.toordinal() % 3]
         return f"Choose 1: four 122+ {g[(day.toordinal() // 3) % 3]} cards"
     if ctype == "versus":

@@ -10,7 +10,7 @@ tier lists and countdowns built from the latest cards.
 import datetime as dt, json, re, shutil, subprocess, sys
 from pathlib import Path
 
-from fmm import renderz, review as rv
+from fmm import renderz, review as rv, toty
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "slot"
@@ -190,7 +190,7 @@ def weak_reel(p, this_week, heat):
 def pick(kind, fresh, db, state):
     """The slot's post; a format with 3 flops in a row (growth.flops, weekly) is replaced by the stat Top 10."""
     got = _pick(kind, fresh, db, state)
-    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}")
+    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}") or toty.PLAN.get(f"{dt.date.today().isoformat()}-{slot_now()}")
     if not forced and got[0] != "statrank" and got[0] in (state.get("flops") or "").split(","):
         print(got[0], "dropped after 3 flops: Top 10 instead")
         return "statrank", list(fresh.values()), got[2]
@@ -213,6 +213,8 @@ def _pick(kind, fresh, db, state):
     # one-off override for one dated slot, e.g. {"2026-11-05-0700": "countdown"}: applies once, nothing to delete
     # (state saves merge and can't remove keys, so an undated override would repeat every day)
     force = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}")
+    if force is None and f"{dt.date.today().isoformat()}-{slot_now()}" in toty.PLAN:  # 25 Dec: TOTY vote days
+        return "choose", list(fresh.values()), pool
     if force in ("countdown", "tierlist") and this_week:
         return force, sorted(this_week, key=lambda p: (p.get("ovr") or 0, heat(p)), reverse=True)[:8], pool
     if str(force).startswith("worth:"):  # owner 17 Dec: "worth:WW27" = Is the <event> worth it? for that program's cards
@@ -388,7 +390,7 @@ def build_pack(got=None, title=None, caption=None):
                                             "-of", "csv=p=0", str(top)], capture_output=True, text=True).stdout.strip()
         game = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip()
-        voice = "[5:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.0,apad[vo];" if has_voice else ""
+        voice = f"[5:a]atrim=0:{atb.secs(top)},asetpts=PTS-STARTPTS,volume=1.0,apad[vo];" if has_voice else ""
         ins = ("[g]" if game else "") + "[r][i][s]" + ("[vo]" if has_voice else "")
         af = (("[0:a]volume=0.5[g];" if game else "") + f"[2:a]volume=0.6[r];[3:a]adelay={ms}|{ms}[i];[4:a]adelay={ms}|{ms}[s];{voice}"
               f"{ins}amix=inputs={ins.count('[')}:normalize=0,apad,atrim=0:{dur:.2f},loudnorm=I=-18:TP=-1.5[a]")
@@ -1159,6 +1161,8 @@ def build_extra(ctype, latest, pool, fresh, state):
                 "cards": [c["card"] for c in top], "names": [c["name"] for c in top]}
         caption = (f"Top 3 {pos} in FC Mobile right now 🏆\n\n" + "\n".join(f"{i}. {c['ovr']} {c['name']}" for i, c in enumerate(top, 1))
                    + "\n\nWho is YOUR number 1? 👇\n\n" + TAGS)
+    elif ctype == "choose" and f"{dt.date.today().isoformat()}-{slot_now()}" in toty.PLAN:
+        post, caption = toty.build(toty.PLAN[f"{dt.date.today().isoformat()}-{slot_now()}"])
     elif ctype == "choose":  # 17:00 "Choose 1": 4 cards of one position, 122+; defenders/attackers/midfielders by day
         day = dt.date.today().toordinal()
         groups = [["CB", "LB", "RB"], ["ST", "LW", "RW"], ["CM", "CAM", "CDM"]]

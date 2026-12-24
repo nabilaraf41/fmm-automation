@@ -80,7 +80,7 @@ def make_reel(src, music=None, seconds=8, kind=None):
                                 "-of", "csv=p=0", str(top)], capture_output=True, text=True).stdout.strip()
         fc += f";[2:a]volume={0.3 if voice else 0.45}[m]"
         if voice:  # voice once (not looped), then music only
-            fc += ";[1:a]atrim=0:6,asetpts=PTS-STARTPTS,volume=1.0,apad[vo];[vo][m]amix=inputs=2:duration=longest:normalize=0[a]"
+            fc += f";[1:a]atrim=0:{atb.secs(top)},asetpts=PTS-STARTPTS,volume=1.0,apad[vo];[vo][m]amix=inputs=2:duration=longest:normalize=0[a]"
         else:
             fc += ";[m]anull[a]"
         cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(seconds), "-c:v", "libx264", "-preset", "slow",

@@ -12,3 +12,4 @@ Owner 6 Dec 2026: keep 40 FB groups (2 own FMM groups + 38), tracked in content/
 
 **Why:** Graph API can't post to groups and no PC automation is allowed, so it runs only when the owner says GRP.
 **How to apply:** remind owner of GRP daily; see [[fmm-no-scheduled-tasks]].
+25 Dec: the "Add groups" list only loads while the browser tab is in front; wait up to 75 s.
