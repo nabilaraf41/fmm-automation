@@ -23,7 +23,8 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - CMT: YT 7/7, IG 20 of 27 (safety cap, cloud does the rest); 63 YouTube comments hearted.
 - GRP: "TOTY striker?" vote in 58 groups, Milinkovic-Savic video in the 6 video groups. GRPS saved (stats_25dec); 4 groups at 0 approved, judge 29 Dec.
 - SPON: no shop replied (Gmail, Instagram, Page inbox).
-- NOT done: no hour moved, no group left, no bulk emails, no long video, no new Instagram partners searched (3 of the 5 daily messages tried).
+- Later the same night: 2 fan DMs answered (owner: send both); collab text to guizindoeafc (Brazil, 32K) and himshotgaming (24K): 5 of 5 daily messages used. No new clips or edit entries: Prime has 8 weeks, Card vs real life 5 weeks; ~220 Flow credits kept for the TOTY release.
+- NOT done: no hour moved, no group left, no bulk emails, no long video.
 
 ## 23 Dec 2026 (START ALL: every shortcut)
 - MONITOR: the live Apps Script still had the old 17:00 slot (last saved 16 Dec), so it mailed "17:00 post MISSED" every day. Changed to 16, saved and checked after a reload: same text as MONITOR.gs now.
