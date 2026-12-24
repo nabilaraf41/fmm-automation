@@ -15,7 +15,7 @@ VOTES = {
     "CDM": ("TOTY CDM?", "Rodri, Rice or Kimmich for Team of the Year? 🛡️", [("Rodri", "CDM"), ("Rice", "CDM"), ("Kimmich", "CDM")], ("toty_mid",)),
     "CB": ("TOTY defender?", "Which centre back makes Team of the Year? 🧱", [("van Dijk", "CB"), ("Saliba", "CB"), ("Pacho", "CB")], ("toty_def",)),
     "LB": ("TOTY left back?", "The left back vote is harder than you think 😬", [("Nuno Mendes", "LB"), ("Cucurella", "LB"), ("Dimarco", "LB")], ("toty_def",)),
-    "GK": ("TOTY goalkeeper?", "Who is the best goalkeeper of the year? 🧤", [("Unai Simón", "GK"), ("Courtois", "GK"), ("Kobel", "GK")], ("toty_predict", "toty_coming")),
+    "GK": ("TOTY goalkeeper?", "Who is the best goalkeeper of the year? 🧤", [("Unai Simón", "GK"), ("Courtois", "GK"), ("Kobel", "GK")], ("toty_predict",)),
     "SNUB": ("Not nominated!", "These three are not even on the TOTY list 😳", [("Hakimi", "RB"), ("Valverde", "RB"), ("Neymar Jr", "LW")], ("toty_snub",)),
 }
 
