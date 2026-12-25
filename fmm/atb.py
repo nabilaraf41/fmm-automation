@@ -90,6 +90,7 @@ VOICE.update({
     "atb_meme": _F("meme_ea_again", "meme_2", "meme_3"),
     "prime": _F("prime_1", "prime_2", "prime_3"),  # 25 Dec: own lines for the Fri / Sat edits (TOTY lines: fmm/toty.py)
     "real": _F("real_1", "real_2"),
+    "budgetteam": _F("build_cheap", "shards_save"),  # fmm/formation.py BUDGET
     "formation": _F("top10_surprised", "podium_1"),  # countdown to number 1 (fmm/formation.py)
     "toty": _F("toty_out"),  # release day only (fmm/newplayers.py)
 })

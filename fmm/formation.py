@@ -8,7 +8,7 @@ from fmm import edits, motion, slots
 from fmm.edits import slam, txt
 from fmm.motion import BLACK, GOLD, RED, RH, RW, WHITE, background, ease_out, paste_center, shake
 
-PLAN = {"2026-12-25-1300": "H2H", "2026-12-27-1300": "VSA", "2026-12-29-1300": "MANAGER"}
+PLAN = {"2026-12-25-1300": "H2H", "2026-12-27-1300": "VSA", "2026-12-29-1300": "MANAGER", "2027-01-01-1300": "BUDGET"}
 BACK4 = [("GK", .5, .93), ("LB", .11, .70), ("CB", .37, .75), ("CB", .63, .75), ("RB", .89, .70)]
 SHAPE = {
     "4-2-3-1 WIDE": [("CDM", .33, .54), ("CDM", .67, .54), ("LM", .12, .32), ("CAM", .5, .35), ("RM", .88, .32), ("ST", .5, .11)],
@@ -38,6 +38,8 @@ MODES = {
                  ("4-4-1-1", "underrated, very stable")],
                 "Tip: keep passing distance at 1 or 2 and crossing at 1. Formations from FC Mobile Forum's tactic guide."),
 }
+BUDGETS = (15000, 30000, 60000)  # 26 Dec RADAR: cheap-team videos win ("F2P team with 30k shards" 719k)
+MODES["BUDGET"] = ("BEST TEAM FOR YOUR SHARDS", "The best full team for 15,000, 30,000 and 60,000 Star Shards 💎", [("4-3-3 ATTACK", "")] * 3, "")
 P0, P1, PX0, PX1 = 660, 1590, 40, RW - 40   # pitch box (ATB's clip is above it)
 
 
@@ -49,6 +51,39 @@ def team(shape, cards):
         c = max((c for c in cards if c["pos"] == pos and c["name"] not in used), key=lambda c: (c["ovr"], -fame.get(c["name"], 999)))
         used.add(c["name"])
         out.append((c, x, y))
+    return out
+
+
+def budget_team(shape, budget, cards, step=50):
+    """[(card, x, y)]: highest total OVR for at most `budget` shards, famous names first on equal OVR, nobody twice."""
+    spots, best = BACK4 + SHAPE[shape], {0: (0, ())}
+    for pos, _, _ in spots:
+        seen, pool = {}, []
+        for c in sorted((c for c in cards if c["pos"] == pos), key=lambda c: (-c["score"], c["shards"])):
+            seen[c["score"]] = seen.get(c["score"], 0) + 1
+            if seen[c["score"]] <= 3:  # the 3 cheapest of each level are enough
+                pool.append(c)
+        new = {}
+        for spent, (total, team_) in best.items():
+            for c in pool:
+                s = spent - (-c["shards"] // step)
+                if s * step <= budget and all(c["name"] != m["name"] for m in team_) and new.get(s, (-1,))[0] < total + c["score"]:
+                    new[s] = (total + c["score"], team_ + (c,))
+        best = new
+    return [(c, x, y) for c, (_, x, y) in zip(max(best.values(), key=lambda b: b[0])[1], spots)]
+
+
+def budget_cards():
+    from fmm import shards
+    rows = shards.forum_cards()
+    ok, stars, out = shards.prices(rows), {shards.norm(n) for n in slots.STOP_GAME_STARS}, []
+    for r in rows:
+        n, art = shards.norm(r["player_name"]), r.get("card") or {}
+        price = ok.get((n, r["ovr"], r["position"]))
+        if n and price and art.get("cardArtBackgroundUrl") and (art.get("playerImage") or r.get("player_card")):
+            out.append({"id": f"s{r['id']}", "name": r["player_name"], "ovr": r["ovr"], "pos": r["position"], "shards": price,
+                        "score": r["ovr"] * 10 + 4 * (n in stars), "img_player": art.get("playerImage") or r.get("player_card"),
+                        "img_bg": art["cardArtBackgroundUrl"]})
     return out
 
 
@@ -73,7 +108,7 @@ def sc_formation(s):
         f = background("event"); f.alpha_composite(pitch)
         txt(f, s["title"], 492, 92, WHITE)
         first = i == n - 1
-        txt(f, f"#{n - i}  {it['name']}", 590, 118, GOLD if first else (255, 90, 90), slam(u, 0) if u < .16 else 1)
+        txt(f, it.get("label") or f"#{n - i}  {it['name']}", 590, 118, GOLD if first else (255, 90, 90), slam(u, 0) if u < .16 else 1)
         for k, (im, x, y) in enumerate(teams[i]):
             v = u - .1 * (k // 4) * 3.5 if i else 9      # frame 0 already shows a full team; later ones drop in line by line
             if v > 0:
@@ -89,6 +124,17 @@ def build(mode, outdir):
     from fmm import cardstats
     cards = list(slots.confirmed_only({c["id"]: c for c in cardstats.load()}).values())
     title, hook, picks, tip = MODES[mode]
+    if mode == "BUDGET":
+        cards, items, lines = budget_cards(), [], []
+        for b in BUDGETS:
+            t = budget_team(picks[0][0], b, cards)
+            best = [c for c, _, _ in t]
+            items.append({"name": "", "label": f"{b:,} SHARDS", "team": [(edits.card(c), x, y) for c, x, y in t]})
+            lines.append(f"💎 {b:,} shards = {sum(c['ovr'] for c in best) / 11:.0f} OVR team:\n" + ", ".join(f"{c['name']} {c['ovr']}" for c in best))
+        media = motion.render_reel({"id": "slot", "outro": False, "voice": "budgetteam", "scenes": [
+            {"scene": "formation", "title": title, "items": items}]}, outdir)
+        return media, (f"{hook}\n\n" + "\n\n".join(lines) + "\n\nStar Signings prices from FC Mobile Forum.\n\n"
+                       f"How many shards do you have right now? 👇\n\n{slots.TAGS}"), best
     items, best = [], None
     for name, _ in picks[::-1]:
         t = team(name, cards)

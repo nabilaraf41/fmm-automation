@@ -19,6 +19,9 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - IG partners: goat_editv, dfx_eafc, greyfcm out of the rotation (accepted 0 of their last invites since 22 Dec; they took places from the 4 who accept). joyanta_67 in (liked our message, no written yes).
 - RADAR: "Prime ..." edits again (Messi 2.9M, Neymar 1.4M, Del Piero 966k), Top 5 skill moves 119x, F2P team with 30k shards 719k, TOTY defenders 405k.
 - GRP: "Not nominated!" vote (Hakimi / Valverde / Neymar) in 58 of 58 groups; H2H formation Reel in the 6 video groups.
+- NEW from the RADAR: "Best team for your shards" Reel (15,000 / 30,000 / 60,000), Fri 1 Jan 1 PM in place of that day's Shard Guide (fmm/formation.py BUDGET, prices from FC Mobile Forum). Judge on 3 Jan against the Shard Guide median (1,830 YT).
+- Shard prices: backup file refreshed (3,338 cards; 0 of 3,148 old prices changed in 16 days), now valid 30 days.
+- YouTube collabs: the invites on the Milinkovic-Savic and Buffon Shorts are all still pending, so no new ones until CYCLE on 28 Dec. SPON: no shop reply in Gmail.
 - NOT done: no slot moved (7 AM is weak on YouTube but had the best Instagram post), no group left.
 
 ## 25 Dec 2026 (every shortcut + TOTY + Flow)

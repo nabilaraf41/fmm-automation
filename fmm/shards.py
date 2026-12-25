@@ -14,7 +14,7 @@ import requests
 UA = {"User-Agent": "Mozilla/5.0 (compatible; FMM-watcher/1.0; +https://nabilaraf41.github.io/)"}
 BUDGET = 14000  # owner: under 14k shards = low budget
 CACHE = Path(__file__).resolve().parent.parent / "content" / "shard_prices.json"
-MAX_AGE_DAYS = 8  # owner: shard prices are fixed; the PC refreshes them every Thursday evening
+MAX_AGE_DAYS = 30  # owner: shard prices are fixed (26 Dec: 0 of 3,148 changed in 16 days); only a backup, the cloud reads them live
 
 
 def norm(s):
