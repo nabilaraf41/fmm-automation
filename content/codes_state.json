@@ -191,6 +191,12 @@
    "code": "WINTERBREAK",
    "reward": "Draft Voucher",
    "date": "24th December"
+  },
+  "UNDERTHETREE": {
+   "first_seen": "2026-12-25",
+   "code": "UNDERTHETREE",
+   "reward": "118-120 OVR Winter Wonders Pack",
+   "date": "25th December"
   }
  },
  "roundups": [
