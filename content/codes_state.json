@@ -185,6 +185,12 @@
    "code": "CHILLMATCH",
    "reward": "300 Shards",
    "date": "19th December"
+  },
+  "WINTERBREAK": {
+   "first_seen": "2026-12-25",
+   "code": "WINTERBREAK",
+   "reward": "Draft Voucher",
+   "date": "24th December"
   }
  },
  "roundups": [
@@ -242,7 +248,8 @@
   "2026-12-21",
   "2026-12-22",
   "2026-12-23",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-25"
  ],
  "rejected": {
   "RZPROBE": "Forum test entry (\"RZ probe code\"), posted by mistake 22 Nov"
