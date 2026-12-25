@@ -38,5 +38,5 @@ Owner 9 Dec: outreach text must be polite + persuasive (who we are, what they ga
 # Instagram partner queue (22 Dec 2026, active FC Mobile creators; max 5 DMs a day, follow first, skip anyone with an old chat)
 PAUSED until 9 Jan (Instagram lock on 26 Dec). Next: FC Void (handle unknown)
 Retry: none (25 Dec: nalanfire_fc and joyanta_67 messaged)
-Waiting for a yes: ggs_playz, felpz_eafc, fcmuniverse, kgamesfc, flash.eafc, legas1710, nalanfire_fc, joyanta_67, guizindoeafc (Brazil, 32K), himshotgaming (24K), hanzamafiafc (718), thexbyren (5.4K, may not have arrived)
+Waiting for a yes: ggs_playz, felpz_eafc, fcmuniverse, kgamesfc, flash.eafc, legas1710, nalanfire_fc, joyanta_67, guizindoeafc (Brazil, 32K), himshotgaming (24K), hanzamafiafc (718), thexbyren (5.4K, did NOT arrive: resend after 9 Jan)
 Cannot be messaged: fidelisfc7, redax_fcm, fc_mobile_boy, Sparrow. Already asked 11 Nov, no yes: firsthalffcmobile, mahamudfc

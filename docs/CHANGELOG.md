@@ -13,6 +13,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 
 ## 26 Dec 2026 (GRP + All + Start, 2:20 AM)
 - INSTAGRAM LOCKED @fc_fmm ("Confirm you're human"), about 2:35 AM, right after Claude followed and messaged 2 creators (hanzamafiafc, thexbyren); 5 more had gone out the night before. The API is blocked too, so nothing posts to Instagram until the owner does the check. YouTube + Facebook go on. Brake: auto comment replies on Instagram 0 (cmt.yml) until 2 Jan, no cold DMs or follows until 9 Jan, then 2 a day.
+- UNLOCKED: owner did the check, API + inbox work again at 4:03 AM; no post was due during the lock. The message to thexbyren did not arrive (no chat): do not resend before 9 Jan. The brake stays.
 - CHK: all 14 posts since 25 Dec 1 AM went out. Test builds fine: TOTY striker vote, Card vs real life, TOTY midfield concept, attacks, shard guide, legends, front three, Top 10, podium.
 - STATS: YT 2,350 (+31 in a day), IG 4,079, FB 3,742. First results: H2H formation YT 1,712 / IG 1,998 in 13 h; Prime Messi 964 / 1,478 in 10 h (VS median 720 YT); TOTY concept 1,006 / 1,444 in 4 h. Speed Dribbler Top 10 made 13,573 on IG. 7-day YT medians: stop game 2,536, formation 1,712, statrank 1,671, choose 1,029. Best hours 4 AM 2,916 and 10 AM 2,833, weakest daily slot 7 AM 975.
 - IG partners: goat_editv, dfx_eafc, greyfcm out of the rotation (accepted 0 of their last invites since 22 Dec; they took places from the 4 who accept). joyanta_67 in (liked our message, no written yes).
