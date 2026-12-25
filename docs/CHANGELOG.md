@@ -11,6 +11,15 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 26 Dec 2026 (GRP + All + Start, 2:20 AM)
+- INSTAGRAM LOCKED @fc_fmm ("Confirm you're human"), about 2:35 AM, right after Claude followed and messaged 2 creators (hanzamafiafc, thexbyren); 5 more had gone out the night before. The API is blocked too, so nothing posts to Instagram until the owner does the check. YouTube + Facebook go on. Brake: auto comment replies on Instagram 0 (cmt.yml) until 2 Jan, no cold DMs or follows until 9 Jan, then 2 a day.
+- CHK: all 14 posts since 25 Dec 1 AM went out. Test builds fine: TOTY striker vote, Card vs real life, TOTY midfield concept, attacks, shard guide, legends, front three, Top 10, podium.
+- STATS: YT 2,350 (+31 in a day), IG 4,079, FB 3,742. First results: H2H formation YT 1,712 / IG 1,998 in 13 h; Prime Messi 964 / 1,478 in 10 h (VS median 720 YT); TOTY concept 1,006 / 1,444 in 4 h. Speed Dribbler Top 10 made 13,573 on IG. 7-day YT medians: stop game 2,536, formation 1,712, statrank 1,671, choose 1,029. Best hours 4 AM 2,916 and 10 AM 2,833, weakest daily slot 7 AM 975.
+- IG partners: goat_editv, dfx_eafc, greyfcm out of the rotation (accepted 0 of their last invites since 22 Dec; they took places from the 4 who accept). joyanta_67 in (liked our message, no written yes).
+- RADAR: "Prime ..." edits again (Messi 2.9M, Neymar 1.4M, Del Piero 966k), Top 5 skill moves 119x, F2P team with 30k shards 719k, TOTY defenders 405k.
+- GRP: "Not nominated!" vote (Hakimi / Valverde / Neymar) in 58 of 58 groups; H2H formation Reel in the 6 video groups.
+- NOT done: no slot moved (7 AM is weak on YouTube but had the best Instagram post), no group left.
+
 ## 25 Dec 2026 (every shortcut + TOTY + Flow)
 - TOTY votes ready (owner: YES): `fmm/toty.py`, 9 react-to-pick photo + Reel votes. 26 Dec ST, 28 Dec RW and 4 PM "Not nominated!" (Hakimi / Valverde / Neymar), 30 Dec CB, 31 Dec CM, 2 Jan LW, 4 Jan GK and 4 PM LB, 6 Jan CDM (7 AM unless said). They take that slot's normal post and stop by themselves. Nominees checked on games.gg, unplayed.gg, fifplay. EA's vote closes 8 Jan, 11:59 PM BDT. EA has NOT announced the TOTY start date: never claim one.
 - FIX: ATB's voice was cut at 6 s; about 40 of 137 clips lost their last word(s). Now the whole line plays once (`atb.secs`, used by all three Reel builders).

@@ -65,10 +65,11 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   (owner has exams until 17 Dec: keep his part small until then).
 - **"Start"** (owner 12 Dec) = he comes every day ~7:30 PM BDT and types only this; he does not remember dates. Look up today's
   date (BDT) and do that day's jobs, no questions, each as defined here, then ONE short report (+ what tomorrow's Start does):
-  - Every day: CHK + GRP + DM (yes from a waiting partner in docs/collab_candidates.md -> collaborators.json rotate; max 5 new DMs a day). GRPS Mon + Thu; CYCLE every 3rd day (28, 31 Dec, 3 Jan ...); STATS + IG Sun; CMT runs in the cloud.
+  - Every day: CHK + GRP + DM (yes from a waiting partner in docs/collab_candidates.md -> collaborators.json rotate; NO new cold DMs or follows on Instagram until 9 Jan, then max 2 a day: Instagram locked the account on 26 Dec right after 2). GRPS Mon + Thu; CYCLE every 3rd day (28, 31 Dec, 3 Jan ...); STATS + IG Sun; CMT runs in the cloud.
   - 25 Dec evening: did the first Prime edit (Messi, 4 PM) post on all 3 platforms? Views vs a normal VS.
   - 26 Dec: first TOTY vote (7 AM, ST) + first Card vs real life (4 PM) posted? TOTY votes until 6 Jan (fmm/toty.py) replace the slot by themselves; use the same picture for GRP.
   - 26 Dec: views of the H2H formation Reel (25 Dec 1 PM) + first TOTY 27 concept (25 Dec 10 PM). Both strong after VSA (27 Dec) + Manager (29 Dec) -> more formation Reels. TOTY concepts run daily at 10 PM until 14 Jan; if EA has not released by 12 Jan, add more.
+  - Until it works again: is @fc_fmm unlocked (API answers)? If not, remind the owner first line. 2 Jan: CMT_IG_CAP in cmt.yml back to "5" if there was no new warning.
   - 29 Dec: judge the 4 groups with 0 approved posts (content/fb_groups.json stats_25dec); leave, join replacements (never FCMBD/FMBD).
   - 6 Jan: stop games again, 1 / 4 / 10 AM medians vs the dropped 10 PM one (its last post made 9,247 views): bring it back only if it wins.
   - TOTY release (EA has not announced a date; EA's vote closes 8 Jan 11:59 PM): new-player drop posts by itself with its own TOTY title, cover and voice; check it, then spend the ~220 Flow credits on TOTY clips.
