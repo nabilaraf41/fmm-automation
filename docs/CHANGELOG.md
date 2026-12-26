@@ -31,6 +31,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - First results: Card vs real life YT 1,349 / IG 1,914 in 4.5 h (4 PM median 1,442 / 1,561); TOTY striker vote 980 / 1,770 in 13.5 h (7 AM median 1,006 / 1,428); H2H formation 2,066 / 2,041 after 31 h; TOTY attack concept 1,202 / 1,526. Kvaratskhelia stop 3,027 / 2,188.
 - STATS: YT 2,380 (+30 since 2 AM), IG 4,083, FB 3,742. Speed Dribbler Top 10 is at 14,455 on IG.
 - GRP, second round of the day (owner asked): TOTY midfielder vote (Vitinha / Bellingham / Pedri) in 58 groups, Kvaratskhelia stop game in the 6 video groups. Next round 27 Dec evening.
+- IG partners, posts since 25 Dec 7 AM: eafc_jacobek08 18 of 18, __elite.fcm__ 11 of 18, elite_fc.02 2 of 15, theeliteelastico 0 of 16, joyanta_67 0 of 8 (invited since today, never said yes). Nobody dropped yet: judge again Sun 27 Dec with STATS + IG.
 - NOT done: no new Instagram follows or messages (pause until 9 Jan); no slot or format changed, the new formats have one post each.
 
 ## 25 Dec 2026 (every shortcut + TOTY + Flow)
