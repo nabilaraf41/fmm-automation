@@ -197,6 +197,12 @@
    "code": "UNDERTHETREE",
    "reward": "118-120 OVR Winter Wonders Pack",
    "date": "25th December"
+  },
+  "FOOTBALLDAY": {
+   "first_seen": "2026-12-26",
+   "code": "FOOTBALLDAY",
+   "reward": "300 Star Shards",
+   "date": "26th December"
   }
  },
  "roundups": [
