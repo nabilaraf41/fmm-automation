@@ -25,6 +25,14 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - TOTY concepts: right wing (29 Dec) and France (7 Jan) swapped: Monday's right-wing vote has the same three names.
 - NOT done: no slot moved (7 AM is weak on YouTube but had the best Instagram post), no group left.
 
+## 26 Dec 2026, evening (GRP + All, 8:40 PM)
+- CHK: every post since 4 AM is on all its platforms, no night posts or fallbacks; new code FOOTBALLDAY posted 7:05 PM. All post types and the plan to 31 Dec build.
+- FIXED on the PC only: a git merge had broken content/card_stats.json (the cloud copy was fine). Cause: weekplan / dry builds change content files; restore them BEFORE pulling.
+- First results: Card vs real life YT 1,349 / IG 1,914 in 4.5 h (4 PM median 1,442 / 1,561); TOTY striker vote 980 / 1,770 in 13.5 h (7 AM median 1,006 / 1,428); H2H formation 2,066 / 2,041 after 31 h; TOTY attack concept 1,202 / 1,526. Kvaratskhelia stop 3,027 / 2,188.
+- STATS: YT 2,380 (+30 since 2 AM), IG 4,083, FB 3,742. Speed Dribbler Top 10 is at 14,455 on IG.
+- GRP, second round of the day (owner asked): TOTY midfielder vote (Vitinha / Bellingham / Pedri) in 58 groups, Kvaratskhelia stop game in the 6 video groups. Next round 27 Dec evening.
+- NOT done: no new Instagram follows or messages (pause until 9 Jan); no slot or format changed, the new formats have one post each.
+
 ## 25 Dec 2026 (every shortcut + TOTY + Flow)
 - TOTY votes ready (owner: YES): `fmm/toty.py`, 9 react-to-pick photo + Reel votes. 26 Dec ST, 28 Dec RW and 4 PM "Not nominated!" (Hakimi / Valverde / Neymar), 30 Dec CB, 31 Dec CM, 2 Jan LW, 4 Jan GK and 4 PM LB, 6 Jan CDM (7 AM unless said). They take that slot's normal post and stop by themselves. Nominees checked on games.gg, unplayed.gg, fifplay. EA's vote closes 8 Jan, 11:59 PM BDT. EA has NOT announced the TOTY start date: never claim one.
 - FIX: ATB's voice was cut at 6 s; about 40 of 137 clips lost their last word(s). Now the whole line plays once (`atb.secs`, used by all three Reel builders).
