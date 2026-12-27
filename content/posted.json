@@ -6725,5 +6725,20 @@
   "stop": "famous",
   "stop_id": "f30924048",
   "stop_name": "124 Pelé"
+ },
+ {
+  "at": "2026-12-28 04:06:41",
+  "kind": "reel",
+  "file": "/home/runner/work/fmm-automation/fmm-automation/output/ytextra/slot.mp4",
+  "type": "stopgame",
+  "stop": "famous",
+  "stop_id": "f30924050",
+  "stop_name": "124 Zico",
+  "skip": [
+   "facebook"
+  ],
+  "caption": "Can you stop on Zico 124? 🤔\n\nPause on him and comment how many tries it took 👇\n\n📩 Comment CODES and I'll DM you every working FC Mobile code\n\n#FCMobile #FCMobile27 #FIFAMobile #EAFC27 #FMM",
+  "instagram": "18514918525098033",
+  "youtube": "5OxwGbijVuQ"
  }
 ]
