@@ -203,6 +203,12 @@
    "code": "FOOTBALLDAY",
    "reward": "300 Star Shards",
    "date": "26th December"
+  },
+  "RECHECK27": {
+   "first_seen": "2026-12-27",
+   "code": "RECHECK27",
+   "reward": "x",
+   "date": "2026-12-27 10:58:52"
   }
  },
  "roundups": [
