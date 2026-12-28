@@ -133,6 +133,10 @@ if __name__ == "__main__":
         v = None  # owner 22 Dec: long videos dropped (~48 views); back on: inbox.post_long()
         if v:
             print("long video uploaded:", v)
+        from fmm import ready
+        v = ready.post_long(now)  # owner 28 Dec: finished pack videos made on the PC, on their date
+        if v:
+            print("ready long video uploaded:", v)
         v = inbox.post_full()
         if v:
             print("full video uploaded:", v)

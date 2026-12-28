@@ -11,6 +11,14 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 28 Dec 2026, 10:15 PM (stats, pack videos scheduled)
+- Owner asked for CR7's face as the permanent host: NOT done (a fake of a real person; YouTube / Meta remove celebrity fakes, risk for monetization). CR7 stays in cards, stats and Prime edits.
+- Pack videos scheduled (owner: add both in a good slot): long Tue 29 Dec 8 PM (YT + FB), Short Tue 29 Dec 10 PM (all three), so the Short's description links the long one. New fmm/ready.py: finished PC videos sit on the GitHub release "ready-videos", REELS take a dated slot, LONGS post from their hour. Missing file -> the slot's normal post.
+- TOTY France concept moved from 29 Dec 10 PM to 15 Jan 10 PM. "DAY n/365" pill removed from pack videos (covered ATB's head). Short descriptions say "Full video:" now.
+- STATS, medians YT / IG views, posts older than 24 h: since 23 Dec 10 AM 4,618 / 2,443, 4 AM 3,466 / 2,471, 1 AM 2,763 (YT only), 1 PM 1,837 / 2,238, 7 AM 1,075 / 2,146, 4 PM 1,542 / 1,610, 10 PM 1,446 / 1,574, 8 PM 1,001 / 1,656 (Thursday only). Formats since 19 Dec: weakest legends (492 / 1,861).
+- No slot dropped: 10 PM is last of the daily ones, but only 4 to 6 percent behind 4 PM and 7 AM on 7 posts. It is the slot the pack Shorts take. Judge again with 3 pack Shorts.
+- Draft C recording: NOT in the FMM CLIPS folder and not in this Drive account (checked 10 PM).
+
 ## 28 Dec 2026, night (pack videos, 10 PM)
 - Coursera Plus: cancelled by email confirmation 9:29 PM, nothing will be charged.
 - Owner rule: Google Flow only with the saved ATB character (the 25 Dec face-photo pictures did not match him).

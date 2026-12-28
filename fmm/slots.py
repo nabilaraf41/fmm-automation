@@ -480,6 +480,12 @@ def build(slot):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    from fmm import ready
+    if got := ready.REELS.get(f"{dt.date.today().isoformat()}-{slot_now()}"):  # owner 28 Dec: finished pack Shorts take this slot
+        try:
+            return finish(slot, "reel", got[1], ready.fetch(got[0], OUT, "slot"), got[2], [], state)
+        except Exception as ex:  # never an empty slot
+            print("ready video failed, normal post instead:", str(ex)[:150])
     if ctype in ("prime", "real", "formation"):
         try:
             from fmm import edits, formation

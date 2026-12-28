@@ -53,4 +53,4 @@
 - [Fan team rating idea](fmm-fan-team-rating.md) — 17 Dec: rate fans' squads sent to IG; collect DMs first
 - [Daily change log](fmm-changelog.md) — write each day's changes to docs/CHANGELOG.md, push
 - [27 tags, formations, TOTY 27](fmm-27-formation-toty.md) — 25 Dec: 27 tags always; formation Reels always work; daily TOTY concept until release
-- [ATB character only](fmm-atb-character-only.md) — 28 Dec: Flow always with the saved ATB character, never loose face photos
+- [ATB character only](fmm-atb-character-only.md) — 28 Dec: Flow always with the saved ATB character, never loose face photos; no CR7 face as host

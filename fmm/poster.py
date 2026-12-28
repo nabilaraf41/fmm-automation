@@ -326,7 +326,7 @@ def ig_reel(path, caption, share_to_feed=True, trial=False):
 # ---------- high level ----------
 # owner rule (10 Nov 2026): every post carries "DAY N/365 · <series>" (N = days that format has been posted)
 SERIES = {"xi": "BEST CHEAP XI", "review_reel": "CARD REVIEW", "review_post": "CARD REVIEW", "statrank": "TOP 10 BY STAT",
-          "rank10": "TOP 10", "choose": "CHOOSE 1", "pack": "PACK OPENING", "versus": "1V1 STATS", "pick3": "PICK ONE",
+          "rank10": "TOP 10", "choose": "CHOOSE 1", "versus": "1V1 STATS", "pick3": "PICK ONE",
           "goat": "GOAT DEBATE", "atb_meme": "ATB MEME", "leak": "LEAKS", "guess": "GUESS THE PLAYER",
           "rate": "RATE IT", "gem": "HIDDEN GEM", "worth": "IS IT WORTH IT", "meme": "EA LOGIC", "clip": "MY GOALS",
           "long": "H2H FULL MATCH", "codes": "REDEEM CODES"}

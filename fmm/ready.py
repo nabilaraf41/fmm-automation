@@ -1,0 +1,80 @@
+"""Finished videos made on the PC and posted by the cloud on a fixed date (pack / draft videos, owner 28 Dec).
+Files live on the GitHub release "ready-videos" (not in git: 30-90 MB each). Reel = takes that dated slot (slots.build);
+long = YouTube + Facebook from its hour on (run_cloud). A missing file never leaves a slot empty: the normal post runs."""
+import datetime as dt
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+URL = "https://github.com/nabilaraf41/fmm-automation/releases/download/ready-videos/"
+TAGS = "#FCMobile #FCMobile27 #FIFAMobile #PackOpening #FMM"
+REELS = {"2026-12-29-2200": ("draft_d_short", "pack", f"""110 DRAFTS and still NO HYYPIÄ 😭
+
+2x Baines 123, 4x De Gea 122... and the one card I wanted never came 💔
+What was your best pull from Winter Wonders? 👇
+
+{TAGS}""")}
+LONGS = {"2026-12-29-2000": ("draft_d_long", f"""I Opened 110 Winter Wonders Drafts for 124 HYYPIÄ 😱 | FC Mobile 27
+
+110 drafts from Winter Wonders Draft D in FC Mobile 27, all in one go. 2x Baines 123, 4x De Gea 122... and Hyypiä?
+Would you spend your drafts here or wait for TOTY? Tell me below 👇
+
+0:00 I need Hyypiä
+0:21 Baines 123
+0:41 First De Gea 122
+1:16 Two big ones in one pack
+1:35 The last 10 drafts
+
+{TAGS}""", ["fc mobile pack opening", "winter wonders fc mobile", "hyypia fc mobile", "baines 123", "de gea 122",
+            "100 drafts fc mobile", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
+
+
+def fetch(name, folder, to):
+    """<name>.mp4 + <name>_cover.jpg from the release -> folder/<to>.mp4 + folder/<to>_cover.jpg"""
+    import requests
+    folder.mkdir(parents=True, exist_ok=True)
+    for a, b in ((f"{name}.mp4", f"{to}.mp4"), (f"{name}_cover.jpg", f"{to}_cover.jpg")):
+        r = requests.get(URL + a, timeout=300)
+        r.raise_for_status()
+        if len(r.content) != int(r.headers.get("Content-Length", len(r.content))) or len(r.content) < 10_000:
+            raise RuntimeError(f"{a}: broken download")
+        (folder / b).write_bytes(r.content)
+    return folder / f"{to}.mp4"
+
+
+def long_due(now, log):
+    """(name, caption, tags) of a long video whose time came in the last 24 h and that isn't in the log yet."""
+    for key, (name, cap, tags) in LONGS.items():
+        t = dt.datetime.strptime(key, "%Y-%m-%d-%H%M")
+        if t <= now.replace(tzinfo=None) < t + dt.timedelta(hours=24) and not any(Path(e.get("file", "")).stem == name for e in log):
+            return name, cap, tags
+    return None
+
+
+def post_long(now):
+    from fmm import poster, youtube
+    due = long_due(now, json.loads(poster.LOG.read_text(encoding="utf-8")))
+    if not due:
+        return None
+    name, cap, tags = due
+    f = fetch(name, ROOT / "output" / "ready", name)
+    vid = youtube.upload(f, cap, short=False, tags=tags)[0]
+    fb = None
+    try:
+        fb = poster.fb_video(f, cap)
+        poster.fb_thumbnail(fb, f.with_name(name + "_cover.jpg"))
+    except Exception as ex:
+        print("facebook long video skipped:", str(ex)[:150])
+    poster.log({"kind": "long", "file": str(f), "type": "long", "caption": cap[:300], "youtube": vid, "facebook": fb})
+    try:
+        youtube.add_to_playlist(vid, "pack")
+    except Exception as ex:
+        print("playlist skipped:", str(ex)[:100])
+    return vid
+
+
+if __name__ == "__main__":
+    at = lambda h, d=29: dt.datetime(2026, 12, d, h, 5)
+    assert long_due(at(20), []) and not long_due(at(19), []) and long_due(at(1, 30), []) and not long_due(at(21, 30), [])
+    assert not long_due(at(21), [{"file": "/x/output/ready/draft_d_long.mp4"}])
+    print("ready: ok")
