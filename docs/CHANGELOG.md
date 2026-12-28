@@ -13,7 +13,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 
 ## 28 Dec 2026, 11:15 PM (CMT + fake code found)
 - CMT by hand: YouTube 7 answered, Facebook 0 waiting. Instagram has about 79 unanswered, NOT sent: the pause after the 26 Dec lock runs until 2 Jan.
-- RECHECK27 (posted 27 Dec, 5 PM on IG, FB, YT) was the source site's own test entry (reward "x"), never worked, now gone from the site. Codes without a real reward text are no longer posted (fmm/codes.py). Taking the posts down is the owner's decision.
+- RECHECK27 (posted 27 Dec, 5 PM on IG, FB, YT) was the source site's own test entry (reward "x"), never worked, now gone from the site. Codes without a real reward text are no longer posted (fmm/codes.py). YouTube video 0jOkoPExd4k set to private (owner: yes, hide it); Instagram + Facebook posts are the owner's to archive.
 - Replies on code posts now fit (not working / how to redeem / it worked) instead of "Solid pick" (fmm/cmt.py).
 
 ## 28 Dec 2026, 11 PM (3 more pack Shorts + 1 long built and scheduled; song removed)
