@@ -1,7 +1,7 @@
 // GRP helper for the browser pane on facebook.com (acts only as the FMM Page). Facebook wipes localStorage, so use sessionStorage (same tab):
 // sessionStorage.fmm = JSON {done:[group names already posted today], photo:url, video:url, caps:[..], vcaps:[..], g:<this file>}
 // On each group page: const S=JSON.parse(sessionStorage.fmm);window.R=null;new Function('S','a','return (async()=>{'+S.g+'})()')(S,{kind:'photo'|'video',cap}).then(x=>window.R=x,e=>window.R='ERR '+e)
-// then read window.R. Photo = host + 9 groups; list can load for 30 s. Good hosts: eafc24, fcmobilevn, 1573453493082183, 1690727485089667.
+// then read window.R. The pane must be on this tab: take 2 tiny screenshots ~15 s after start, or the group list never draws (28 Dec). Photo = host + 9 groups; list can load for 30 s. Good hosts: eafc24, fcmobilevn, 1573453493082183, 1690727485089667.
 const w=ms=>new Promise(r=>setTimeout(r,ms)),lab=x=>(x.getAttribute('aria-label')||x.innerText||'').trim();
 const dlg=()=>[...document.querySelectorAll('[role=dialog]')].find(x=>x.innerText.startsWith('Create post'));
 const host=()=>document.title.replace(/\(\d+\+?\) /,'').split('|')[0].trim();
@@ -30,8 +30,8 @@ if(!v){
     c.click();await w(300);if(c.checked)got.push(n)}
   [...document.querySelectorAll('[role=button],[aria-label]')].filter(x=>lab(x)=='Done'&&x.offsetParent).pop().click();await w(1500);
 }
+if(!v){S.done.push(host(),...got);sessionStorage.fmm=JSON.stringify(S)}  // before Post: 'STILL OPEN' posts too (28 Dec: 9 groups got it twice)
 [...dlg().querySelectorAll('[role=button]')].find(x=>lab(x)=='Post').click();
 let open=1;for(let q=0;q<40&&open;q++){await w(1000);open=dlg()}
 if(open)return 'STILL OPEN '+host();
-if(!v){S.done.push(host(),...got);sessionStorage.fmm=JSON.stringify(S)}
 return 'posted '+total+' | '+host()+' + '+JSON.stringify(got);

@@ -467,11 +467,6 @@
       "family": "nouns"
     },
     {
-      "find": "arsenal",
-      "replace": "set",
-      "family": "nouns"
-    },
-    {
       "find": "north star",
       "replace": "goal",
       "family": "nouns"

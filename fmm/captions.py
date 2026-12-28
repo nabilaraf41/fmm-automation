@@ -43,3 +43,4 @@ if __name__ == "__main__":
     print(s)
     assert "#FCMobile27" in s and "#EAFC27" in s and tag27(s) == s and tag27("FC Mobile 26 #fc26") == "FC Mobile 27 #fc27", s
     assert not s[0] in "🔥" and s.count("#") <= 5 and "—" not in s and "#FMM" in s
+    assert "ARSENAL 2004" in polish("ARSENAL 2004 vs MAN UNITED 2008: who wins?")  # 28 Dec: "arsenal" was cleaned to "set"
