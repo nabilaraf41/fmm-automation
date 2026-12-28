@@ -5,11 +5,22 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 
 ## Switched OFF (don't suggest these again without new numbers)
 - ATB meme (9 Dec: ~430 views, 0 follows) · teaser (9 Dec: 92 views) · old cards battles (11 Dec: median 760)
-- Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; manual "pack" still works)
+- Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; owner brings packs back 28 Dec with NEW recordings)
 - Stop-game / winner reposts (11 Dec: repeats killed views) · 10 AM + 3 PM extra stop games (12 Dec, too many posts)
 - Daily green screen (12 Dec; Thursday reveal only)
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
+
+## 28 Dec 2026 (pack opening study + GRP + Start + All, 8 PM)
+- Owner: pack-opening videos come back (they were off since 11 Dec, median ~1,250 YT with repeated clips). His first recording is in Drive: "100x Drafts Pack Opening | Winter Wonders Draft D" (1:47, landscape, no face, 11 x 10 = 110 drafts: 2 Baines 123, 4 De Gea 122, no Hyypia 124). Nothing built or posted yet: waiting for his OK on the format. The event ended "in 6 days" when he recorded it.
+- Study: 298 videos collected, 60 studied (cover + 3 frames + numbers), 4 opened in the player. Findings in docs/CREATOR_PLAYBOOK.md. Long version not recommended: long pack videos get 0.21 views per subscriber, Shorts 3.07.
+- FIXED: Sunday's 4 PM post said "SET 2004 vs MAN UNITED 2008": the caption cleaner changed "arsenal" to "set" (fmm/vendor/slop.json). Entry removed, self-test added, all 454 player / team names checked. The old post is still wrong online (not edited).
+- FIXED: GRP helper records the groups BEFORE it presses Post. Today "STILL OPEN" had posted anyway, so 9 groups got the vote twice (two captions; not deleted). The pane must show the Facebook tab and needs small screenshots, or the group list never loads.
+- GRP: TOTY right wing vote (Yamal / Raphinha / Messi) in 55 groups, Rodri stop game in the 6 video groups. No GRP / Start on 27 Dec.
+- GRPS: fb_groups.json stats 2026-12-28. fcmobilevn declined 7 of 7 and Nepal (645870458909218) 4 of 5; 1165940324425169 nothing. "FC mobile 2025" is fine now (4). Leave + replace on 29 Dec.
+- IG partners: theeliteelastico (0 of 32 since 25 Dec) and joyanta_67 (0 of 24) out of the rotation. Left: eafc_jacobek08, __elite.fcm__, elite_fc.02 (kept by the owner, 2 of 30). No new ones before 9 Jan.
+- CYCLE: all 7 invites on the Milinkovic-Savic Short (9,369 views) still pending. New: NALAN FC, FARDIN FC, Devansh on the Kvaratskhelia and Musiala Shorts (6 invites). No emails sent, partner sheet not updated. No partner or shop reply in Gmail.
+- STATS: YT 2,430 (+50 since 26 Dec), 2,016,821 views; IG 4,130 (+47); FB 3,743. 7-day YT medians: stop game 3,222, 1 AM stop 2,759, formation 2,301, Top 10 1,769, shard guide 1,669, TOTY / choose 1,050. VSA formation: 2,190 YT.
 
 ## 26 Dec 2026 (GRP + All + Start, 2:20 AM)
 - INSTAGRAM LOCKED @fc_fmm ("Confirm you're human"), about 2:35 AM, right after Claude followed and messaged 2 creators (hanzamafiafc, thexbyren); 5 more had gone out the night before. The API is blocked too, so nothing posts to Instagram until the owner does the check. YouTube + Facebook go on. Brake: auto comment replies on Instagram 0 (cmt.yml) until 2 Jan, no cold DMs or follows until 9 Jan, then 2 a day.

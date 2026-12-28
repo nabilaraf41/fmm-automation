@@ -267,3 +267,18 @@ never auto-cut full matches. Meanwhile the free slots run the card formats (Top 
 - After 2 h, reply only to comments that can start a thread (questions, debates), skip "nice".
 - Judge by average watch time, not views: under 3 s = weak hook, 6 s+ = winner (repost / Story share then).
 - Never delete flops: keep them as data for the growth report.
+
+## Pack opening study (28 Dec 2026: 298 videos collected, 60 studied through cover + 3 frames + numbers, 4 opened in the player)
+Sample = search sorted by views, so it shows what winners look like, not an average result. Reach = public views only.
+- **Shorts, not long videos.** Pack Shorts: median 998K views, 3.07 views per subscriber. Long (16 min): 403K, 0.21. RkReddy's own "100 packs" long videos: median 291K (0.10 per sub); his pack Shorts 1.02M.
+- **Small channels can win:** ART FC (44.5K subs) 1.02M, FlicK X GaMinG (7.5K) 975K, JIMBO FC (10K) 878K, Clutch 007 (1K) 289K.
+- **Length:** 61-100 s median 1.51M (18 Shorts, 15 of them RIMUTIK), 0-15 s 1.12M, 16-30 s 1.02M, 31-60 s 945K, over 100 s only 18K. Never over 100 s.
+- **Most-replayed graph:** Shorts drop to about half within 1-2 s. Long videos: the peaks are the start and the big pull (e.g. RkReddy 100+ Ballon d'Or: 3:25).
+- **First frame = a number:** the draft counter circled in red (FC: 98,000 / 1,722), "I HAD 50 DRAFTS" (RIMUTIK), $500 in the first second (RkReddy).
+- **A goal, then a count:** "I had 50 drafts and needed R9", counter 10/49, 30/49, 49/49. RkReddy: 3 objectives by 0:30.
+- **Suspense order:** flag -> position -> club -> card. Cut menus and loading, never the walkout.
+- **Face is optional:** RIMUTIK (218K subs, 1.5-4M a Short) shows no face: voice + word-by-word captions + square crop of the landscape recording. RkReddy / Vishy: face on top, pack below.
+- **Titles:** number + event + feeling: "I spent 100 BLACK FRIDAY DRAFTS", "50 Draft Pack Opening Gone Wrong". Player name in the title: median 1.77M (9 Shorts).
+- **Caption / tags:** 25 of 32 Shorts have an EMPTY description, half of the 60 have no tags, 3 hashtags is the median: #fcmobile (31 of 32), #fifamobile, #packopening. Tags do not make the views.
+- **Ours before (31 Oct - 6 Dec):** 16 pack Reels, median ~1,250 on YouTube, best 4,823; fell as the clips repeated.
+- **Rule for the new ones:** new recording every time, counter always on screen, best pull teased in the first second and shown last, 25-60 s, no repeat of a recording.
