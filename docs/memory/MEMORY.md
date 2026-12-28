@@ -32,7 +32,7 @@
 - [Monitor alerts](fmm-monitor.md) — Apps Script + Gemini emails owner when a post fails; keep SLOTS/EXTRAS in sync
 - [Flow recipe](fmm-flow-recipe.md) — Omni 1.1 720p 12 credits, real-photo portrait, one-shot prompt; 38 clips waiting to be wired
 - [FB app is Live](fmm-fb-dev-mode.md) — posts via FMM Publisher (Live); dev-mode theory ruled out 16 Dec
-- [Keep long videos](fmm-keep-long-videos.md) — owner keeps daily long YT uploads; never suggest cutting
+- [Long videos dropped](fmm-keep-long-videos.md) — 22 Dec: owner dropped daily long uploads (~48 views); re-enable only if he asks
 - [Never the boss's Gmail](fmm-no-boss-gmail.md) — shawonrealtor Gmail is the boss's; never use it for FMM
 - [Browser logins](fmm-browser-logins.md) — stay logged in to IG/YT Studio/ligadobd Gmail in built-in browser; never log out
 - [Money goal](fmm-money-goal.md) — YPP in 60 days + $100 FB; real numbers 267k/10M qualified, honest plan
@@ -52,3 +52,5 @@
 - [4M views goal](fmm-4m-goal.md) — 17 Dec: 4M views in 30 days mandatory; track in STATS
 - [Fan team rating idea](fmm-fan-team-rating.md) — 17 Dec: rate fans' squads sent to IG; collect DMs first
 - [Daily change log](fmm-changelog.md) — write each day's changes to docs/CHANGELOG.md, push
+- [27 tags, formations, TOTY 27](fmm-27-formation-toty.md) — 25 Dec: 27 tags always; formation Reels always work; daily TOTY concept until release
+- [ATB character only](fmm-atb-character-only.md) — 28 Dec: Flow always with the saved ATB character, never loose face photos

@@ -11,6 +11,13 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 28 Dec 2026, night (pack videos, 10 PM)
+- Coursera Plus: cancelled by email confirmation 9:29 PM, nothing will be charged.
+- Owner rule: Google Flow only with the saved ATB character (the 25 Dec face-photo pictures did not match him).
+- Flow: 7 ATB pack clips (goal line + 6 reactions) with the character, 70 credits; about 82 left until 9 Jan (keep for TOTY).
+- BUILT, NOT POSTED (waiting for the owner's OK): draft_short.mp4 (38 s, 9:16) and draft_long.mp4 (1:46, 16:9) from his 110-draft recording, ATB reacting, drafts counter, best-pull tracker, 2 thumbnails. Code: fmm/packvideo.py, fmm/packthumb.py; captions: docs/PACK_CAPTIONS.md. Files are in output/pack100 (PC only).
+- Owner wants long AND Short, although the study advised against long pack videos: judge the long one after 7 days against ~48 views (old long median).
+
 ## 28 Dec 2026 (pack opening study + GRP + Start + All, 8 PM)
 - Owner: pack-opening videos come back (they were off since 11 Dec, median ~1,250 YT with repeated clips). His first recording is in Drive: "100x Drafts Pack Opening | Winter Wonders Draft D" (1:47, landscape, no face, 11 x 10 = 110 drafts: 2 Baines 123, 4 De Gea 122, no Hyypia 124). Nothing built or posted yet: waiting for his OK on the format. The event ended "in 6 days" when he recorded it.
 - Study: 298 videos collected, 60 studied (cover + 3 frames + numbers), 4 opened in the player. Findings in docs/CREATOR_PLAYBOOK.md. Long version not recommended: long pack videos get 0.21 views per subscriber, Shorts 3.07.
