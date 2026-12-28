@@ -1,8 +1,9 @@
 """Pack video thumbnails (28 Dec study): ATB's shocked face half the picture, the wanted card crossed out, one number, 2-3 words.
-python -m fmm.packthumb -> output/pack100/draft_long_cover.jpg (16:9) + draft_short_cover.jpg (9:16)"""
+python -m fmm.packthumb d|c|s|a -> OUT/draft_long_cover.jpg (16:9) + draft_short_cover.jpg (9:16)"""
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from fmm.brand import load_card
-from fmm.packvideo import OUT, CARD, ROOT
+import sys
+from fmm.brand import font, load_card
+from fmm.packrec import REC, ROOT
 from fmm.thumb import big_text
 
 FACE = ROOT / "assets" / "atb" / "thumb_shocked2.png"
@@ -31,11 +32,15 @@ def bg(w, h):
     return im
 
 
-def card(k, h, lock=False, rot=0):
+def card(k, h, lock="", rot=0):
     c = load_card(CARD[k]); c = c.resize((int(c.width * h / c.height), h), Image.LANCZOS)
     if lock:
         a = c.getchannel("A"); c = ImageEnhance.Brightness(c.convert("L").convert("RGBA")).enhance(.6); c.putalpha(a)
         d = ImageDraw.Draw(c)
+        if lock == "?":
+            dark = ImageEnhance.Brightness(c).enhance(.18); dark.putalpha(a)
+            ImageDraw.Draw(dark).text((c.width / 2, h / 2), "?", font=font("Anton-Regular.ttf", int(h * .62)), fill=Y, anchor="mm", stroke_width=h // 40, stroke_fill=(0, 0, 0))
+            return dark
         d.line((c.width * .16, h * .2, c.width * .84, h * .82), fill=R + (255,), width=h // 17)
         d.line((c.width * .84, h * .2, c.width * .16, h * .82), fill=R + (255,), width=h // 17)
     else:
@@ -50,25 +55,34 @@ def face(w):
     return f
 
 
+def place(img, h, cx, y, blur):
+    """One card behind the face, or three in a fan."""
+    n = len(KEYS)
+    for i in ([0, 2, 1] if n == 3 else [0]):
+        c = card(KEYS[i], int(h * (.8 if n == 3 and i != 1 else 1)), LOCK, (1 - i) * 9 if n == 3 else 0)
+        glow(img, c, int(cx + (i - 1) * h * .5 if n == 3 else cx) - c.width // 2, y + (int(h * .12) if n == 3 and i != 1 else 0), R if LOCK == "x" else Y, blur, 2.2)
+
+
 def wide():
     w, h = 1280, 720; img = bg(w, h)
-    c = card("H", 520, lock=True); glow(img, c, 945 - c.width // 2, 170, R, 34, 2.2)
+    place(img, 520, 945, 170, 34)
     f = face(760); glow(img, f, -70, h - f.height + 60, W_, 9, 2.5)
-    t = big_text("110 DRAFTS", 190, Y, stroke=16, max_w=600); img.alpha_composite(t, (w - t.width - 4, -4))
-    t = big_text("NO HYYPIÄ?!", 120, W_, stroke=14, max_w=620); img.alpha_composite(t, (640, h - t.height - 0))
+    t = big_text(T1, 190, Y, stroke=16, max_w=600); img.alpha_composite(t, (w - t.width - 4, -4))
+    t = big_text(T2, 120, W_, stroke=14, max_w=620); img.alpha_composite(t, (640, h - t.height - 0))
     return img
 
 
 def tall():
     w, h = 1080, 1920; img = bg(w, h)
-    c = card("H", 760, lock=True); glow(img, c, w // 2 - c.width // 2, 590, R, 44, 2.2)
+    place(img, 640 if len(KEYS) == 3 else 760, w // 2, 610, 44)
     f = face(1060); glow(img, f, 10, 1190, W_, 12, 2.5)
-    t = big_text("110 DRAFTS", 260, Y, stroke=20, max_w=980); img.alpha_composite(t, ((w - t.width) // 2, 235))
-    t = big_text("NO HYYPIÄ?!", 170, W_, stroke=16, max_w=860); img.alpha_composite(t, ((w - t.width) // 2, 460))
+    t = big_text(T1, 260, Y, stroke=20, max_w=980); img.alpha_composite(t, ((w - t.width) // 2, 235))
+    t = big_text(T2, 170, W_, stroke=16, max_w=860); img.alpha_composite(t, ((w - t.width) // 2, 460))
     return img
 
 
 if __name__ == "__main__":
+    rec = REC[sys.argv[1]]; OUT, CARD = rec["OUT"], rec["CARD"]; T1, T2, KEYS, LOCK = rec["COVER"]
     a, b = wide(), tall()
     a.convert("RGB").save(OUT / "draft_long_cover.jpg", quality=93); b.convert("RGB").save(OUT / "draft_short_cover.jpg", quality=93)
     s = Image.new("RGB", (1280 + 405, 720 + 100)); s.paste(a.convert("RGB"), (0, 0)); s.paste(b.convert("RGB").resize((405, 720)), (1280, 0))

@@ -27,3 +27,6 @@ Would you spend your drafts here or wait for TOTY? Tell me below 👇
 
 #FCMobile #FCMobile27 #FIFAMobile #PackOpening #FMM
 Tags: fc mobile pack opening, winter wonders fc mobile, winter wonders draft, hyypia fc mobile, baines 123, de gea 122, 100 drafts fc mobile, fc mobile 27, buka pack fc mobile, abrindo packs fc mobile, abriendo sobres fc mobile
+
+## All scheduled pack videos
+The live captions, titles and tags are in fmm/ready.py (REELS, LONGS). Edit them there.

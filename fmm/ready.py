@@ -13,6 +13,24 @@ REELS = {"2026-12-29-2200": ("draft_d_short", "pack", f"""110 DRAFTS and still N
 2x Baines 123, 4x De Gea 122... and the one card I wanted never came 💔
 What was your best pull from Winter Wonders? 👇
 
+{TAGS}"""),
+         "2026-12-30-2200": ("draft_c_short", "pack", f"""130 DRAFTS and THIS came in the LAST pack 😱
+
+100 drafts for Shearer, then 30 more. James Rodríguez twice... and one last pack 👀
+How many drafts did your best pull take? 👇
+
+{TAGS}"""),
+         "2026-12-31-2200": ("draft_a_short", "pack", f"""Vitinha, Debast or Wood: who would you take? 🤔
+
+39 Winter Sale drafts, pick 1 of 3 every time. The last one gave me three 122s 👀
+Tell me your pick and why 👇
+
+{TAGS}"""),
+         "2027-01-02-2200": ("draft_s_short", "pack", f"""I almost gave up after 60 drafts... then THIS 😱
+
+70 Stellar Capricorn drafts for Vidić 124, and one pack changed everything 👀
+Is Capricorn worth your drafts? 👇
+
 {TAGS}""")}
 LONGS = {"2026-12-29-2000": ("draft_d_long", f"""I Opened 110 Winter Wonders Drafts for 124 HYYPIÄ 😱 | FC Mobile 27
 
@@ -26,6 +44,19 @@ Would you spend your drafts here or wait for TOTY? Tell me below 👇
 1:35 The last 10 drafts
 
 {TAGS}""", ["fc mobile pack opening", "winter wonders fc mobile", "hyypia fc mobile", "baines 123", "de gea 122",
+            "100 drafts fc mobile", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
+         "2026-12-30-2000": ("draft_c_long", f"""130 Drafts for SHEARER 123... The LAST Pack 😱 | FC Mobile 27
+
+130 drafts from Winter Wonders Draft C in FC Mobile 27, all in one go. James Rodríguez 122 twice, and one last pack nobody expected.
+Would you open 30 more after 100 drafts? Tell me below 👇
+
+0:00 I have 100 drafts
+0:28 30 drafts, nothing
+0:57 James Rodríguez 122
+1:36 James again?
+1:51 The last 10 drafts
+
+{TAGS}""", ["fc mobile pack opening", "winter wonders fc mobile", "shearer fc mobile", "james rodriguez fc mobile", "shearer 123",
             "100 drafts fc mobile", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
 
 
@@ -75,6 +106,6 @@ def post_long(now):
 
 if __name__ == "__main__":
     at = lambda h, d=29: dt.datetime(2026, 12, d, h, 5)
-    assert long_due(at(20), []) and not long_due(at(19), []) and long_due(at(1, 30), []) and not long_due(at(21, 30), [])
+    assert long_due(at(20), []) and not long_due(at(19), []) and long_due(at(1, 30), []) and long_due(at(21, 30), [])[0] == "draft_c_long"
     assert not long_due(at(21), [{"file": "/x/output/ready/draft_d_long.mp4"}])
     print("ready: ok")

@@ -9,10 +9,11 @@ PLAN = {"2026-12-26-0700": "ST", "2026-12-28-0700": "RW", "2026-12-28-1600": "SN
         "2027-01-06-0700": "CDM",
         # owner 25 Dec: one TOTY 27 post every day. 22:00 concept cards (Mondays already have two votes); they stop when TOTY is out
         "2026-12-25-2200": "C_ATT", "2026-12-26-2200": "C_MID", "2026-12-27-2200": "C_DEF", 
-        "2026-12-30-2200": "C_ICON", "2026-12-31-2200": "C_MADRID", "2027-01-01-2200": "C_GK", "2027-01-02-2200": "C_BARCA",
+        "2027-01-01-2200": "C_GK", 
         "2027-01-03-2200": "C_PSG", "2027-01-05-2200": "C_CDM", "2027-01-06-2200": "C_LW", "2027-01-07-2200": "C_RW",
         "2027-01-08-2200": "C_ST", "2027-01-09-2200": "C_ICON2", "2027-01-10-2200": "C_BACK", "2027-01-11-2200": "C_ENGLAND",
-        "2027-01-12-2200": "C_ATT2", "2027-01-13-2200": "C_MID2", "2027-01-14-2200": "C_LAST", "2027-01-15-2200": "C_FRANCE"}  # 28 Dec: France made room for the pack Short
+        "2027-01-12-2200": "C_ATT2", "2027-01-13-2200": "C_MID2", "2027-01-14-2200": "C_LAST", "2027-01-15-2200": "C_FRANCE",
+        "2027-01-16-2200": "C_ICON", "2027-01-17-2200": "C_MADRID", "2027-01-19-2200": "C_BARCA"}  # 28 Dec: France made room for the pack Short
 OVR = 126  # what creators expect (GreyFCM, Alexmobile07); the caption says it is not confirmed
 BG = "https://cdn.fcmobileforum.com/card-art/proto_PLAYERS_S2:{}/backgrounds_23_B_TOTY26_{}_STATIC"  # last year's real design
 # key: title, first caption line, cards, ATB voice lines. Same three names never twice in a row

@@ -11,6 +11,14 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 28 Dec 2026, 11 PM (3 more pack Shorts + 1 long built and scheduled; song removed)
+- Owner: "do all the work left". Built from the 3 new recordings with the ATB clips we already had (0 Flow credits):
+  - Wed 30 Dec 8 PM long + 10 PM Short: Draft C, 130 drafts, Shearer in the last pack. Thu 31 Dec 10 PM Short: Winter Sale, pick 1 of 3 (Vitinha / Debast / Wood). Sat 2 Jan 10 PM Short: Capricorn, Jose Sa in the last pack.
+- TOTY concepts moved to make room: Icons 30 Dec -> 16 Jan, Madrid 31 Dec -> 17 Jan, Barcelona 2 Jan -> 19 Jan (they still stop by themselves when TOTY is out).
+- FOUND: the recordings carry the game's menu song (licensed music, copyright claim risk). `python -m fmm.packvideo <rec> clean` keeps only the pack animation sounds. Draft D (29 Dec) was rendered again without the song and replaced on the release before it posts.
+- Code: settings per recording moved to fmm/packrec.py (d, c, s, a); packvideo + packthumb take the recording as first word. Covers can hide the card behind a "?".
+- Judge pack Shorts after these 4 against the 10 PM median (1,446 YT / 1,574 IG); long ones against ~48 views on 5 Jan.
+
 ## 28 Dec 2026, late night (3 new recordings studied, nothing built yet)
 - Now in Drive (FMM CLIPS), no face, landscape. Event timers were read on 28 Dec:
   - Winter Wonders Draft C (file says 100x, it is 13 x 10 = 130 drafts, 2:02, ends in 3 days): James Rodriguez 122 twice (openings 6 and 10), Shearer 123 in the LAST opening with 43 drafts still left to the guarantee. No Ginola 124. Best story, most urgent.

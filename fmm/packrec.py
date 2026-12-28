@@ -1,0 +1,108 @@
+"""Settings of every draft / pack recording for fmm.packvideo and fmm.packthumb (times in seconds of the 30 fps copy).
+RAW = 30 fps copy of the recording (ffmpeg -vf fps=30 -crf 14 -g 15), else every cut takes minutes. SRC = made from it by "clean"."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RZ, PK = ROOT / "assets" / "cards" / "rz", ROOT / "output" / "packs"
+Y, W_, R = (255, 225, 0), (255, 255, 255), (255, 60, 60)
+
+# --- Winter Wonders Draft D, 110 drafts, no Hyypia (28 Dec)
+CARD_D = {"B": RZ / "f30925134.png", "G": RZ / "f24056308.png", "H": RZ / "f30925138.png"}
+PULLS_D = "BGGBGG"                                        # in the order they came: draft 20, 40, 60, 90, 90, 100
+CROP_D = {"menu": (400, 130, 980, 526), "mid": (127, 0, 1828, 982), "cards": (232, 92, 620, 333), "top": (232, 118, 480, 258), "page": (60, 30, 1000, 537)}  # x y w h, all 1.862:1
+# src start, src end, speed, crop, ATB clip, clip start, voice, drafts opened, pulls shown, length (last frame holds), captions
+SHORT_D = [
+    (1.0, 5.0, 1, "menu", "need", 2.55, 1, 0, 0, 4.1, [("I HAVE 100 DRAFTS", 0, 2.1), ("AND I NEED HYYPIÄ!", 2.1, 4.1)]),
+    (10.0, 11.0, 1.5, "mid", "last", 0.0, 0, 10, 0, 0, []), (11.4, 12.9, 1.4, "cards", "last", 0.7, 0, 10, 0, 0, []),
+    (19.8, 21.9, 1.3, "mid", "two", 0.0, 0, 20, 0, 0, []), (22.4, 24.6, 1, "top", "baines", 4.25, 1, 20, 1, 0, [("BAINES 123! LET'S GO!", 0, 2.2)]),
+    (31.7, 32.4, 1.4, "mid", "last", 0.0, 0, 30, 1, 0, []), (32.95, 34.1, 1.2, "cards", "last", 0.5, 0, 30, 1, 0, []),
+    (40.0, 42.2, 1.4, "mid", "last", 0.6, 0, 40, 1, 0, []), (44.45, 45.1, .7, "page", "need", 1.3, 0, 40, 2, 0, []),
+    (51.2, 51.8, 1.2, "mid", "degea", 0.0, 0, 50, 2, 0, []), (51.95, 52.5, 1, "cards", "nothing", 2.6, 1, 50, 2, 3.1, [("NOTHING...", 0, 1.3), ("ABSOLUTELY NOTHING!", 1.3, 3.1)]),
+    (56.2, 56.75, 1, "mid", "degea", 1.0, 0, 60, 2, 0, []), (58.95, 59.6, .65, "page", "degea", 1.6, 0, 60, 3, 0, []),
+    (66.4, 67.1, 1, "cards", "last", 0.0, 0, 70, 3, 0, []), (71.95, 72.7, 1, "cards", "last", 0.7, 0, 80, 3, 0, []),
+    (76.5, 77.5, 1.2, "mid", "two", 0.3, 0, 90, 3, 0, []), (77.9, 79.2, 1, "cards", "two", 1.35, 1, 90, 5, 1.35, [("NO WAY!", 0, 2)]), (81.5, 82.7, 1, "page", "two", 2.7, 1, 90, 5, 2.25, [("TWO BIG ONES IN ONE PACK!", 0, 3)]),
+    (90.0, 90.85, 1.2, "mid", "degea", 2.4, 0, 100, 5, 0, []), (91.5, 92.2, 1, "top", "degea", 4.05, 1, 100, 6, 1.75, [("DE GEA AGAIN?", 0, 2)]), (93.0, 94.0, 1, "page", "degea", 5.8, 1, 100, 6, 1.65, [("BRO, SERIOUSLY?", 0, 2)]),
+    (96.6, 100.2, 1, "mid", "last", 2.6, 1, 100, 6, 0, [("LAST 10 DRAFTS...", 0, 2.0), ("COME ON, PLEASE!", 2.0, 3.6)]), (100.95, 102.0, 1, "cards", "need", .8, 0, 110, 6, 0, []),
+    (103.0, 106.5, 1, "menu", "end", 1.95, 1, 110, 6, 4.1, [("110 DRAFTS", 0, 1.8), ("AND NO HYYPIÄ!", 1.8, 4.1)]),
+]
+A_D, B_D = 5.4, 102.3                                       # recording kept whole in the long video
+LONG_D = [(22.4, "baines", 4.25, 6.4, ["BAINES 123! LET'S GO!"]), (52.0, "nothing", 2.6, 5.8, ["NOTHING...", "ABSOLUTELY NOTHING!"]),
+        (77.95, "two", 1.35, 5.0, ["NO WAY!", "TWO BIG ONES IN ONE PACK!"]), (91.5, "degea", 4.05, 7.5, ["DE GEA AGAIN?", "BRO, SERIOUSLY?"]),
+        (96.3, "last", 2.6, 6.2, ["LAST 10 DRAFTS...", "COME ON, PLEASE!"])]
+COUNT_D = [(A_D, 0, 0), (11.4, 10, 0), (22.4, 20, 1), (32.95, 30, 1), (42.9, 40, 2), (51.95, 50, 2), (56.9, 60, 3), (66.3, 70, 3),
+         (71.9, 80, 3), (77.9, 90, 5), (91.4, 100, 6), (100.95, 110, 6)]
+
+# --- Winter Wonders Draft C, 130 drafts, Shearer in the last opening (28 Dec)
+CROP_C = {"menu": (400, 90, 1290, 693), "mid": (106, 5, 1848, 992), "cards": (215, 108, 620, 333), "top": (215, 128, 480, 258), "page": (60, 30, 1000, 537)}
+SHORT_C = [
+    (0.3, 2.3, 1, "menu", "need", 2.55, 1, 0, 0, 2.05, [("I HAVE 100 DRAFTS", 0, 3)]),
+    (1.0, 2.6, 1, "menu", "last", 0.0, 0, 0, 0, 1.5, [("CAN I GET SHEARER?", 0, 3)]),
+    (7.9, 9.0, 1.5, "mid", "last", 0.6, 0, 10, 0, 0, []), (11.2, 12.0, 1.1, "cards", "last", 1.2, 0, 10, 0, 0, []),
+    (18.2, 18.7, 1, "mid", "degea", 0.0, 0, 20, 0, 0, []), (19.0, 19.7, 1.1, "cards", "degea", 0.5, 0, 20, 0, 0, []),
+    (26.9, 27.6, 1, "cards", "nothing", 2.6, 1, 30, 0, 3.1, [("NOTHING...", 0, 1.3), ("ABSOLUTELY NOTHING!", 1.3, 3.1)]),
+    (35.3, 35.8, 1, "cards", "last", 0.0, 0, 40, 0, 0, []), (43.5, 44.1, 1, "cards", "last", 0.5, 0, 50, 0, 0, []),
+    (47.4, 48.4, 1.2, "mid", "need", 0.6, 0, 50, 0, 0, []), (50.5, 53.2, 1.6, "mid", "degea", 0.0, 0, 50, 0, 0, []),
+    (58.1, 59.7, 1, "page", "degea", 1.7, 0, 60, 1, 0, [("JAMES 122!", 0, 3)]),
+    (71.5, 71.9, 1, "cards", "last", 0.0, 0, 70, 1, 0, []), (78.5, 79.0, 1, "cards", "last", 0.4, 0, 80, 1, 0, []), (84.95, 85.35, 1, "cards", "last", 0.9, 0, 90, 1, 0, []),
+    (90.4, 93.0, 1.7, "mid", "last", 1.0, 0, 90, 1, 0, []), (95.0, 95.7, 1, "top", "degea", 5.8, 1, 100, 2, 1.65, [("JAMES AGAIN? SERIOUSLY?", 0, 3)]),
+    (101.72, 101.95, .5, "cards", "last", 0.0, 0, 110, 2, 0, []), (107.8, 108.3, 1, "cards", "last", 0.5, 0, 120, 2, 0, []),
+    (109.8, 113.35, 1, "mid", "last", 2.6, 1, 120, 2, 0, [("LAST 10 DRAFTS...", 0, 2.0), ("COME ON, PLEASE!", 2.0, 3.6)]),
+    (114.9, 116.0, 1, "cards", "two", 1.35, 1, 130, 3, 1.35, [("NO WAY!", 0, 3)]),
+    (116.4, 117.8, 1, "page", "baines", 4.25, 1, 130, 3, 2.9, [("SHEARER 123!", 0, 1.2), ("IN THE LAST PACK!", 1.2, 3)]),
+]
+A_C, B_C = 0.3, 119.4
+LONG_C = [(0.6, "last", 0.0, 2.5, ["CAN I GET SHEARER?"]), (26.8, "nothing", 2.6, 5.8, ["NOTHING...", "ABSOLUTELY NOTHING!"]), (55.9, "last", 0.0, 2.3, ["JAMES 122!"]),
+          (94.9, "degea", 5.8, 7.5, ["JAMES AGAIN? SERIOUSLY?"]), (109.9, "last", 2.6, 6.2, ["LAST 10 DRAFTS...", "COME ON, PLEASE!"]),
+          (114.6, "two", 1.35, 2.7, ["NO WAY!"]), (116.3, "baines", 4.25, 7.0, ["SHEARER 123!", "IN THE LAST PACK!"])]
+COUNT_C = [(A_C, 0, 0), (10.4, 10, 0), (18.9, 20, 0), (26.4, 30, 0), (34.9, 40, 0), (42.9, 50, 0), (55.4, 60, 1), (71.3, 70, 1), (78.3, 80, 1), (84.8, 90, 1),
+           (94.3, 100, 2), (101.6, 110, 2), (107.3, 120, 2), (114.4, 130, 3)]
+
+# --- Stellar Capricorn, 70 drafts, Jose Sa in the last opening (28 Dec). Opens with the last pack, then goes back
+CROP_S = CROP_C
+SHORT_S = [
+    (59.6, 62.4, 1, "mid", "last", 2.6, 1, 60, 0, 3.6, [("LAST 10 DRAFTS...", 0, 2.0), ("COME ON, PLEASE!", 2.0, 3.6)]),
+    (0.4, 2.0, 1, "menu", "last", 0.0, 0, 0, 0, 1.7, [("60 DRAFTS EARLIER...", 0, 3)]),
+    (12.8, 14.9, 1.6, "mid", "last", 0.6, 0, 10, 0, 0, []), (16.3, 17.0, 1, "cards", "last", 1.6, 0, 10, 0, 0, []),
+    (22.8, 23.6, 1.3, "mid", "degea", 0.0, 0, 20, 0, 0, []), (24.6, 25.2, 1, "cards", "degea", 0.6, 0, 20, 0, 0, []),
+    (33.1, 33.6, 1, "cards", "nothing", 2.6, 1, 30, 0, 3.1, [("NOTHING...", 0, 1.3), ("ABSOLUTELY NOTHING!", 1.3, 3.1)]),
+    (42.2, 42.9, 1.2, "mid", "need", 0.6, 0, 40, 0, 0, []), (43.7, 44.2, 1, "cards", "need", 1.2, 0, 40, 0, 0, []),
+    (49.8, 51.8, 1.5, "mid", "last", 0.0, 0, 50, 0, 0, []), (52.7, 52.85, 1, "cards", "degea", 5.8, 1, 50, 0, 1.65, [("121? BRO, SERIOUSLY?", 0, 3)]),
+    (57.8, 58.4, 1, "cards", "last", 0.0, 0, 60, 0, 0, []), (60.8, 65.9, 1.7, "mid", "last", 0.0, 0, 60, 0, 2.6, [("THE LAST PACK...", 0, 3)]),
+    (66.5, 67.4, 1, "cards", "two", 1.35, 1, 70, 1, 1.35, [("NO WAY!", 0, 3)]),
+    (66.9, 67.5, 1, "top", "baines", 4.25, 1, 70, 1, 2.9, [("JOSÉ SÁ 123!", 0, 1.2), ("IN THE LAST PACK!", 1.2, 3)]),
+]
+
+# --- Winter Sale Special Draft A, 39 drafts, pick 1 of 3 each time (28 Dec)
+CROP_A = {"menu": (400, 80, 1290, 693), "mid": (140, 0, 1843, 990), "cards": (220, 95, 1200, 644), "pick": (380, 90, 1400, 752), "one": (592, 130, 960, 516)}
+SHORT_A = [
+    (0.0, 2.2, 1, "menu", "baines", 4.25, 1, 0, 0, 2.2, [("39 DRAFTS", 0, 1), ("PICK 1 OF 3!", 1, 3)]),
+    (9.9, 10.1, 1, "pick", "last", 0.0, 0, 1, 0, 1.9, [("NICO, KOUNDÉ OR McGEADY?", 0, 3)]), (12.5, 13.3, 1, "one", "last", 1.6, 0, 1, 0, 0, []),
+    (17.0, 18.3, 1.5, "mid", "degea", 0.0, 0, 11, 0, 0, []), (32.95, 33.4, 1, "pick", "degea", 0.8, 0, 11, 0, 1.6, [("CARRERAS, DE PAUL OR PAZ?", 0, 3)]),
+    (63.4, 64.0, 1, "pick", "degea", 5.8, 1, 21, 0, 1.65, [("OWNED... OWNED... SERIOUSLY?", 0, 3)]),
+    (86.0, 86.6, 1, "pick", "need", 0.3, 0, 31, 0, 1.9, [("GÜLER, CUBARSÍ OR NESTA?", 0, 3)]), (89.9, 90.3, 1, "one", "last", 0.0, 0, 31, 0, .7, []),
+    (117.0, 117.3, 1, "pick", "last", 0.4, 0, 31, 0, 1.9, [("ADEYEMI, MERINO OR ELIA?", 0, 3)]),
+    (122.6, 124.3, 1, "mid", "last", 4.5, 1, 31, 0, 1.7, [("COME ON, PLEASE!", 0, 3)]),
+    (129.3, 131.9, 1.2, "pick", "need", 0.2, 0, 39, 0, 0, [("122...", 0, .9), ("122... AGAIN?", .9, 3)]),
+    (132.2, 133.4, 1, "pick", "last", 0.0, 0, 39, 0, 2.5, [("VITINHA, DEBAST OR WOOD?", 0, 3)]),
+    (137.4, 137.9, 1, "one", "nothing", 0.0, 0, 39, 0, 2.2, [("I TOOK DEBAST. YOU?", 0, 3)]),
+]
+
+# covers: big text, second text, card letters, card treatment (x = crossed out, ? = hidden)
+_BIG = {"R": RZ / "f24056304.png", "S": RZ / "f30925130.png", "V": RZ / "f30924902.png", "J": RZ / "f24056110.png",
+        "T": RZ / "24053844.png", "B": PK / "debast.png", "W": RZ / "f24055404.png"}
+REC = {
+    "d": dict(OUT=ROOT / "output" / "pack100", RAW=ROOT / "output" / "pack100" / "own30.mp4", SRC=ROOT / "output" / "pack100" / "own30s.mp4", CARD=CARD_D, PULLS=PULLS_D, WANT="H", CROP=CROP_D, SHORT=SHORT_D,
+              LONG=LONG_D, COUNT=COUNT_D, A=A_D, B=B_D, TOTAL=100, STAMP=1.8, SUB=None, HEAD=[(len(SHORT_D) - 2, "100 DRAFTS FOR HYYPIÄ", W_), (99, "NO HYYPIÄ", R)],
+              OPEN=("need", 2.4, 6.75, ["I HAVE 100 DRAFTS", "AND I NEED HYYPIÄ!"]), CLOSE=("end", 1.9, 6.2, ["110 DRAFTS", "AND NO HYYPIÄ!"]),
+              COVER=("110 DRAFTS", "NO HYYPIÄ?!", "H", "x")),
+    "c": dict(OUT=PK / "c", RAW=PK / "C30.mp4", SRC=PK / "C30s.mp4", CARD=_BIG, PULLS="RR", WANT="S", CROP=CROP_C, SHORT=SHORT_C, LONG=LONG_C, COUNT=COUNT_C, A=A_C, B=B_C, TOTAL=100,
+              STAMP=1.2, SUB=(770, "BEST PULLS", 84), HEAD=[(16, "100 DRAFTS FOR SHEARER", W_), (len(SHORT_C) - 3, "OK... 30 MORE", R), (99, "SHEARER 123!", Y)],
+              OPEN=("need", 2.4, 4.6, ["I HAVE 100 DRAFTS"]), CLOSE=("last", 0.0, 2.5, ["130 DRAFTS", "WORTH IT?"]),
+              COVER=("130 DRAFTS", "THE LAST PACK?!", "S", "?")),
+    "s": dict(OUT=PK / "s", RAW=PK / "S30.mp4", SRC=PK / "S30s.mp4", CARD=_BIG, PULLS="J", WANT="V", CROP=CROP_S, SHORT=SHORT_S, TOTAL=70, STAMP=1.2, SUB=(690, "BEST PULLS", 84),
+              HEAD=[(len(SHORT_S) - 3, "70 DRAFTS FOR VIDIĆ", W_), (99, "JOSÉ SÁ 123!", Y)],
+              COVER=("70 DRAFTS", "ONE GOOD CARD?!", "J", "?")),
+    "a": dict(OUT=PK / "a", RAW=PK / "A30.mp4", SRC=PK / "A30s.mp4", CARD=_BIG, PULLS="", WANT="", CROP=CROP_A, SHORT=SHORT_A, TOTAL=39, STAMP=.2, SUB=(540, "WHO WOULD YOU TAKE?", 100),
+              HEAD=[(99, "WINTER SALE DRAFT", W_)],
+              COVER=("PICK ONE", "WHO DO YOU TAKE?", "TWB", "")),
+}
