@@ -11,6 +11,11 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 28 Dec 2026, 11:50 PM (pack Shorts longer and calmer)
+- Owner: the draft Shorts are too short and skip the openings too fast. All 4 re-cut and replaced on the release: Draft D 38 -> 46 s, Draft C 28 -> 43 s, Capricorn 23 -> 37 s, Winter Sale 22 -> 37 s. Every row now stays about 1.2 s or more, 3-card picks 2.5 s, more flag / position suspense.
+- Our 298-video sample, Shorts with a pack count in the title, median views: under 25 s 774k (17), 25-40 s 289k (7), 40-60 s 945k (15), 60 s+ 1.2M (16). Small groups, big channels: a hint, not proof.
+- NOT done: going past 50 s now. Judge after the 4 Shorts (3 Jan) with views and average % watched.
+
 ## 28 Dec 2026, 11:15 PM (CMT + fake code found)
 - CMT by hand: YouTube 7 answered, Facebook 0 waiting. Instagram has about 79 unanswered, NOT sent: the pause after the 26 Dec lock runs until 2 Jan.
 - RECHECK27 (posted 27 Dec, 5 PM on IG, FB, YT) was the source site's own test entry (reward "x"), never worked, now gone from the site. Codes without a real reward text are no longer posted (fmm/codes.py). YouTube video 0jOkoPExd4k set to private (owner: yes, hide it); Instagram + Facebook posts are the owner's to archive.

@@ -79,7 +79,8 @@ What already works for us (keep): pack openings (score 1,906, best type), review
 - Same layout every time so people recognise FMM: ATB top-left, card or player right, one yellow word.
 
 **Length**
-- Shorts/Reels: 10–20 s for moments and reveals, 20–30 s for a story or a pack with several cards.
+- Shorts/Reels: 10–20 s for moments and reveals, 20–30 s for a story.
+  Many-pack Shorts (50+ drafts): 35–50 s, every row of cards on screen 1.2 s or more, big pulls play in full, never a row the eye can't read (28 Dec).
   Loop the end into the start. Our 11 s stat Reels are fine in length; the content is the problem.
 - Long: 10–18 min, one goal per video, as a series ("Road to 130 OVR #1", "F2P account day 7").
 
