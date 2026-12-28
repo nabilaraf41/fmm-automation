@@ -11,6 +11,13 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 28 Dec 2026, late night (3 new recordings studied, nothing built yet)
+- Now in Drive (FMM CLIPS), no face, landscape. Event timers were read on 28 Dec:
+  - Winter Wonders Draft C (file says 100x, it is 13 x 10 = 130 drafts, 2:02, ends in 3 days): James Rodriguez 122 twice (openings 6 and 10), Shearer 123 in the LAST opening with 43 drafts still left to the guarantee. No Ginola 124. Best story, most urgent.
+  - Stellar Capricorn (7 x 10 = 70 drafts, 1:09, ends in 24 days): Jose Sa 123 only in the last opening (he was 10 from the guarantee), best before it 121 (Blas, Durosinmi). No Vidic 124, no Vardy 123.
+  - Winter Sale Special Draft A (39 drafts, 41/80 to 80/80, 2:21, refreshes in 3 days): pick 1 of 3 each time; last pick Vitinha / Debast / Wood, all 122, he took Debast. Weak pulls, slow menus: "which one would you take?" Short at most, no long video.
+- Maguire long videos: 4 different files, each live on YouTube and Facebook (never Instagram). Owner deletes the Drive files himself; Claude does not touch them.
+
 ## 28 Dec 2026, 10:15 PM (stats, pack videos scheduled)
 - Owner asked for CR7's face as the permanent host: NOT done (a fake of a real person; YouTube / Meta remove celebrity fakes, risk for monetization). CR7 stays in cards, stats and Prime edits.
 - Pack videos scheduled (owner: add both in a good slot): long Tue 29 Dec 8 PM (YT + FB), Short Tue 29 Dec 10 PM (all three), so the Short's description links the long one. New fmm/ready.py: finished PC videos sit on the GitHub release "ready-videos", REELS take a dated slot, LONGS post from their hour. Missing file -> the slot's normal post.
