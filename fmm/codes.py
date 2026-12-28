@@ -85,7 +85,8 @@ def run(dry=False):
     # owner 22 Nov: FC Mobile Forum alone is enough for codes (regional codes like RZPROBE, Vietnam, are real);
     # only codes the owner rejects by hand (state["rejected"]) are skipped
     rejected = state.setdefault("rejected", {})
-    active = [c for c in active if c["code"] not in rejected]
+    # 28 Dec: RECHECK27 (reward "x") was the site's own test entry, it never worked and is gone from the page: no real reward text = wait
+    active = [c for c in active if c["code"] not in rejected and len(re.findall(r"[^\W_]", c["reward"])) >= 3]
     new = [c for c in active if c["code"] not in state["seen"]]
     print("active:", [c["code"] for c in active], "| new:", [c["code"] for c in new])
     if dry:

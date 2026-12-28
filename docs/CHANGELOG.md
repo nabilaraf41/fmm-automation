@@ -11,6 +11,11 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 28 Dec 2026, 11:15 PM (CMT + fake code found)
+- CMT by hand: YouTube 7 answered, Facebook 0 waiting. Instagram has about 79 unanswered, NOT sent: the pause after the 26 Dec lock runs until 2 Jan.
+- RECHECK27 (posted 27 Dec, 5 PM on IG, FB, YT) was the source site's own test entry (reward "x"), never worked, now gone from the site. Codes without a real reward text are no longer posted (fmm/codes.py). Taking the posts down is the owner's decision.
+- Replies on code posts now fit (not working / how to redeem / it worked) instead of "Solid pick" (fmm/cmt.py).
+
 ## 28 Dec 2026, 11 PM (3 more pack Shorts + 1 long built and scheduled; song removed)
 - Owner: "do all the work left". Built from the 3 new recordings with the ATB clips we already had (0 Flow credits):
   - Wed 30 Dec 8 PM long + 10 PM Short: Draft C, 130 drafts, Shearer in the last pack. Thu 31 Dec 10 PM Short: Winter Sale, pick 1 of 3 (Vitinha / Debast / Wood). Sat 2 Jan 10 PM Short: Capricorn, Jose Sa in the last pack.

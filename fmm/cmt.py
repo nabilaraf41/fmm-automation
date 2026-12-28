@@ -24,14 +24,27 @@ HATE = ["That much passion? 😂 Subscribe, I need that energy on the next one t
 AI = ["AI helps with the edit, the football is real 😏 Subscribe and tell me what to make next",
       "AI helps, the debate is real 😏 Subscribe and tell me who I missed"]
 TRIES = ["{n} tries is still a win 😂 Subscribe and beat that number tomorrow", "Only {n} tries? 👏 Subscribe and do it first try next time"]
+BAD_CODES = ("RECHECK27",)  # posted by mistake: say so
+CODE_NO = re.compile(r"fake|hoax|expired|invalid|(not|n[o']?t|never|tidak|nao|não|no)\b.{0,12}\b(work|funciona|bisa|valid)", re.I)
+CODE_HOW = re.compile(r"\b(how|where|kivabe|kothay|como|cara|kaise)\b", re.I)
 NEG = re.compile(r"\b(stfu|shut|f+u+c?k|hate|trash|shit|useless|worst|stupid|boring|bad|cringe|slop|report|fake)", re.I)
 ASK = re.compile(r"\?|^\s*(how|where|when|what|which|why|who|can you|pls|please|kivabe|kothay|koto)\b", re.I)
 
 
 def reply(text, caption, i, word="Subscribe"):
     """None = needs a person."""
-    t = text.strip()
-    if re.search(r"\b(ai|slop)\b", t, re.I) and len(t) < 60:
+    t = text.strip().replace("’", "'")
+    if "CODE" in caption:  # 28 Dec: "not working bro" on a code post got "solid pick"
+        if CODE_NO.search(t) or CODE_HOW.search(t) and any(c in caption for c in BAD_CODES):
+            m = ("You're right, this one doesn't work, sorry 🙏 Subscribe, the next working code goes up here"
+                 if any(c in caption for c in BAD_CODES) else "Codes run out fast 😢 Check the spelling at redeem.fcm.ea.com. Subscribe so you catch the next one early")
+        elif CODE_HOW.search(t):
+            m = "Open redeem.fcm.ea.com, log in with your game account and type the code 🎁 Subscribe for the next one"
+        elif ASK.search(t):
+            return None
+        else:
+            m = "Enjoy the reward 🎁 Subscribe, the next code goes up here too" if re.search(r"\b(works?|worth|got|thanks?|ty)\b", t, re.I) else "🎁 Subscribe, every new code goes up here"
+    elif re.search(r"\b(ai|slop)\b", t, re.I) and len(t) < 60:
         m = AI[i % 2]
     elif NEG.search(t):
         m = HATE[i % 3]
