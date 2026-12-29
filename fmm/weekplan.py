@@ -21,6 +21,7 @@ def plan(start=None, days=None):
     st = copy.deepcopy(slots.load_state())  # dry run: nothing is saved
     lines = [f"# FMM plan: {start:%a %d %b} to {start + dt.timedelta(days=days - 1):%a %d %b %Y}", "",
              "Times are Bangladesh time. Top 10, Back Four, Best Attack, Best XI and Shard Guide post as photo + Reel; Choose 1, Versus and Budget XI as Reel only.", ""]
+    from fmm import ready
     real_dt = slots.dt
     try:
         for i in range(days):
@@ -44,6 +45,10 @@ def plan(start=None, days=None):
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")
                 if slot == "0700":
                     lines.append("| 10:00 | US stop game (New York night, LA evening) |")
+                if slot == "1600" and f"{day:%Y-%m-%d}-2000" in ready.LONGS:
+                    lines.append("| 20:00 | Long pack video (YouTube + Facebook) |")
+                elif slot == "1600" and day.weekday() != 3:
+                    lines.append("| 19:00 | Stop game (fills the gap, owner 29 Dec) |")
                 if slot == "1600" and day.weekday() == 3:
                     lines.append("| 20:00 | Green-screen reveal of the new card |")
             lines.append("")

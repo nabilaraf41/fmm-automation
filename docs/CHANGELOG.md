@@ -15,6 +15,10 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Stop games: challenge text** (owner idea): bottom line takes turns between a dare ("99% FAIL ON THE FIRST TRY" + 4 others, one per game) and "STOP WHEN THEY MATCH"; dare is on screen first (`motion.DARES`). From the 1 AM game on 30 Dec. 99% is a hook, not a measured number. Judge 5 Jan: stop-game medians vs 22-29 Dec.
 - **Cloud:** a run hung 38 min in "Install", so Draft D long was 33 min late (8:33 PM). Install now has time limits + 3 tries; if it still fails, the next run starts at once.
 - **CMT:** 11 YouTube replies, Facebook 0 waiting, Instagram paused until 2 Jan.
+- **No 6-hour upload gap any more** (owner DM): 28 Dec had nothing between 4 PM and 10 PM, because the 7 PM slot was dropped on 23 Dec and 8 PM only has a post on Thursday or with a long video. New: 7 PM stop game (best format, not the old weak Top 10) on every day without an 8 PM post, FB + IG + YT (`ytextra.night_window` "eve"). Longest planned gap is now 4 h; `python -m fmm.ytextra` tests 30 days. Monitor emails after 5 h without a YouTube upload (`MAX_GAP`, installed in Apps Script). Judge 5 Jan: 7 PM stop game vs the old 7 PM median (1,122 YT / 1,654 IG).
+- **349-draft long video** (all 4 recordings, 7:20) uploaded for Sunday 3 Jan, 8 PM (`ready.LONGS`). `packvideo all` joins the recordings.
+- **GRP:** left wing vote in 30 groups, Osimhen stop game in 6 video groups. Left 2 groups: 645870458909218 (0 published, 5 declined) and 1165940324425169 (no post box for our Page). 30 groups stay; no new ones joined.
+- **Not done on purpose:** no partner dropped (IG numbers need the 9 Jan restart first); no new Instagram DMs or follows.
 
 ## 28 Dec 2026, 11:50 PM (pack Shorts longer and calmer)
 - Owner: the draft Shorts are too short and skip the openings too fast. All 4 re-cut and replaced on the release: Draft D 38 -> 46 s, Draft C 28 -> 43 s, Capricorn 23 -> 37 s, Winter Sale 22 -> 37 s. Every row now stays about 1.2 s or more, 3-card picks 2.5 s, more flag / position suspense.

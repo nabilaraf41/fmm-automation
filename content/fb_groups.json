@@ -727,25 +727,6 @@
     "removed": 0
    }
   },
-  "645870458909218": {
-   "joined": "2026-12-22",
-   "stats_25dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 1,
-    "removed": 0
-   }
-  },
-  "1165940324425169": {
-   "joined": "2026-12-22",
-   "stats_25dec": {
-    "published": 0,
-    "pending": 0,
-    "declined": 0,
-    "removed": 0
-   },
-   "note": "25 Dec: no post box"
-  },
   "551386157414215": {
    "joined": "2026-12-22",
    "stats_25dec": {
@@ -775,7 +756,7 @@
    "note": "25 Dec: no post box today"
   }
  },
- "next_review": "2026-12-29",
+ "next_review": "2026-12-31",
  "posted": {
   "2026-12-06": {
    "photo": "codes, 10+3 new groups + 20 old (codes earlier)",
@@ -874,6 +855,10 @@
   "2026-12-28": {
    "photo": "TOTY right wing vote (Yamal/Raphinha/Messi), 55 groups (9 of them got it twice, helper fixed)",
    "video": "Rodri 123 stop game (6 video_groups)"
+  },
+  "2026-12-29": {
+   "photo": "TOTY left wing vote (Vini Jr/Kvaratskhelia/Barcola), 30 groups",
+   "video": "Osimhen 122 stop game (6 video_groups)"
   }
  },
  "pending_join": [
@@ -1037,7 +1022,9 @@
   "eafcmobile": "22 Dec: 6 removed",
   "1289485825138045": "22 Dec: 27 pending, nothing approved since 11 Dec",
   "886277713816005": "2026-12-11 0 approved; joined + left again 22 Dec",
-  "1002139020458532": "tried before, 9 posts pending; left 22 Dec"
+  "1002139020458532": "tried before, 9 posts pending; left 22 Dec",
+  "645870458909218": "0 published, 5 declined; left 29 Dec",
+  "1165940324425169": "no post box for our Page (25 + 29 Dec), 0 posts; left 29 Dec"
  },
  "photo_rotation": [
   "ubsl",

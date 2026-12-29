@@ -12,9 +12,12 @@ from fmm.thumb import big_text
 ROOT = Path(__file__).resolve().parent.parent
 CL = ROOT / "assets" / "flow_new" / "pack28"
 RZ = ROOT / "assets" / "cards" / "rz"
+BASE = 0                                                    # drafts opened before this recording ("all" keeps one counter)
 MUSIC = ROOT / "assets" / "music" / "Racecar - The Grey Room _ Density & Time.mp3"
 Y, W_, R = (255, 225, 0), (255, 255, 255), (255, 60, 60)
 X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
+UNIFORM = ["-vf", "scale=1920:1080:out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 VOX = "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.1,alimiter=limit=0.9"
 
 
@@ -133,7 +136,7 @@ def full(clip, a, b, caps, out):
     """ATB full screen with big captions (long video: first and last seconds)."""
     ins, vf, n = [], "[0:v]setpts=PTS-STARTPTS,fps=30,scale=1920:1080:flags=lanczos,setsar=1[v0]", len(caps)
     for j, s in enumerate(caps):
-        c = plate(s, 170, Y if j == n - 1 else W_, 1500); q = OUT / f"{out.stem}_{j}.png"; c.save(q); ins += ["-i", q]
+        c = plate(s, 170, Y if j == n - 1 else W_, 1500); q = out.with_name(f"{out.stem}_{j}.png"); c.save(q); ins += ["-i", q]
         vf += f";[v{j}][{j + 1}:v]overlay=(W-w)/2:H-h-40:enable='between(t,{(b - a) * .47 * j},{(b - a) * (.47 if j < n - 1 else 1)})'[v{j + 1}]"
     ff("-ss", a, "-t", b - a, "-i", CL / f"{clip}.mp4", *ins, "-filter_complex", vf + f";[0:a]{VOX}[a]", "-map", f"[v{n}]", "-map", "[a]", "-threads", 3, *X264, out)
 
@@ -157,7 +160,7 @@ def long_main():
     for j, (t, n, got) in enumerate(COUNT):
         img = Image.new("RGBA", (1920, 175), (8, 10, 24, 255)); d = ImageDraw.Draw(img); d.rectangle((0, 0, 1920, 6), fill=Y)
         d.text((40, 92), "DRAFTS OPENED", font=font("Anton-Regular.ttf", 56), fill=W_, anchor="lm")
-        d.text((400, 90), f"{n}/{TOTAL}" if n <= TOTAL else f"{n} (+{n - TOTAL})", font=font("Anton-Regular.ttf", 96), fill=Y, anchor="lm")
+        d.text((400, 90), f"{n + BASE}/{TOTAL}" if n <= TOTAL else f"{n} (+{n - TOTAL})", font=font("Anton-Regular.ttf", 96), fill=Y, anchor="lm")
         d.text((800, 92), "BEST PULLS", font=font("Anton-Regular.ttf", 48), fill=W_, anchor="lm")
         slots(img, 1030, 22, 138, got, 126)
         q = OUT / f"bar{j}.png"; img.save(q); ins += ["-i", q]
@@ -175,11 +178,44 @@ def long():
     off = OPEN[2] - OPEN[1] - A
     fx = [("impact" if g > (COUNT[i - 1][2] if i else 0) else "pop", t + off) for i, (t, n, g) in enumerate(COUNT) if n]
     join([OUT / f"l{k}.mp4" for k in range(3)], OUT / "draft_long.mp4", fx,  # one uniform encode: the parts have different colour tags
-         ["-vf", "scale=1920:1080:out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
-          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"])
+         UNIFORM)
     print("long ok")
 
 
+def all_part(name, base):
+    """One recording of the long video, counter going on from the one before."""
+    out = ROOT / "output" / "packs" / "all"
+    use(name); globals().update(OUT=out / f"w_{name}", BASE=int(base), TOTAL=349); OUT.mkdir(parents=True, exist_ok=True)
+    long_main(); (OUT / "l1.mp4").replace(out / f"{name}.mp4")
+
+
+def all_long():
+    """All four recordings as one 7-minute video: cold open, each draft with an ATB line before it, the Shearer pack last."""
+    out = ROOT / "output" / "packs" / "all"; out.mkdir(parents=True, exist_ok=True)
+    plan = [("cold", ("two", 1.35, 2.7, ["349 DRAFTS"])), ("i_d", ("need", 2.4, 6.75, ["FIRST: 100 DRAFTS", "AND I NEED HYYPIÄ!"])), ("d", 0),
+            ("i_s", ("last", 0.0, 2.5, ["NEXT: CAPRICORN", "70 DRAFTS FOR VIDIĆ"])), ("s", 110), ("i_a", ("last", 0.0, 2.5, ["NEXT: WINTER SALE", "PICK 1 OF 3!"])), ("a", 180),
+            ("i_c", ("last", 0.0, 2.5, ["LAST ONE: 130 DRAFTS", "FOR SHEARER!"])), ("c", 219), ("end", ("last", 0.0, 2.5, ["349 DRAFTS", "WORTH IT?"]))]
+    todo = [subprocess.Popen([sys.executable, "-m", "fmm.packvideo", "part", n, str(x)]) for n, x in plan if isinstance(x, int) and not (out / f"{n}.mp4").exists()]
+    if any([q.wait() for q in todo]):
+        raise RuntimeError("a part failed")
+    t, fx, parts = 0, [], []
+    for name, x in plan:
+        p = out / f"{name}.mp4"
+        if isinstance(x, tuple):
+            full(*x, p); dur = x[2] - x[1]
+        else:
+            use(name)
+            fx += [("impact" if g > (COUNT[i - 1][2] if i else 0) else "pop", t + c - A) for i, (c, n, g) in enumerate(COUNT) if n]
+            print(name, "starts", f"{int(t // 60)}:{int(t % 60):02d}", flush=True); dur = B - A
+        parts.append(p); t += dur
+    use("all"); join(parts, out / "draft_long.mp4", fx, UNIFORM)
+    print("all ok", round(t, 1))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "all":
+        sys.exit(all_long())
+    if sys.argv[1] == "part":
+        sys.exit(all_part(*sys.argv[2:]))
     use(sys.argv[1])
     {"short": short, "long": long, "clean": mute_song}[sys.argv[2]]()

@@ -57,7 +57,20 @@ Would you open 30 more after 100 drafts? Tell me below 👇
 1:51 The last 10 drafts
 
 {TAGS}""", ["fc mobile pack opening", "winter wonders fc mobile", "shearer fc mobile", "james rodriguez fc mobile", "shearer 123",
-            "100 drafts fc mobile", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
+            "100 drafts fc mobile", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
+         "2027-01-03-2000": ("pack_349_long", f"""I Opened 349 Drafts in FC Mobile 27... Was It WORTH IT? 😱
+
+Four drafts, 349 packs, one goal each: Hyypiä 124, Vidić 124, the Winter Sale picks and Shearer 123.
+Which draft gave the best cards? Tell me below 👇
+
+0:00 349 drafts
+0:05 110 drafts for Hyypiä 124
+1:45 70 Capricorn drafts for Vidić 124
+2:56 39 Winter Sale drafts, pick 1 of 3
+5:18 130 drafts for Shearer 123
+
+{TAGS}""", ["fc mobile pack opening", "349 drafts fc mobile", "winter wonders fc mobile", "stellar capricorn fc mobile", "hyypia fc mobile",
+            "vidic 124", "shearer 123", "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
 
 
 def fetch(name, folder, to):

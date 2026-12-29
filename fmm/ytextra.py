@@ -16,13 +16,17 @@ def night_window(now):
     "eu" 01:00-02:19 BDT = 6-7:30 PM UK, 7-8:30 PM Germany / France / Spain; "us" 04:00-05:19 BDT = 7 PM Brazil."""
     m = now.hour * 60 + now.minute
     # owner 17 Dec: "usa" 10:00-11:19 BDT = 11 PM New York, 8 PM Los Angeles (USA fell from YT #1 to #3)
-    return "eu" if 60 <= m < 140 else "us" if 240 <= m < 320 else "usa" if 600 <= m < 680 else None  # owner 17 Dec: 3-hour grid 1/4/7/10/13/16/19/22
+    w = "eu" if 60 <= m < 140 else "us" if 240 <= m < 320 else "usa" if 600 <= m < 680 else None  # owner 17 Dec: 3-hour grid 1/4/7/10/13/16/19/22
+    if 1140 <= m < 1220 and now.weekday() != 3:  # owner 29 Dec: no 6 h gap after 4 PM -> 7 PM game, unless 8 PM has the box reveal / a long video
+        from fmm import ready
+        w = None if f"{now:%Y-%m-%d}-2000" in ready.LONGS else "eve"
+    return w
 
 
 def due_count(now, log):
     """(stop games done, stop games due). Each night window counts alone: a missed one is never caught up at 10:00 (12 Dec)."""
     today, w = now.strftime("%Y-%m-%d"), night_window(now)
-    lo, hi = {"eu": ("01", "03"), "us": ("04", "06"), "usa": ("10", "12")}.get(w, ("07", "21"))
+    lo, hi = {"eu": ("01", "03"), "us": ("04", "06"), "usa": ("10", "12"), "eve": ("19", "21")}.get(w, ("07", "21"))
     done = sum(1 for e in log if e.get("at", "")[:10] == today and lo <= e["at"][11:13] < hi
                and (e.get("type") in ("yt_stopgame", "stopgame") or e.get("stop") == "redo"))  # reposts count too (3 Dec: they ran hourly)
     return done, 1 if w else sum(1 for h in HOURS if now.hour >= h)
@@ -68,7 +72,7 @@ def post_due(now):
     w = night_window(now)
     if kind_ == "redo":  # missed stop games (2 Dec) go everywhere
         return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
-    if w == "usa":  # US evening: IG + YT + FB (daytime here, no night fuse needed)
+    if w in ("usa", "eve"):  # US evening / 7 PM here: IG + YT + FB (daytime here, no night fuse needed)
         return poster.post("reel", media, caption, "both", "stopgame", extra=stop)
     if w == "us":  # 12 Dec: ~05:30 = Brazil 8:30 PM, our #1 Instagram country: IG + YT; its FB place stays free for 22:00
         poster.NIGHT_OK = True
@@ -84,3 +88,15 @@ def post_due(now):
     poster.log({"kind": "reel", "file": str(media), "type": "yt_stopgame", "youtube": vid, "caption": caption[:300],
                 "stop": kind_, "stop_id": str(target["id"]), "stop_name": f"{target['ovr']} {target['name']}"})
     return vid
+
+
+if __name__ == "__main__":  # self-check: no gap over 4 h between planned posts on any day of a month
+    d0 = dt.datetime(2026, 12, 30)
+    from fmm import ready
+    for k in range(30):
+        day = d0 + dt.timedelta(days=k)
+        h = sorted({7, 13, 16, 22} | {x for x in (1, 4, 10, 19) if night_window(day.replace(hour=x, minute=5))}
+                   | ({20} if day.weekday() == 3 or f"{day:%Y-%m-%d}-2000" in ready.LONGS else set()))
+        assert max(b - a for a, b in zip(h, h[1:] + [25])) <= 4 and not {19, 20} <= set(h), (day, h)
+    assert due_count(d0.replace(hour=19, minute=30, day=28), [{"at": "2026-12-28 19:06:00", "type": "stopgame"}]) == (1, 1)
+    print("ytextra: ok")

@@ -94,6 +94,17 @@ SHORT_A = [
     (137.4, 137.9, 1, "one", "nothing", 0.0, 0, 39, 0, 2.4, [("I TOOK DEBAST. YOU?", 0, 3)]),
 ]
 
+# the two recordings without a long video of their own: only used in "all"
+A_S, B_S = 0.3, 68.8
+LONG_S = [(0.6, "last", 0.0, 2.5, ["CAN I GET VIDIĆ?"]), (33.2, "nothing", 2.6, 5.8, ["NOTHING...", "ABSOLUTELY NOTHING!"]), (52.7, "degea", 5.8, 7.5, ["121? BRO, SERIOUSLY?"]),
+          (59.2, "last", 2.6, 6.2, ["LAST 10 DRAFTS...", "COME ON, PLEASE!"]), (65.7, "two", 1.35, 2.7, ["NO WAY!"]), (67.05, "baines", 4.25, 6.0, ["JOSÉ SÁ 123!"])]
+COUNT_S = [(A_S, 0, 0), (15.7, 10, 0), (24.1, 20, 0), (32.8, 30, 0), (43.0, 40, 0), (51.9, 50, 0), (57.7, 60, 0), (65.7, 70, 1)]
+A_A, B_A = 0.2, 139.7
+LONG_A = [(0.4, "last", 0.0, 2.5, ["39 DRAFTS", "PICK 1 OF 3!"]), (8.4, "degea", 0.0, 2.5, ["WHO WOULD YOU TAKE?"]), (63.2, "degea", 5.8, 7.5, ["OWNED... SERIOUSLY?"]),
+          (86.0, "last", 0.0, 2.5, ["GÜLER, CUBARSÍ OR NESTA?"]), (122.4, "last", 4.5, 6.2, ["COME ON, PLEASE!"]), (131.8, "last", 0.0, 2.5, ["VITINHA, DEBAST OR WOOD?"]),
+          (137.2, "nothing", 0.0, 2.4, ["I TOOK DEBAST. YOU?"])]
+COUNT_A = [(A_A, 0, 0), (6.0, 1, 0), (18.0, 11, 0), (42.0, 21, 0), (80.0, 31, 0), (128.0, 39, 0), (136.8, 39, 1)]
+
 # covers: big text, second text, card letters, card treatment (x = crossed out, ? = hidden)
 _BIG = {"R": RZ / "f24056304.png", "S": RZ / "f30925130.png", "V": RZ / "f30924902.png", "J": RZ / "f24056110.png",
         "T": RZ / "24053844.png", "B": PK / "debast.png", "W": RZ / "f24055404.png"}
@@ -106,10 +117,11 @@ REC = {
               STAMP=1.2, SUB=(770, "BEST PULLS", 84), HEAD=[(18, "100 DRAFTS FOR SHEARER", W_), (len(SHORT_C) - 3, "OK... 30 MORE", R), (99, "SHEARER 123!", Y)],
               OPEN=("need", 2.4, 4.6, ["I HAVE 100 DRAFTS"]), CLOSE=("last", 0.0, 2.5, ["130 DRAFTS", "WORTH IT?"]),
               COVER=("130 DRAFTS", "THE LAST PACK?!", "S", "?")),
-    "s": dict(OUT=PK / "s", RAW=PK / "S30.mp4", SRC=PK / "S30s.mp4", CARD=_BIG, PULLS="J", WANT="V", CROP=CROP_S, SHORT=SHORT_S, TOTAL=70, STAMP=1.2, SUB=(690, "BEST PULLS", 84),
+    "s": dict(OUT=PK / "s", RAW=PK / "S30.mp4", SRC=PK / "S30s.mp4", CARD=_BIG, PULLS="J", WANT="V", CROP=CROP_S, SHORT=SHORT_S, LONG=LONG_S, COUNT=COUNT_S, A=A_S, B=B_S, TOTAL=70, STAMP=1.2, SUB=(690, "BEST PULLS", 84),
               HEAD=[(len(SHORT_S) - 3, "70 DRAFTS FOR VIDIĆ", W_), (99, "JOSÉ SÁ 123!", Y)],
               COVER=("70 DRAFTS", "ONE GOOD CARD?!", "J", "?")),
-    "a": dict(OUT=PK / "a", RAW=PK / "A30.mp4", SRC=PK / "A30s.mp4", CARD=_BIG, PULLS="", WANT="", CROP=CROP_A, SHORT=SHORT_A, TOTAL=39, STAMP=.2, SUB=(540, "WHO WOULD YOU TAKE?", 100),
+    "a": dict(OUT=PK / "a", RAW=PK / "A30.mp4", SRC=PK / "A30s.mp4", CARD=_BIG, PULLS="", WANT="", CROP=CROP_A, SHORT=SHORT_A, LONG=LONG_A, COUNT=COUNT_A, A=A_A, B=B_A, TOTAL=39, STAMP=.2, SUB=(540, "WHO WOULD YOU TAKE?", 100),
               HEAD=[(99, "WINTER SALE DRAFT", W_)],
               COVER=("PICK ONE", "WHO DO YOU TAKE?", "TWB", "")),
+    "all": dict(OUT=PK / "all", CARD=_BIG, COVER=("349 DRAFTS", "WORTH IT?!", "JSR", "")),  # one long video of all four (owner 28 Dec: yes)
 }

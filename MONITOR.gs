@@ -7,6 +7,7 @@
 var RAW = 'https://raw.githubusercontent.com/nabilaraf41/fmm-automation/main/content/posted.json';
 var SLOTS = [7, 13, 16, 22];      // BDT; posts must be out by slot + LATE minutes
 var LATE = 20, MISSED = 45;           // minutes
+var MAX_GAP = 5;                       // hours without a YouTube upload (owner 29 Dec: never 6 again)
 var MAX_YT = 10;                      // more YouTube uploads than this in one day = over-posting
 var MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'], MAX_WATCH = 25;
 var EXTRAS = ['yt_stopgame', 'atb_meme', 'oldcards', 'family', 'teaser', 'shardcost', 'leak', 'goal_reel', 'long',
@@ -124,6 +125,12 @@ function watchLong(e, title) {
     '"tip": "the one thing to do better in the next video"}', e.youtube, PropertiesService.getScriptProperties().getProperty('GEMINI_KEY'), /\{[^{}]*"ok"[^{}]*\}/g);
 }
 
+// owner 29 Dec: one email per hole when nothing new is on YouTube for MAX_GAP hours
+function gapProblem(log, ms) {
+  var l = log.filter(function (e) { return e.youtube; }).pop();
+  return l && ageMin(l, ms) >= MAX_GAP * 60 ? [{ key: l.at + 'gap', text: 'UPLOAD GAP: nothing new on YouTube for ' + MAX_GAP + ' hours (last one ' + l.at.slice(5, 16) + ')' }] : [];
+}
+
 function ageMin(e, ms) { return (ms - Date.parse(e.at.replace(' ', 'T') + '+06:00')) / 6e4; }
 
 // Long videos not watched yet, 30 min to 24 h old (they go out around midnight, so never "today" only)
@@ -159,7 +166,7 @@ function check() {
     if (st.down == 4) bad.push({ key: 'down' + now, text: 'Cannot read the post log for 1 hour (GitHub problem?)' });
     log = [];
   }
-  bad = bad.concat(findProblems(log, now));
+  bad = bad.concat(findProblems(log, now)).concat(gapProblem(log, Date.now()));
   // owner 17 Dec: no more 'Facebook no views' (known, Meta app mode) or 'no long video' (= no clip in Drive) emails: wrong alarms
   var start = Date.now();
   longTodo(log, st.seen, start).slice(0, 1).forEach(function (e) {
