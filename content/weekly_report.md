@@ -1,65 +1,55 @@
-# FMM weekly report — 2026-W52
+# FMM weekly report — 2026-W53
 
-109 posts checked.
+98 posts checked.
 
 | Type | Avg score | Posts |
 |---|---|---|
-| code | 8918 | 3 |
-| stopgame | 4937 | 21 |
-| legendvs | 3164 | 3 |
-| frontthree | 2898 | 4 |
-| shardguide | 2697 | 12 |
-| yt_stopgame | 2558 | 8 |
-| attacks | 2532 | 4 |
-| choose | 2512 | 2 |
-| vs | 2354 | 5 |
-| statrank | 2132 | 14 |
-| backfour | 1766 | 2 |
-| meme | 1664 | 2 |
-| podium | 1462 | 4 |
-| code_reel | 1420 | 3 |
-| family | 1078 | 2 |
-| vs_trial | 1022 | 2 |
-| worth | 980 | 2 |
-| pick3 | 956 | 2 |
-| statrank_trial | 851 | 5 |
-| gem | 664 | 2 |
-| review_post | 205 | 2 |
-| long | 86 | 2 |
+| stopgame | 7327 | 20 |
+| code | 6728 | 4 |
+| formation | 4936 | 3 |
+| statrank | 4086 | 12 |
+| legendvs | 4048 | 2 |
+| frontthree | 3677 | 4 |
+| yt_stopgame | 3427 | 9 |
+| choose | 3116 | 8 |
+| code_reel | 2719 | 4 |
+| vs | 2698 | 2 |
+| statrank_trial | 2606 | 5 |
+| shardguide | 2465 | 8 |
+| attacks | 2409 | 4 |
+| vs_trial | 1349 | 2 |
+| podium | 1342 | 4 |
+| review_post | 1038 | 2 |
 
 ## Stop game: new cards vs famous players
 
 | Kind | Posts | Avg YouTube views | Avg IG views | Avg comments |
 |---|---|---|---|---|
-| new | 8 | 1,320 | 1,983 | 23.9 |
-| famous | 21 | 2,560 | 1,084 | 19.0 |
+| new | 2 | 5,694 | 1,007 | 45.5 |
+| famous | 27 | 3,311 | 1,589 | 30.0 |
 
 ## By platform
 
 | Platform | Views | Likes + comments |
 |---|---|---|
-| YouTube | 115,440 | — |
-| Instagram | (needs insights permission) | 2,081 |
-| Facebook (Reels) | 279 | 0 |
+| YouTube | 162,407 | — |
+| Instagram | (needs insights permission) | 2,742 |
+| Facebook (Reels) | 456 | 5 |
 
 ## By posting hour (BDT)
 
 | Hour | Avg score | Posts |
 |---|---|---|
-| 00:00 | 959 | 5 |
-| 01:00 | 3169 | 5 |
-| 04:00 | 4227 | 5 |
-| 05:00 | 4797 | 3 |
-| 07:00 | 1501 | 24 |
-| 08:00 | 2355 | 3 |
-| 10:00 | 5362 | 7 |
-| 13:00 | 2557 | 18 |
-| 16:00 | 4830 | 9 |
-| 17:00 | 3013 | 4 |
-| 19:00 | 1634 | 15 |
-| 20:00 | 2114 | 2 |
-| 21:00 | 346 | 1 |
-| 22:00 | 4072 | 8 |
+| 01:00 | 3427 | 9 |
+| 04:00 | 6323 | 9 |
+| 07:00 | 3391 | 20 |
+| 10:00 | 8153 | 9 |
+| 13:00 | 2944 | 15 |
+| 16:00 | 2640 | 13 |
+| 17:00 | 9560 | 2 |
+| 19:00 | 3953 | 6 |
+| 20:00 | 1755 | 2 |
+| 22:00 | 3414 | 13 |
 
 ## Long videos (all time, YouTube views)
 
@@ -75,47 +65,48 @@
 | 2026-11-17 | https://youtu.be/ME90WvSefeI | 3 |
 | 2026-11-18 | https://youtu.be/dPdruREhPBo | 9 |
 | 2026-11-19 | https://youtu.be/5eNHAt2I1oA | 17 |
-| 2026-11-22 | https://youtu.be/-rOuOvbZ2A4 | 11 |
-| 2026-11-29 | https://youtu.be/dstPFhsdZ04 | 8 |
-| 2026-11-30 | https://youtu.be/roOEfgiORL4 | 20 |
+| 2026-11-22 | https://youtu.be/-rOuOvbZ2A4 | 12 |
+| 2026-11-29 | https://youtu.be/dstPFhsdZ04 | 9 |
+| 2026-11-30 | https://youtu.be/roOEfgiORL4 | 21 |
 | 2026-12-06 | https://youtu.be/oYVhHlbv0MY | 7 |
-| 2026-12-06 | https://youtu.be/4QRAohU0tKQ | 577 |
-| 2026-12-12 | https://youtu.be/NPcpYv5e2mI | 32 |
-| 2026-12-13 | https://youtu.be/cIBMgXD_vEU | 65 |
-| 2026-12-14 | https://youtu.be/-POdT7fIcKE | 117 |
-| 2026-12-15 | https://youtu.be/dkuZZANnZZw | 27 |
+| 2026-12-06 | https://youtu.be/4QRAohU0tKQ | 580 |
+| 2026-12-12 | https://youtu.be/NPcpYv5e2mI | 34 |
+| 2026-12-13 | https://youtu.be/cIBMgXD_vEU | 71 |
+| 2026-12-14 | https://youtu.be/-POdT7fIcKE | 119 |
+| 2026-12-15 | https://youtu.be/dkuZZANnZZw | 32 |
+| 2026-12-29 | https://youtu.be/rrVtm1ZZDbY | 0 |
 
-Total long-video views: 974 (watch hours: YouTube Studio → Analytics)
+Total long-video views: 995 (watch hours: YouTube Studio → Analytics)
 
 ## Top 5 posts
 
-1. 2026-12-19 code (photo): score 26,206
-2. 2026-12-18 stopgame (reel): score 11,966
-3. 2026-12-18 yt_stopgame (reel): score 11,024
-4. 2026-12-19 stopgame (reel): score 10,143
-5. 2026-12-19 stopgame (reel): score 9,479
+1. 2026-12-25 statrank (reel): score 19,026
+2. 2026-12-27 code (photo): score 15,925
+3. 2026-12-22 stopgame (reel): score 13,714
+4. 2026-12-25 stopgame (reel): score 13,049
+5. 2026-12-26 stopgame (reel): score 12,324
 
-More of: **meme** · less of: **—**
+More of: **review_post** · less of: **—** · dropped after 3 flops: **—**
 
 Score = views + 10 × (likes + comments), summed over Facebook, Instagram and YouTube.
 
 ## Followers
 
-IG 4053 · FB 3742 · YT 2220 subs, 1,893,441 views
+IG 4132 · FB 3743 · YT 2480 subs, 2,033,954 views
 
 ## IG collab partners
 
 | Partner | Accepted | Pending | Accept % | Status |
 |---|---|---|---|---|
-| eafc_jacobek08 | 330 | 8 | 98% | ok |
-| theeliteelastico | 149 | 113 | 57% | ok |
-| goat_editv | 107 | 120 | 47% | ok |
-| dfx_eafc | 107 | 67 | 61% | ok |
-| elite_fc.02 | 101 | 94 | 52% | ok |
-| __elite.fcm__ | 96 | 38 | 72% | ok |
+| eafc_jacobek08 | 386 | 14 | 96% | ok |
+| theeliteelastico | 161 | 145 | 53% | ok |
+| __elite.fcm__ | 143 | 53 | 73% | ok |
+| elite_fc.02 | 119 | 130 | 48% | ok |
+| goat_editv | 107 | 130 | 45% | ok |
+| dfx_eafc | 107 | 91 | 54% | ok |
 | fcthunder_ea | 18 | 72 | 20% | message him |
 | tazeafc | 12 | 69 | 15% | held |
-| greyfcm | 9 | 23 | 28% | message him |
+| greyfcm | 9 | 36 | 20% | message him |
 | newcomer_fm | 7 | 56 | 11% | held |
 | delete_fc | 7 | 53 | 12% | held |
 | fc_bangladesh_402 | 5 | 10 | 33% | not visible |
@@ -123,18 +114,19 @@ IG 4053 · FB 3742 · YT 2220 subs, 1,893,441 views
 | aftab.fc | 2 | 12 | 14% | held |
 | fc_highlightss | 1 | 17 | 6% | held |
 | hamza.dzn_ | 0 | 5 | 0% | held |
+| joyanta_67 | 0 | 24 | 0% | held |
 
 ## RADAR: FC Mobile outlier Shorts (last 7 days)
 
 | x usual | Views | Length | Creator | Hook |
 |---|---|---|---|---|
-| 101x | 1,413,677 | 32s | VARINDER | Buffon Picks the GREATEST GK of All Time 🧤🐐 #fcmobile #buffon |
-| 65x | 2,265,379 | 13s | Fc Dude 07 | 10,000,000 KM/H Speed in Football?!⚡#fcmobile #football |
-| 60x | 2,753,101 | 24s | TIGERFC | Prime Messi ☠️🔥 #fcmobile #eafcmobile #fifamobile |
-| 56x | 940,307 | 28s | INDIA Fc | prime yashin💀🇷🇺#fcmobile #eafc #eafc26 #fc26 #fc27 #fifamobile #footba |
-| 53x | 2,833,334 | 16s | MANNANX ⚡ | "Sergio Ramos Goal"🤯🔥 #shorts #fcmobile #football |
-| 37x | 678,383 | 19s | Naushad Fc  | Real playstyle of card 🤯 #fifa #fifamobile #eafc #fcmobile #trending # |
-| 31x | 1,571,728 | 24s | LORD FC | Messi Prime 💀🔥 #fcmobile #eafcmobile #fifamobile |
-| 29x | 3,625,287 | 20s | GG GENGAR  | When Neymar Loses His Cool 😳 He Took It Personally! 🥶⚽ #eafcmobile #fc |
-| 26x | 1,845,390 | 20s | VIKINGS FC | Impossible goal #fcmobile |
-| 17x | 665,867 | 20s | TIOXIX | Prime Real Madrid now ☠️🔥 #fcmobile #fifamobile #fifa #eafc #eafifa #f |
+| 341x | 1,102,658 | 22s | Kais_Editz | RONALDO VS PORTUGAL ( Who's Is The Best?) #fcmobile #eafc #fifamobile |
+| 233x | 2,322,018 | 39s | Maroon Smoke YT | Gareth Bale Reveals His FAVOURITE Player!! 🤯🐐 #fcmobile #eafc26 #eafcm |
+| 157x | 1,995,473 | 9s | Fc insider | IS THE NEW PETR ČECH THE BEST GK IN FC MOBILE? 👀 #fcmobile #football # |
+| 89x | 3,011,344 | 43s | Peak FC | Njr LM10 CR7 #fcmobile #football #viralshorts #neymar #messi #ronaldo |
+| 72x | 3,444,503 | 16s | FARDIN•FC⚡ | Prime Ronaldinho x Neymar💀🥶 #shorts #eafifa #fifamobile #fifa #fcmobil |
+| 60x | 1,770,298 | 22s | Tekar Gamer 🎮 | Neymar jr or Ronaldo 🤔👑🥶 #fcmobile #eafc27 #battels #neymarjr #cristia |
+| 45x | 2,429,070 | 17s | KRIZYTH | Ronaldo prime time bicycle kick 😱 #shorts #football #fcmobile |
+| 35x | 1,685,470 | 15s | FARDIN•FC⚡ | Prime Haaland ☠️🥶 #shorts #eafifa #fifamobile #fifa23 #fcmobile24 #fif |
+| 33x | 1,135,729 | 26s | J_N | Courtois's Dribbling..🥶💔 #fcmobile #fifa #fifamobile #eafc #fc24 #fc25 |
+| 33x | 4,115,318 | 12s | iStephan Clips | Yamal 🆚 Prime Marcelo Part 2 #shorts #football |

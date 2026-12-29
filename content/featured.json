@@ -4123,8 +4123,8 @@
   "Campbell|Ferdinand",
   "Pelé|Zico"
  ],
- "growth_week": "2026-W52",
- "boost": "meme",
+ "growth_week": "2026-W53",
+ "boost": "review_post",
  "drop": null,
  "xi_week": {
   "start": "2026-12-13",
@@ -4519,5 +4519,6 @@
  "gs_day": "2026-12-24",
  "gs_cards": {
   "f30925128": "2026-12-24"
- }
+ },
+ "flops": ""
 }
