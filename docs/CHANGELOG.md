@@ -3,11 +3,6 @@
 One block per day: what changed, why, and what was decided NOT to do. Newest first.
 Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a day (first message of the day) before suggesting anything.
 
-## 29 Dec 2026
-- **Stop games: challenge text** (owner idea): bottom line takes turns between a dare ("99% FAIL ON THE FIRST TRY" + 4 others, one per game) and "STOP WHEN THEY MATCH"; dare is on screen first (`motion.DARES`). From the 1 AM game on 30 Dec. 99% is a hook, not a measured number. Judge 5 Jan: stop-game medians vs 22-29 Dec.
-- **Cloud:** a run hung 38 min in "Install", so Draft D long was 33 min late (8:33 PM). Install now has time limits + 3 tries; if it still fails, the next run starts at once.
-- **CMT:** 11 YouTube replies, Facebook 0 waiting, Instagram paused until 2 Jan.
-
 ## Switched OFF (don't suggest these again without new numbers)
 - ATB meme (9 Dec: ~430 views, 0 follows) · teaser (9 Dec: 92 views) · old cards battles (11 Dec: median 760)
 - Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; owner brings packs back 28 Dec with NEW recordings)
@@ -15,6 +10,11 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - Daily green screen (12 Dec; Thursday reveal only)
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
+
+## 29 Dec 2026
+- **Stop games: challenge text** (owner idea): bottom line takes turns between a dare ("99% FAIL ON THE FIRST TRY" + 4 others, one per game) and "STOP WHEN THEY MATCH"; dare is on screen first (`motion.DARES`). From the 1 AM game on 30 Dec. 99% is a hook, not a measured number. Judge 5 Jan: stop-game medians vs 22-29 Dec.
+- **Cloud:** a run hung 38 min in "Install", so Draft D long was 33 min late (8:33 PM). Install now has time limits + 3 tries; if it still fails, the next run starts at once.
+- **CMT:** 11 YouTube replies, Facebook 0 waiting, Instagram paused until 2 Jan.
 
 ## 28 Dec 2026, 11:50 PM (pack Shorts longer and calmer)
 - Owner: the draft Shorts are too short and skip the openings too fast. All 4 re-cut and replaced on the release: Draft D 38 -> 46 s, Draft C 28 -> 43 s, Capricorn 23 -> 37 s, Winter Sale 22 -> 37 s. Every row now stays about 1.2 s or more, 3-card picks 2.5 s, more flag / position suspense.
