@@ -18,7 +18,12 @@ Y, W_, R = (255, 225, 0), (255, 255, 255), (255, 60, 60)
 X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
 UNIFORM = ["-vf", "scale=1920:1080:out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
-VOX = "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.1,alimiter=limit=0.9"
+VOX = "highpass=f=80,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,equalizer=f=3000:t=q:w=1:g=4,volume=1.7,alimiter=limit=0.95:level=0"
+
+
+def cl(n):
+    """ATB clip: the Flow set made for packs, else the big set (real shouts: p_044 LET'S GO, p_046 / 01_shocked NO WAY, p_042 ARE YOU KIDDING ME). Look at the frames first: p_047 has blurred sides."""
+    return next(p for p in (d / f"{n}.mp4" for d in (CL, ROOT / "assets" / "atb_pack", ROOT / "assets" / "atb_clips")) if p.exists())
 
 
 def use(k):
@@ -99,12 +104,12 @@ def short_seg(k):
         c = plate(s, 104, Y if j == len(caps) - 1 else W_, 1000); q = OUT / f"s{k:02d}_{j}.png"; c.save(q); caps_in += ["-i", q]
         vf += f";[v{j}][{3 + j}:v]overlay=(W-w)/2:{600 - c.height}:enable='between(t,{t0},{t1})'[v{j + 1}]"
     x, y, w, h = CROP[crop]
-    ff("-ss", a, "-t", b - a, "-i", SRC, "-ss", cs, "-i", CL / f"{clip}.mp4", "-i", p, *caps_in, "-filter_complex",
+    ff("-ss", a, "-t", b - a, "-i", SRC, "-ss", cs, "-i", cl(clip), "-i", p, *caps_in, "-filter_complex",
        f"[0:v]setpts=(PTS-STARTPTS)/{sp},fps=30,tpad=stop_mode=clone:stop_duration=6,split[r1][r2];"
        f"[r1]scale=-2:240,crop=135:240,boxblur=5:2,scale=1080:1920,eq=brightness=-0.2,setsar=1[bg];[r2]crop={w}:{h}:{x}:{y},scale=1080:580:flags=lanczos,eq=saturation=1.12:contrast=1.04[g];"
        f"[1:v]setpts=PTS-STARTPTS,fps=30,scale=1138:640,crop=1080:620:29:0,tpad=stop_mode=clone:stop_duration=6[t];"
        f"[bg][g]overlay=0:870[b1];[b1][t]overlay=0:0[b2];[b2][2:v]overlay=0:0[v0]{vf};"
-       f"[0:a]asetpts=PTS-STARTPTS,atempo={sp},volume=0.55,apad[ga];[1:a]asetpts=PTS-STARTPTS,{VOX},volume={voice},apad[va];[ga][va]amix=inputs=2:normalize=0[a]",
+       f"[0:a]asetpts=PTS-STARTPTS,atempo={sp},volume={.3 if voice else .55},apad[ga];[1:a]asetpts=PTS-STARTPTS,{VOX},volume={voice},apad[va];[ga][va]amix=inputs=2:normalize=0[a]",
        "-map", f"[v{len(caps)}]", "-map", "[a]", "-t", f"{dur:.3f}", "-threads", 3, *X264, OUT / f"s{k:02d}.mp4")
     return dur
 
@@ -138,7 +143,7 @@ def full(clip, a, b, caps, out):
     for j, s in enumerate(caps):
         c = plate(s, 170, Y if j == n - 1 else W_, 1500); q = out.with_name(f"{out.stem}_{j}.png"); c.save(q); ins += ["-i", q]
         vf += f";[v{j}][{j + 1}:v]overlay=(W-w)/2:H-h-40:enable='between(t,{(b - a) * .47 * j},{(b - a) * (.47 if j < n - 1 else 1)})'[v{j + 1}]"
-    ff("-ss", a, "-t", b - a, "-i", CL / f"{clip}.mp4", *ins, "-filter_complex", vf + f";[0:a]{VOX}[a]", "-map", f"[v{n}]", "-map", "[a]", "-threads", 3, *X264, out)
+    ff("-ss", a, "-t", b - a, "-i", cl(clip), *ins, "-filter_complex", vf + f";[0:a]{VOX}[a]", "-map", f"[v{n}]", "-map", "[a]", "-threads", 3, *X264, out)
 
 
 def long_main():
@@ -147,10 +152,11 @@ def long_main():
     ins = ["-ss", A, "-t", B - A, "-i", SRC, "-stream_loop", -1, "-t", B - A, "-i", OUT / "idle.mp4"]
     vf = ("[0:v]setpts=PTS-STARTPTS,fps=30,scale=1920:905:flags=lanczos,eq=saturation=1.12:contrast=1.04,pad=1920:1080:0:0:0x080A18,setsar=1[g];"
           "[1:v]pad=492:282:6:6:0xFFE100[c0];[g][c0]overlay=20:610[v0]")
-    af, mix, i, v = "[0:a]volume=0.6[ga]", "[ga]", 2, 0
+    duck = "+".join(f"between(t,{t - A},{t - A + b - a})" for t, _, a, b, _ in LONG)      # game sound drops while ATB shouts
+    af, mix, i, v = f"[0:a]volume=0.6,volume=0.4:enable='{duck}'[ga]", "[ga]", 2, 0
     for t, clip, a, b, caps in LONG:
         T, D = t - A, b - a
-        ins += ["-ss", a, "-t", D, "-i", CL / f"{clip}.mp4"]
+        ins += ["-ss", a, "-t", D, "-i", cl(clip)]
         vf += f";[{i}:v]setpts=PTS-STARTPTS+{T}/TB,fps=30,scale=720:405,pad=732:417:6:6:0xFFE100[c{i}];[v{v}][c{i}]overlay=20:475:enable='between(t,{T},{T + D})':eof_action=pass[v{v + 1}]"
         af += f";[{i}:a]asetpts=PTS-STARTPTS,{VOX},aresample=48000,adelay={int(T * 1000)}:all=1[a{i}]"; mix += f"[a{i}]"; i += 1; v += 1
         for j, s in enumerate(caps):

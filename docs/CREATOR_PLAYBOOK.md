@@ -81,6 +81,9 @@ What already works for us (keep): pack openings (score 1,906, best type), review
 **Length**
 - Shorts/Reels: 10–20 s for moments and reveals, 20–30 s for a story.
   Many-pack Shorts (50+ drafts): 35–50 s, every row of cards on screen 1.2 s or more, big pulls play in full, never a row the eye can't read (28 Dec).
+  ATB's voice in pack videos (29 Dec, studied IShowSpeed's openings; energy only, never his voice): beg before the pack ("Come on, come on, please!"),
+  shout each clue as it shows (nation, club, name x3, OVR), complain at once about repeats ("Same guy again, bro!"), loud and short, never the same line twice.
+  Always "LET'S GO!", never "Let us go": write it in capitals in the Flow prompt and listen to the clip before using it.
   Loop the end into the start. Our 11 s stat Reels are fine in length; the content is the problem.
 - Long: 10–18 min, one goal per video, as a series ("Road to 130 OVR #1", "F2P account day 7").
 
