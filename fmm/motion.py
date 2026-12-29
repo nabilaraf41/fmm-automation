@@ -468,6 +468,10 @@ def sc_outro(s):
     return dur, draw
 
 
+DARES = ("99% FAIL ON THE FIRST TRY", "ONLY LEGENDS STOP HIM FIRST TRY", "NOBODY GETS HIM FIRST TRY",
+         "BET YOU MISS THE FIRST TRY", "3 TRIES MAX. CAN YOU?")  # owner 29 Dec: challenge text in every stop game
+
+
 def sc_stopgame(s):
     """Flash cards in a clean loop, with one beat for the named player's card."""
     STEP, dur = 0.11, s.get("dur", 9.0)  # owner 30 Nov: faster switch, more players
@@ -484,6 +488,7 @@ def sc_stopgame(s):
     for k in (0, 13, 14, n // 2, 49, 50, 51, 63, 64, 65):
         if k < n:
             seq[k] = target
+    dare = DARES[(int(time.time() // 86400) + sum(map(ord, s["target"]))) % len(DARES)]
     def draw(t):
         f = background(s.get("theme", "event"))
         paste_center(f, card_img(target, 490), 285, 1045)
@@ -506,7 +511,8 @@ def sc_stopgame(s):
                 d.rectangle((RW / 2 - tw / 2 - 18, tagy - 29, RW / 2 + tw / 2 + 18, tagy + 29), fill=RED)
                 d.text((RW / 2, tagy), "TARGET LOCKED", font=tag, fill=WHITE, anchor="mm")
         if seq[i] != target:
-            headline(f, "STOP WHEN THEY MATCH", tagy, 56, WHITE, None)
+            first = t % 3 < 1.8  # the dare is on screen first, then the rule
+            headline(f, dare if first else "STOP WHEN THEY MATCH", tagy, 64 if first else 56, GOLD if first else WHITE, RED if first else None)
         return f
     return dur, draw
 

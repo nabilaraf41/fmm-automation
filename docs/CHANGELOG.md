@@ -3,6 +3,11 @@
 One block per day: what changed, why, and what was decided NOT to do. Newest first.
 Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a day (first message of the day) before suggesting anything.
 
+## 29 Dec 2026
+- **Stop games: challenge text** (owner idea): bottom line takes turns between a dare ("99% FAIL ON THE FIRST TRY" + 4 others, one per game) and "STOP WHEN THEY MATCH"; dare is on screen first (`motion.DARES`). From the 1 AM game on 30 Dec. 99% is a hook, not a measured number. Judge 5 Jan: stop-game medians vs 22-29 Dec.
+- **Cloud:** a run hung 38 min in "Install", so Draft D long was 33 min late (8:33 PM). Install now has time limits + 3 tries; if it still fails, the next run starts at once.
+- **CMT:** 11 YouTube replies, Facebook 0 waiting, Instagram paused until 2 Jan.
+
 ## Switched OFF (don't suggest these again without new numbers)
 - ATB meme (9 Dec: ~430 views, 0 follows) · teaser (9 Dec: 92 views) · old cards battles (11 Dec: median 760)
 - Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; owner brings packs back 28 Dec with NEW recordings)
