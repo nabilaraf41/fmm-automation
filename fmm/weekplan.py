@@ -40,6 +40,9 @@ def plan(start=None, days=None):
                 except Exception as ex:
                     ctype, players = f"(could not plan: {str(ex)[:40]})", []
                 what = describe(ctype, players, st, day)
+                clip = ready.REELS.get(f"{day:%Y-%m-%d}-{slot}")  # finished pack Short takes this slot
+                if clip:
+                    what = "Pack Short: " + clip[2].splitlines()[0]
                 for p in players[:1] if ctype.startswith("review") else []:
                     st["featured"] += [str(p["id"]), f"{p['name']}|{p['ovr']}|{p['pos']}"]
                 lines.append(f"| {slot[:2]}:{slot[2:]} | {what} |")

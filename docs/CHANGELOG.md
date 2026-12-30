@@ -11,6 +11,13 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 30 Dec 2026
+- **Start + All + GRP:** every post since 29 Dec 4 PM is there on the right platforms, 10 post types test-build fine, cloud chain healthy. Defender vote in 30 groups, Beckenbauer stop game in 6 video groups.
+- **Plan table (BU):** it showed the normal 10 PM post on days when a finished pack Short takes that slot. Now it shows the pack Short (`weekplan.py`). Only the table was wrong, posting was right.
+- **Numbers:** IG 4,139, FB 3,743, YT 2,510 (passed 2,500). Last 8 days: YT 158,590, IG 159,436, FB 317 views. Stop games lead again (median 3,996 YT / 2,361 IG). First pack Short (Draft D): 1,299 YT / 1,767 IG after 24 h, about the 10 PM median (1,446 / 1,574).
+- **Instagram DM request:** eafc.uzbekistan asks "Shall we accompany?" (looks like a collab offer). Not answered yet; owner decides.
+- **NOT done on purpose:** no slot or format dropped (stop-game slots are judged 6 Jan, pack Shorts 3 Jan), no new Instagram DMs or follows, no partner messages before 9 Jan.
+
 ## 29 Dec 2026
 - **Stop games: challenge text** (owner idea): bottom line takes turns between a dare ("99% FAIL ON THE FIRST TRY" + 4 others, one per game) and "STOP WHEN THEY MATCH"; dare is on screen first (`motion.DARES`). From the 1 AM game on 30 Dec. 99% is a hook, not a measured number. Judge 5 Jan: stop-game medians vs 22-29 Dec.
 - **Cloud:** a run hung 38 min in "Install", so Draft D long was 33 min late (8:33 PM). Install now has time limits + 3 tries; if it still fails, the next run starts at once.
