@@ -1,5 +1,5 @@
 // GRP helper for the browser pane on facebook.com (acts only as the FMM Page). Facebook wipes localStorage, so use sessionStorage (same tab):
-// sessionStorage.fmm = JSON {done:[group names already posted today], photo:url, video:url, caps:[..], vcaps:[..], g:<this file>}
+// sessionStorage.fmm = JSON {done:[group names already posted today], photo:url, video:url, ok:["name" of every group in content/fb_groups.json], caps:[..], vcaps:[..], g:<this file>}
 // On each group page: const S=JSON.parse(sessionStorage.fmm);window.R=null;new Function('S','a','return (async()=>{'+S.g+'})()')(S,{kind:'photo'|'video',cap}).then(x=>window.R=x,e=>window.R='ERR '+e)
 // then read window.R. The pane must be on this tab: take 2 tiny screenshots ~15 s after start, or the group list never draws (28 Dec). Photo = host + 9 groups; list can load for 30 s. Good hosts: eafc24, fcmobilevn, 1573453493082183, 1690727485089667.
 const w=ms=>new Promise(r=>setTimeout(r,ms)),lab=x=>(x.getAttribute('aria-label')||x.innerText||'').trim();
@@ -26,6 +26,7 @@ if(!v){
   total=all().length;const left={};S.done.forEach(n=>left[n]=(left[n]||0)+1);S.skip=[];
   for(const c of all()){const n=nm(c);if(got.length>=9)break;
     if(/BDFC|FCMBD|FMBD/i.test(n)||c.disabled)continue;
+    if(!S.ok.includes(n))continue; // 30 Dec: the list also offers groups the Page has not joined
     if(left[n]){left[n]--;continue} if(n==host())continue;
     c.click();await w(300);if(c.checked)got.push(n)}
   [...document.querySelectorAll('[role=button],[aria-label]')].filter(x=>lab(x)=='Done'&&x.offsetParent).pop().click();await w(1500);
