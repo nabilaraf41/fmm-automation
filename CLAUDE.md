@@ -110,6 +110,7 @@ give click-by-click steps and copy-paste commands.
   `poster.env()`. If a cloud secret is lost: `gh secret set NAME -R nabilaraf41/fmm-automation < file` (never echo values).
 - Creating repos / uploading may be blocked for Claude: give the owner the command to run.
 - Reviews are original FMM wording from stats (FMM Player Review Standard); never copy RenderZ/forum text.
+- Always follow every creator / collaborator we talk with (owner 31 Dec); Instagram follows only from 9 Jan, max 2 a day.
 - No engagement bait ("tag a friend", "react to vote"); FB Groups stay manual.
 
 ## Where it runs
