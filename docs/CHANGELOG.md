@@ -31,7 +31,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Telegram link everywhere else:** Instagram bio text, Facebook Page Links, YouTube channel links. First channel post is live (4 working codes); swipe + single photo tested in a private chat with the bot. Fixed: the manual codes workflow failed once because it loaded the Facebook settings first. NOT possible: posting to the Instagram channel "FMM 📌" (phone app only), so the owner shares codes there himself; a clickable Telegram link in the Instagram profile is also phone app only.
 - **Codes page made compact (owner: "too much zoomed"):** same address, smaller logo / text / cards, all 5 codes on one phone screen, two columns on a computer, every link visible without opening menus. No new website was made: nabilaraf41.github.io (30 Oct) only got a Telegram link and was left as it is; its privacy + terms pages stay.
 - **One website for fans (owner):** only nabilaraf41.github.io/fmm-codes is shared. The plain nabilaraf41.github.io page is NOT deleted: Google's YouTube upload app uses its home + privacy pages. Never give anyone its link.
-- **Website features picked (owner):** list in docs/WEBSITE_PLAN.md, build on Wed 6 Jan. NOT built now (low credits this week). Card checker's name tag now points to the codes page.
+- **Website features picked (owner):** list in docs/WEBSITE_PLAN.md, first 20 on Wed 6 Jan, the other 19 on Wed 13 Jan (47-50 added). NOT built now (low credits this week). Card checker's name tag now points to the codes page.
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026

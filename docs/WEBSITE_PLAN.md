@@ -1,6 +1,10 @@
 # Codes page plan (owner's picks, 31 Dec 2026)
 
-**Build on Wednesday 6 Jan 2027, not before** (low credits this week). Only site: nabilaraf41.github.io/fmm-codes (repo `fmm-codes`, edit `codespage.py`). Keep it compact.
+**Two Wednesdays (owner, 31 Dec), not before (low credits this week):**
+- **Wed 6 Jan 2027, first 20:** 1, 2, 3, 5, 6, 7, 9, 10, 17, 47, 48, 49, 50, then 21-27
+- **Wed 13 Jan 2027, the other 19:** 28-46
+
+Only site: nabilaraf41.github.io/fmm-codes (repo `fmm-codes`, edit `codespage.py`). Keep it compact.
 
 **Codes page: YES**
 - 1 "NEW" badge on codes from the last 24 hours
@@ -20,6 +24,4 @@
 - 31 best formations (H2H, VSA, Manager Mode), 32 squad builder with share picture, 33 pack simulator, 34 guess the player, 35 daily this or that, 36 draft pack odds from his own openings, 37 event countdowns (confirmed dates only), 38 daily reset timer, 39 beginner guide, 40 saving tips
 - 41 latest Short, 42 latest Instagram posts, 43 follower counts, 44 Work with FMM, 45 partner creators, 46 Bangla / Hindi / Portuguese / Indonesian
 
-**Not answered yet, ask on 6 Jan:** 47 Google search, 48 link preview picture, 49 install like an app, 50 visitor counter.
-
-**Order:** codes page items first, then the Players and Cards page (21-30), then the tools and the rest, a few at a time so credits last.
+**47-50: YES (owner):** 47 better Google results, 48 link preview picture, 49 install like an app + works offline, 50 visitor counter (free, no personal data).
