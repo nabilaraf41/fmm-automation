@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "content" / "players_db.json"
 CARDS = ROOT / "assets" / "cards" / "rz"
 LIST_URL = "https://renderz.app/players?sortType=added&sortDirection=DESC"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; FMM-watcher/1.0; +https://nabilaraf41.github.io/)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; FMM-watcher/1.0; +https://nabilaraf41.github.io/fmm-codes/)"}
 
 STAT_NAMES = {"acc": "Acceleration", "spd": "Sprint Speed", "fin": "Finishing", "sho": "Shot Power", "lsa": "Long Shots",
               "pos": "Positioning", "vol": "Volleys", "hea": "Heading", "spa": "Short Passing", "lpa": "Long Passing",

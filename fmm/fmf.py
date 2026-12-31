@@ -9,7 +9,7 @@ import io, json, re, urllib.request
 from fmm import renderz
 
 URL = "https://fcmobileforum.com/players"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; FMM-watcher/1.0; +https://nabilaraf41.github.io/)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; FMM-watcher/1.0; +https://nabilaraf41.github.io/fmm-codes/)"}
 ATTR = {"acceleration": "acc", "sprintSpeed": "spd", "finishing": "fin", "shotPower": "sho", "longShot": "lsa",
         "positioning": "pos", "volleys": "vol", "headingAccuracy": "hea", "shortPassing": "spa", "longPassing": "lpa",
         "vision": "vis", "crossing": "cro", "curve": "cur", "dribbling": "dri", "agility": "agi", "balance": "bal",
