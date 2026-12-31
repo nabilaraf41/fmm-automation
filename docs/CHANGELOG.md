@@ -23,6 +23,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **CHK:** photo types, Prime, Card vs real life, VS, formation and green screen test-built, all OK. Group counts saved as stats_31dec.
 - **Thursday packs + Flow credits (owner):** he uploads pack recordings every Thursday. I tell him the Flow balance and ask before spending. 132 credits now, reset 9 Jan. Max 80 on 7 Jan, then 160 a week, 200 for TOTY, 210 reserve (docs/memory/fmm-flow-weekly-credits.md).
 - **Rule (owner):** always follow every creator / partner we talk with. Instagram follows start again 9 Jan, max 2 a day. Replied to eafc.uzbekistan (already followed).
+- **PC space (owner):** pack work files and AI models moved from C: to `D:\FMM Data`, old paths linked, every file compared, tools tested. The cloud is not affected.
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026
