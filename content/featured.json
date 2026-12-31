@@ -4597,12 +4597,13 @@
   "maguire": "I tried Maguire at ST and..... 😂"
  },
  "gs_used": {
-  "box_reveal": 1
+  "box_reveal": 2
  },
  "gs_last": "box_reveal",
- "gs_day": "2026-12-24",
+ "gs_day": "2026-12-31",
  "gs_cards": {
-  "f30925128": "2026-12-24"
+  "f30925128": "2026-12-24",
+  "f24050896": "2026-12-31"
  },
  "flops": ""
 }
