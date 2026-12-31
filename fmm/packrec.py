@@ -105,6 +105,31 @@ LONG_A = [(0.4, "last", 0.0, 2.5, ["39 DRAFTS", "PICK 1 OF 3!"]), (8.4, "degea",
           (137.2, "nothing", 0.0, 2.4, ["I TOOK DEBAST. YOU?"])]
 COUNT_A = [(A_A, 0, 0), (6.0, 1, 0), (18.0, 11, 0), (42.0, 21, 0), (80.0, 31, 0), (128.0, 39, 0), (136.8, 39, 1)]
 
+# --- Winter Wonders Draft E, 230 drafts, 4x Remy + De Jong, no Cech (31 Dec). Copies on C: (E: is full), 1920 wide
+CP = Path("C:/Users/Admin/fmm_packs")
+CROP_E = {"menu": (336, 20, 1564, 840), "mid": (152, 0, 1616, 868), "cards": (190, 100, 620, 333), "top": (190, 120, 480, 258), "page": (60, 20, 1000, 537), "walk": (220, 30, 1480, 795)}
+SHORT_E = [
+    (0.2, 2.3, 1, "menu", "p_044", 2.9, 1, 0, 0, 2.7, [("230 DRAFTS", 0, 1.1), ("FOR ČECH 124!", 1.1, 3)]),
+    (5.4, 6.8, 1, "mid", "last", 0.0, 0, 0, 0, 0, []), (7.9, 8.4, 1, "cards", "last", 1.2, 0, 10, 0, 1.3, []),
+    (18.2, 21.2, 1.1, "mid", "degea", 0.0, 0, 20, 0, 0, []), (23.0, 24.2, 1, "top", "p_046", 2.1, 1, 30, 1, 1.35, [("NO WAY!", 0, 3)]), (25.0, 26.0, 1, "page", "last", 0.4, 0, 30, 1, 1.6, [("RÉMY 122!", 0, 3)]),
+    (34.9, 35.4, 1, "cards", "last", 1.2, 0, 40, 1, 1.2, []), (43.0, 43.3, 1, "cards", "nothing", 2.6, 1, 50, 1, 3.1, [("NOTHING...", 0, 1.3), ("ABSOLUTELY NOTHING!", 1.3, 3.1)]),
+    (70.2, 70.6, 1, "cards", "degea", 1.1, 0, 90, 1, 1.3, []),
+    (73.0, 74.2, 1, "mid", "last", 0.0, 0, 90, 1, 0, []), (76.4, 77.9, 1, "mid", "last", 0.6, 0, 90, 1, 0, []), (79.6, 80.25, 1, "top", "degea", 5.8, 1, 100, 2, 1.65, [("RÉMY AGAIN?", 0, 2)]),
+    (82.6, 84.0, 1, "mid", "degea", 0.0, 0, 100, 2, 0, []), (91.6, 97.9, 1.3, "walk", "last", 0.0, 0, 100, 2, 0, [("WAIT... BARCELONA?", 2.7, 4.8)]), (98.2, 100.7, 1, "walk", "p_044", 2.9, 1, 110, 3, 2.75, [("DE JONG 123!", 0, 1.3), ("LET'S GO!", 1.3, 3)]),
+    (120.0, 120.4, 1, "cards", "last", 0.0, 0, 140, 3, 1.2, []), (139.4, 139.7, 1, "cards", "last", 1.2, 0, 170, 3, 1.2, []),
+    (145.6, 147.1, 1, "mid", "degea", 0.6, 0, 170, 3, 0, []), (148.6, 148.9, 1, "top", "p_042", 3.6, 1, 180, 4, 2.3, [("RÉMY AGAIN?!", 0, 1.2), ("ARE YOU KIDDING ME?", 1.2, 3)]),
+    (165.9, 166.1, 1, "cards", "last", 0.0, 0, 210, 4, 1.2, []),
+    (172.6, 176.2, 1, "mid", "last", 2.6, 1, 220, 4, 0, [("LAST 10 DRAFTS...", 0, 2.0), ("COME ON, PLEASE!", 2.0, 3.6)]),
+    (177.0, 177.5, 1, "top", "01_shocked", 2.4, 1, 230, 5, 1.35, [("RÉMY... NO WAY!", 0, 3)]),
+    (178.2, 181.0, 1, "menu", "nothing", 0.0, 0, 230, 5, 2.8, [("230 DRAFTS...", 0, 1.3), ("AND NO ČECH!", 1.3, 3)]),
+]
+A_E, B_E = 0.2, 181.0
+LONG_E = [(23.0, "p_046", 2.1, 3.6, ["RÉMY 122! NO WAY!"]), (56.6, "nothing", 2.6, 5.8, ["NOTHING...", "ABSOLUTELY NOTHING!"]), (80.0, "degea", 5.8, 7.5, ["RÉMY AGAIN? SERIOUSLY?"]),
+          (98.2, "p_044", 2.9, 5.65, ["DE JONG 123!", "LET'S GO!"]), (148.5, "p_042", 3.6, 5.9, ["RÉMY AGAIN?!", "ARE YOU KIDDING ME?"]), (172.6, "last", 2.6, 6.2, ["LAST 10 DRAFTS...", "COME ON, PLEASE!"]),
+          (177.0, "01_shocked", 2.4, 3.85, ["RÉMY... NO WAY!"])]
+COUNT_E = [(A_E, 0, 0), (7.2, 10, 0), (14.4, 20, 0), (22.2, 30, 1), (34.2, 40, 1), (42.2, 50, 1), (51.0, 60, 1), (56.4, 70, 1), (63.4, 80, 1), (69.6, 90, 1), (79.0, 100, 2), (87.2, 110, 3),
+           (108.8, 120, 3), (113.6, 130, 3), (120.0, 140, 3), (125.8, 150, 3), (132.2, 160, 3), (139.4, 170, 3), (148.2, 180, 4), (153.9, 190, 4), (160.2, 200, 4), (165.8, 210, 4), (171.4, 220, 4), (177.0, 230, 5)]
+
 # covers: big text, second text, card letters, card treatment (x = crossed out, ? = hidden)
 _BIG = {"R": RZ / "f24056304.png", "S": RZ / "f30925130.png", "V": RZ / "f30924902.png", "J": RZ / "f24056110.png",
         "T": RZ / "24053844.png", "B": PK / "debast.png", "W": RZ / "f24055404.png"}
@@ -123,5 +148,8 @@ REC = {
     "a": dict(OUT=PK / "a", RAW=PK / "A30.mp4", SRC=PK / "A30s.mp4", CARD=_BIG, PULLS="", WANT="", CROP=CROP_A, SHORT=SHORT_A, LONG=LONG_A, COUNT=COUNT_A, A=A_A, B=B_A, TOTAL=39, STAMP=.2, SUB=(540, "WHO WOULD YOU TAKE?", 100),
               HEAD=[(99, "WINTER SALE DRAFT", W_)],
               COVER=("PICK ONE", "WHO DO YOU TAKE?", "TWB", "")),
+    "e": dict(OUT=CP / "e", RAW=CP / "E30.mp4", SRC=CP / "E30s.mp4", CARD={"R": RZ / "f30925140.png", "J": RZ / "f24056318.png", "H": RZ / "f30925104.png"}, PULLS="RRJRR", WANT="H", CROP=CROP_E, SHORT=SHORT_E,
+              LONG=LONG_E, COUNT=COUNT_E, A=A_E, B=B_E, TOTAL=230, STAMP=1.3, SUB=None, HEAD=[(len(SHORT_E) - 2, "230 DRAFTS FOR ČECH", W_), (99, "NO ČECH", R)],
+              OPEN=("p_044", 2.9, 5.65, ["230 DRAFTS", "FOR ČECH 124!"]), CLOSE=("last", 0.0, 2.5, ["230 DRAFTS", "WORTH IT?"]), COVER=("230 DRAFTS", "NO ČECH?!", "H", "x")),
     "all": dict(OUT=PK / "all", CARD=_BIG, COVER=("349 DRAFTS", "WORTH IT?!", "JSR", "")),  # one long video of all four (owner 28 Dec: yes)
 }

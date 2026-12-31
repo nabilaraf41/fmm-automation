@@ -20,6 +20,12 @@ What was your best pull from Winter Wonders? 👇
 How many drafts did your best pull take? 👇
 
 {TAGS}"""),
+         "2026-12-31-1300": ("draft_e_short", "pack", f"""230 DRAFTS for ČECH 124... and he said NO 😭
+
+Rémy 122 came FOUR times, De Jong 123 once. New Winter Wonders Draft E, Čech 124 never showed up 💔
+Čech, De Jong or Rémy: who do you want most? 👇
+
+{TAGS}"""),
          "2026-12-31-2200": ("draft_a_short", "pack", f"""Vitinha, Debast or Wood: who would you take? 🤔
 
 39 Winter Sale drafts, pick 1 of 3 every time. The last one gave me three 122s 👀
