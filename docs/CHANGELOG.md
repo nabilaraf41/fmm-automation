@@ -18,6 +18,9 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **CYCLE:** FARDINFC, Devansh, TIGERFC, Shrinu FC, IND InSANE invited on 3 more Shorts (14 invites; FARDINFC missed one). Sheet updated. Other partners pending since 22 Dec: not re-invited today.
 - **Instagram inbox:** nothing from partners or shops; one rude picture request ignored. eafc.uzbekistan accepted its first invite (4 AM post).
 - **GRP:** TOTY midfielder vote in 32 groups, Casillas stop game in 6 video groups. **GRPS:** 30 Dec counts kept, next count Mon 4 Jan.
+- **Long videos exactly at 8 PM** (`ready.py`): the 30 Dec one went out at 8:41 PM, because a cloud run starts only every ~55 min. The run before 8 PM now waits for the time.
+- **Thursday green screen** (`greenscreen.py`): it called an old card "just dropped" when no new card came that week. Old card = "What's in the box?" now.
+- **CHK:** photo types, Prime, Card vs real life, VS, formation and green screen test-built, all OK. Group counts saved as stats_31dec.
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026

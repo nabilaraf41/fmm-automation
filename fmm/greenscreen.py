@@ -101,7 +101,7 @@ def card_for(state):
 def hook_for(template, p, new):
     name = f"{p['ovr']} {p['name']}"
     if template == "box_reveal":
-        return f"New {name} just dropped"
+        return f"New {name} just dropped" if new else "What's in the box?"  # 31 Dec: an old card was called new
     return f"Me when I pack {name}" if new else f"Me seeing {name} in my squad"
 
 
@@ -122,7 +122,8 @@ def post_due(now=None):
     who = f"{p['ovr']} {p.get('pos', '')} {p['name']}".replace("  ", " ")
     cap = (f"{hook_for(t, p, new)} 😂\n\nWould you take {who}? Yes or no 👇\n\n#FCMobile #EAFC #FCMobileMemes #FMM"
            if t != "box_reveal" else
-           f"📦 New card reveal: {who} 🔥\n\nIs it worth your gems? 👇\n\n#FCMobile #EAFC #NewCard #FMM")
+           (f"📦 New card reveal: {who} 🔥\n\nIs it worth your gems? 👇\n\n#NewCard" if new else
+            f"📦 What's in the box? {who} 🔥\n\nKeep him or open another one? 👇\n\n#PackOpening") + " #FCMobile #EAFC #FMM")
     res = poster.post("reel", out, cap, "both", "greenscreen")
     st = slots.load_state()
     used = st.setdefault("gs_used", {})
