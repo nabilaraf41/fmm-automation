@@ -18,8 +18,10 @@ TOP10 = {"statrank", "rank10", "podium", "shardguide"}
 
 
 def token():
-    from fmm import poster
-    return os.environ.get("TELEGRAM_BOT_TOKEN") or poster.E.get("TELEGRAM_BOT_TOKEN")
+    if os.environ.get("TELEGRAM_BOT_TOKEN"):
+        return os.environ["TELEGRAM_BOT_TOKEN"]
+    from fmm import poster  # PC: .env
+    return poster.E.get("TELEGRAM_BOT_TOKEN")
 
 
 def wanted(kind, name, ctype):
