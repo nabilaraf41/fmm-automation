@@ -28,6 +28,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Chat export (owner):** `fmm/export_chat.py` has a `SKIP` list; chat 4682857a is never exported again. Don't remove it. Other chats export as before.
 - **Telegram fan channel posts by itself (owner):** bot @fcmobilemania_bot (admin of t.me/fcmobilemania only, post rights only), `fmm/telegram.py`, called at the end of `poster.post` / `post_carousel`. Sends codes, new cards, Top 10s (photos + swipe posts; no Reel copies, no hashtags, no "Comment CODES"). A Telegram failure never touches the main post. Key = GitHub Secret + .env `TELEGRAM_BOT_TOKEN`. Workflow "FMM Telegram codes" (by hand) sends the working-codes list.
 - **Telegram link** on nabilaraf41.github.io and the codes page. The codes page repo is public, edit `codespage.py`, not index.html.
+- **Telegram link everywhere else:** Instagram bio text, Facebook Page Links, YouTube channel links. First channel post is live (4 working codes); swipe + single photo tested in a private chat with the bot. Fixed: the manual codes workflow failed once because it loaded the Facebook settings first. NOT possible: posting to the Instagram channel "FMM 📌" (phone app only), so the owner shares codes there himself; a clickable Telegram link in the Instagram profile is also phone app only.
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026
