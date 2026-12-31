@@ -43,6 +43,12 @@ Tell me your pick and why 👇
 70 Stellar Capricorn drafts for Vidić 124, and one pack changed everything 👀
 Is Capricorn worth your drafts? 👇
 
+{TAGS}"""),
+         "2027-01-04-2200": ("draft_b_short", "pack", f"""140 DRAFTS for PELÉ 124... then the game said STOP 😭
+
+Shevchenko 123 and Lampard 123 came, but no Pelé, no Kempes, no Kahn, no Iniesta. Winter Sale Special Draft B, limit reached 💔
+Shevchenko or Lampard: who are you keeping? 👇
+
 {TAGS}""")}
 LONGS = {"2026-12-29-2000": ("draft_d_long", f"""I Opened 110 Winter Wonders Drafts for 124 HYYPIÄ 😱 | FC Mobile 27
 
@@ -108,7 +114,19 @@ Which draft gave the best cards? Tell me below 👇
 5:18 130 drafts for Shearer 123
 
 {TAGS}""", ["fc mobile pack opening", "349 drafts fc mobile", "winter wonders fc mobile", "stellar capricorn fc mobile", "hyypia fc mobile",
-            "vidic 124", "shearer 123", "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
+            "vidic 124", "shearer 123", "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
+         "2027-01-05-2000": ("draft_b_long", f"""140 Drafts for PELÉ 124... I Hit The LIMIT 😱 | FC Mobile 27
+
+I opened every pack the Winter Sale Special Draft B allows: 140. The goal was Pelé 124, with Iniesta, Kahn and Kempes 124 in there too. Shevchenko 123 and Lampard 123 walked out...
+Was it worth it? Tell me below 👇
+
+0:00 The goal: Pelé 124
+0:31 Shevchenko 123
+1:20 Lampard 123 walkout
+1:48 The last 10 drafts
+
+{TAGS}""", ["fc mobile pack opening", "pele 124", "pele fc mobile", "shevchenko 123", "lampard 123", "iniesta 124", "kahn 124", "winter sale special fc mobile",
+            "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
 
 
 def fetch(name, folder, to):
