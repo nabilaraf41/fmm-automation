@@ -11,6 +11,15 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 31 Dec 2026
+- **3 new pack recordings (owner's DM):** Draft E (230 drafts for Čech 124: 4x Rémy 122, De Jong 123), Draft F (190 drafts, Theo 124 in the last pack), Winter Sale Special B (140 drafts, limit reached: Shevchenko 123, Lampard 123). Every recording gets one Short + one long, all before Thu 7 Jan.
+- **Pack schedule:** Shorts: E today 1 PM, F today 10 PM (best one), A moved to 1 Jan 10 PM, S 2 Jan 10 PM, B 4 Jan 10 PM. Longs at 8 PM (instead of the 7 PM stop game): F 1 Jan, E 2 Jan, 349 drafts 3 Jan, B 5 Jan. The normal post runs by itself if a file is missing.
+- **Pack maker faster** (`packvideo.py`): the counter bar in long videos is one track instead of 23 layers (long E took 35 min).
+- **CYCLE:** FARDINFC, Devansh, TIGERFC, Shrinu FC, IND InSANE invited on 3 more Shorts (14 invites; FARDINFC missed one). Sheet updated. Other partners pending since 22 Dec: not re-invited today.
+- **Instagram inbox:** nothing from partners or shops; one rude picture request ignored. eafc.uzbekistan accepted its first invite (4 AM post).
+- **GRP:** TOTY midfielder vote in 32 groups, Casillas stop game in 6 video groups. **GRPS:** 30 Dec counts kept, next count Mon 4 Jan.
+- **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
+
 ## 30 Dec 2026
 - **Start + All + GRP:** every post since 29 Dec 4 PM is there on the right platforms, 10 post types test-build fine, cloud chain healthy. Defender vote in 30 groups, Beckenbauer stop game in 6 video groups.
 - **Plan table (BU):** it showed the normal 10 PM post on days when a finished pack Short takes that slot. Now it shows the pack Short (`weekplan.py`). Only the table was wrong, posting was right.
