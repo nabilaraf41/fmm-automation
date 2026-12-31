@@ -163,15 +163,17 @@ def long_main():
             c = plate(s, 110, Y if j == len(caps) - 1 else W_, 1080); q = OUT / f"l{i}_{j}.png"; c.save(q); ins += ["-i", q]
             cut = [T, T + D * .45, T + D] if len(caps) > 1 else [T, T + D]
             vf += f";[v{v}][{i}:v]overlay=1330-w/2:640:enable='between(t,{cut[j]},{cut[j + 1]})'[v{v + 1}]"; i += 1; v += 1
+    bars = []
     for j, (t, n, got) in enumerate(COUNT):
         img = Image.new("RGBA", (1920, 175), (8, 10, 24, 255)); d = ImageDraw.Draw(img); d.rectangle((0, 0, 1920, 6), fill=Y)
         d.text((40, 92), "DRAFTS OPENED", font=font("Anton-Regular.ttf", 56), fill=W_, anchor="lm")
         d.text((400, 90), f"{n + BASE}/{TOTAL}" if n <= TOTAL else f"{n} (+{n - TOTAL})", font=font("Anton-Regular.ttf", 96), fill=Y, anchor="lm")
         d.text((800, 92), "BEST PULLS", font=font("Anton-Regular.ttf", 48), fill=W_, anchor="lm")
         slots(img, 1030, 22, 138, got, 126)
-        q = OUT / f"bar{j}.png"; img.save(q); ins += ["-i", q]
-        e = COUNT[j + 1][0] - A if j + 1 < len(COUNT) else 999
-        vf += f";[v{v}][{i}:v]overlay=0:905:enable='gte(t,{t - A})*lt(t,{e})'[v{v + 1}]"; i += 1; v += 1
+        q = OUT / f"bar{j}.png"; img.convert("RGB").save(q)
+        bars.append(f"file '{q.as_posix()}'\nduration {(COUNT[j + 1][0] if j + 1 < len(COUNT) else B + 1) - t:.3f}\n")
+    lst = OUT / "bars.txt"; lst.write_text("".join(bars) + bars[-1].split("\n")[0] + "\n")      # one bar track: 23 separate overlays took 17 minutes
+    ins += ["-f", "concat", "-safe", 0, "-i", lst]; vf += f";[{i}:v]fps=30[bars];[v{v}][bars]overlay=0:905:eof_action=repeat[v{v + 1}]"; v += 1
     n = mix.count("[")
     ff(*ins, "-filter_complex", vf + ";" + af + f";{mix}amix=inputs={n}:normalize=0:duration=first[a]", "-map", f"[v{v}]", "-map", "[a]", "-t", B - A, *X264, OUT / "l1.mp4")
 

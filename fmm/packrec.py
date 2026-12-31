@@ -130,6 +130,28 @@ LONG_E = [(23.0, "p_046", 2.1, 3.6, ["RÉMY 122! NO WAY!"]), (56.6, "nothing", 2
 COUNT_E = [(A_E, 0, 0), (7.2, 10, 0), (14.4, 20, 0), (22.2, 30, 1), (34.2, 40, 1), (42.2, 50, 1), (51.0, 60, 1), (56.4, 70, 1), (63.4, 80, 1), (69.6, 90, 1), (79.0, 100, 2), (87.2, 110, 3),
            (108.8, 120, 3), (113.6, 130, 3), (120.0, 140, 3), (125.8, 150, 3), (132.2, 160, 3), (139.4, 170, 3), (148.2, 180, 4), (153.9, 190, 4), (160.2, 200, 4), (165.8, 210, 4), (171.4, 220, 4), (177.0, 230, 5)]
 
+# --- Winter Wonders Draft F, 190 drafts: Hauge, Kolo Toure, Theo Hernandez 124 in the last ten (31 Dec)
+SHORT_F = [
+    (0.2, 1.9, 1, "menu", "last", 4.5, 1, 0, 0, 2.0, [("190 DRAFTS", 0, .8), ("THEO 124, PLEASE!", .8, 2)]),
+    (6.9, 7.3, 1, "cards", "last", 0.0, 0, 10, 0, 1.3, []), (19.9, 20.3, 1, "cards", "degea", 0.0, 0, 30, 0, 1.2, []),
+    (37.9, 38.3, 1, "cards", "nothing", 2.6, 1, 60, 0, 3.1, [("NOTHING...", 0, 1.3), ("ABSOLUTELY NOTHING!", 1.3, 3.1)]),
+    (41.0, 41.8, 1, "mid", "last", 0.0, 0, 60, 0, 0, []), (44.4, 50.4, 1.4, "walk", "last", 0.6, 0, 60, 0, 0, [("WAIT... NORWAY?", .2, 1.6)]),
+    (50.7, 52.5, 1, "walk", "p_046", 2.1, 1, 70, 1, 2.0, [("HAUGE 122!", 0, 1), ("NO WAY!", 1, 2)]),
+    (63.3, 63.6, 1, "cards", "last", 1.2, 0, 90, 1, 1.2, []), (73.4, 73.8, 1, "cards", "degea", 0.6, 0, 110, 1, 1.2, []),
+    (77.9, 84.2, 1.4, "walk", "last", 0.0, 0, 110, 1, 0, [("CENTRE BACK?", 1.3, 2.6), ("WHO IS THIS?!", 2.8, 4.5)]),
+    (84.6, 86.9, 1, "walk", "two", 1.35, 1, 120, 2, 2.3, [("KOLO TOURÉ 123!", 0, 2.3)]),
+    (106.8, 107.1, 1, "cards", "last", 1.2, 0, 150, 2, 1.2, []), (113.35, 113.6, 1, "cards", "degea", 1.1, 0, 160, 2, 1.2, []), (118.8, 119.2, 1, "cards", "last", 0.0, 0, 170, 2, 1.2, []),
+    (125.1, 128.6, 1, "mid", "last", 2.6, 1, 180, 2, 0, [("LAST 10 DRAFTS...", 0, 2.0), ("COME ON, PLEASE!", 2.0, 3.5)]),
+    (130.2, 136.7, 1.25, "walk", "degea", 0.0, 0, 180, 2, 0, [("FRANCE...", .3, 1.4), ("LEFT BACK?!", 1.7, 2.8), ("IT'S HIM!!!", 3.0, 5.2)]),
+    (136.9, 139.7, 1, "walk", "p_044", 2.9, 1, 190, 3, 2.75, [("THEO 124!!!", 0, 1.3), ("LET'S GO!", 1.3, 3)]),
+    (141.9, 142.8, 1, "cards", "last", 0.4, 0, 190, 3, 2.0, [("190 DRAFTS...", 0, .9), ("WORTH IT?", .9, 2)]),
+]
+A_F, B_F = 0.2, 144.0
+LONG_F = [(37.8, "nothing", 2.6, 5.8, ["NOTHING...", "ABSOLUTELY NOTHING!"]), (50.7, "p_046", 2.1, 3.6, ["HAUGE 122! NO WAY!"]), (84.6, "two", 1.35, 2.7, ["KOLO TOURÉ 123!"]),
+          (125.1, "last", 2.6, 6.2, ["LAST 10 DRAFTS...", "COME ON, PLEASE!"]), (136.9, "p_044", 2.9, 5.65, ["THEO 124!!!", "LET'S GO!"])]
+COUNT_F = [(A_F, 0, 0), (6.8, 10, 0), (14.4, 20, 0), (19.8, 30, 0), (25.8, 40, 0), (31.8, 50, 0), (37.8, 60, 0), (50.7, 70, 1), (58.4, 80, 1), (63.2, 90, 1), (68.5, 100, 1), (73.3, 110, 1), (84.6, 120, 2),
+           (96.0, 130, 2), (101.0, 140, 2), (106.8, 150, 2), (113.2, 160, 2), (118.8, 170, 2), (124.4, 180, 2), (136.9, 190, 3)]
+
 # covers: big text, second text, card letters, card treatment (x = crossed out, ? = hidden)
 _BIG = {"R": RZ / "f24056304.png", "S": RZ / "f30925130.png", "V": RZ / "f30924902.png", "J": RZ / "f24056110.png",
         "T": RZ / "24053844.png", "B": PK / "debast.png", "W": RZ / "f24055404.png"}
@@ -151,5 +173,8 @@ REC = {
     "e": dict(OUT=CP / "e", RAW=CP / "E30.mp4", SRC=CP / "E30s.mp4", CARD={"R": RZ / "f30925140.png", "J": RZ / "f24056318.png", "H": RZ / "f30925104.png"}, PULLS="RRJRR", WANT="H", CROP=CROP_E, SHORT=SHORT_E,
               LONG=LONG_E, COUNT=COUNT_E, A=A_E, B=B_E, TOTAL=230, STAMP=1.3, SUB=None, HEAD=[(len(SHORT_E) - 2, "230 DRAFTS FOR ČECH", W_), (99, "NO ČECH", R)],
               OPEN=("p_044", 2.9, 5.65, ["230 DRAFTS", "FOR ČECH 124!"]), CLOSE=("last", 0.0, 2.5, ["230 DRAFTS", "WORTH IT?"]), COVER=("230 DRAFTS", "NO ČECH?!", "H", "x")),
+    "f": dict(OUT=CP / "f", RAW=CP / "F30.mp4", SRC=CP / "F30s.mp4", CARD={"H": RZ / "f24056426.png", "K": RZ / "f30925136.png", "T": RZ / "f24056306.png"}, PULLS="HKT", WANT="", CROP={**CROP_E, "mid": (167, 0, 1586, 852)}, SHORT=SHORT_F,
+              LONG=LONG_F, COUNT=COUNT_F, A=A_F, B=B_F, TOTAL=190, STAMP=1.0, SUB=(790, "GOAL: THEO 124", 62), HEAD=[(len(SHORT_F) - 3, "190 DRAFTS FOR THEO", W_), (99, "WE GOT HIM!", W_)],
+              OPEN=("last", 4.5, 6.4, ["190 DRAFTS", "THEO 124, PLEASE!"]), CLOSE=("last", 0.0, 2.5, ["190 DRAFTS", "WORTH IT?"]), COVER=("190 DRAFTS", "GOT THEO!", "T", "")),
     "all": dict(OUT=PK / "all", CARD=_BIG, COVER=("349 DRAFTS", "WORTH IT?!", "JSR", "")),  # one long video of all four (owner 28 Dec: yes)
 }

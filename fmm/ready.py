@@ -26,7 +26,13 @@ Rémy 122 came FOUR times, De Jong 123 once. New Winter Wonders Draft E, Čech 1
 Čech, De Jong or Rémy: who do you want most? 👇
 
 {TAGS}"""),
-         "2026-12-31-2200": ("draft_a_short", "pack", f"""Vitinha, Debast or Wood: who would you take? 🤔
+         "2026-12-31-2200": ("draft_f_short", "pack", f"""190 DRAFTS and THEO 124 came in the LAST pack 😱
+
+Hauge 122, Kolo Touré 123, then Theo Hernández 124 in the very last 10 drafts. New Winter Wonders Draft F 🔥
+Theo, Kolo Touré or Hauge: who starts in your team? 👇
+
+{TAGS}"""),
+         "2027-01-01-2200": ("draft_a_short", "pack", f"""Vitinha, Debast or Wood: who would you take? 🤔
 
 39 Winter Sale drafts, pick 1 of 3 every time. The last one gave me three 122s 👀
 Tell me your pick and why 👇
@@ -64,6 +70,32 @@ Would you open 30 more after 100 drafts? Tell me below 👇
 
 {TAGS}""", ["fc mobile pack opening", "winter wonders fc mobile", "shearer fc mobile", "james rodriguez fc mobile", "shearer 123",
             "100 drafts fc mobile", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
+         "2027-01-01-2000": ("draft_f_long", f"""190 Drafts for THEO HERNÁNDEZ 124... The LAST Pack 😱 | FC Mobile 27
+
+I opened 190 packs of the new Winter Wonders Draft F with one goal: Theo Hernández 124. Hauge 122 and Kolo Touré 123 came first, then the last 10 drafts...
+Would you open this draft? Tell me below 👇
+
+0:00 The goal: Theo 124
+0:47 Hauge 122 walkout
+1:21 Kolo Touré 123 walkout
+2:08 The last 10 drafts
+
+{TAGS}""", ["fc mobile pack opening", "theo hernandez 124", "theo hernandez fc mobile", "kolo toure 123", "hauge 122", "winter wonders draft f", "winter wonders fc mobile",
+            "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
+         "2027-01-02-2000": ("draft_e_long", f"""230 Drafts for ČECH 124... Did He Come? 😱 | FC Mobile 27
+
+I opened 230 packs of the new Winter Wonders Draft E for one card: Petr Čech 124. De Jong 123 walked out, and Rémy 122 would not leave me alone 😅
+Čech, De Jong or Rémy: who do you want most? 👇
+
+0:00 The goal: Čech 124
+0:25 First big pull: Rémy 122
+1:16 100 drafts: again?!
+1:33 De Jong 123 walkout
+2:28 180 drafts
+2:55 The last 10 drafts
+
+{TAGS}""", ["fc mobile pack opening", "petr cech 124", "cech fc mobile", "de jong 123", "remy 122", "winter wonders draft e", "winter wonders fc mobile",
+            "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
          "2027-01-03-2000": ("pack_349_long", f"""I Opened 349 Drafts in FC Mobile 27... Was It WORTH IT? 😱
 
 Four drafts, 349 packs, one goal each: Hyypiä 124, Vidić 124, the Winter Sale picks and Shearer 123.
