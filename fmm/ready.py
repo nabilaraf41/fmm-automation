@@ -3,6 +3,7 @@ Files live on the GitHub release "ready-videos" (not in git: 30-90 MB each). Ree
 long = YouTube + Facebook from its hour on (run_cloud). A missing file never leaves a slot empty: the normal post runs."""
 import datetime as dt
 import json
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,11 +143,14 @@ def fetch(name, folder, to):
     return folder / f"{to}.mp4"
 
 
+EARLY = dt.timedelta(minutes=57)  # 31 Dec: the 8 PM long went out at 8:41; the run before it (one starts every ~55 min) now waits for 8:00
+
+
 def long_due(now, log):
     """(name, caption, tags) of a long video whose time came in the last 24 h and that isn't in the log yet."""
     for key, (name, cap, tags) in LONGS.items():
         t = dt.datetime.strptime(key, "%Y-%m-%d-%H%M")
-        if t <= now.replace(tzinfo=None) < t + dt.timedelta(hours=24) and not any(Path(e.get("file", "")).stem == name for e in log):
+        if t - EARLY <= now.replace(tzinfo=None) < t + dt.timedelta(hours=24) and not any(Path(e.get("file", "")).stem == name for e in log):
             return name, cap, tags
     return None
 
@@ -158,6 +162,8 @@ def post_long(now):
         return None
     name, cap, tags = due
     f = fetch(name, ROOT / "output" / "ready", name)
+    t = next(dt.datetime.strptime(k, "%Y-%m-%d-%H%M") for k, v in LONGS.items() if v[0] == name)
+    time.sleep(max(0, (t - dt.datetime.now(now.tzinfo).replace(tzinfo=None)).total_seconds()))
     vid = youtube.upload(f, cap, short=False, tags=tags)[0]
     fb = None
     try:
@@ -175,6 +181,6 @@ def post_long(now):
 
 if __name__ == "__main__":
     at = lambda h, d=29: dt.datetime(2026, 12, d, h, 5)
-    assert long_due(at(20), []) and not long_due(at(19), []) and long_due(at(1, 30), []) and long_due(at(21, 30), [])[0] == "draft_c_long"
+    assert long_due(at(20), []) and long_due(at(19), []) and not long_due(at(18), []) and long_due(at(1, 30), []) and long_due(at(21, 30), [])[0] == "draft_c_long"
     assert not long_due(at(21), [{"file": "/x/output/ready/draft_d_long.mp4"}])
     print("ready: ok")
