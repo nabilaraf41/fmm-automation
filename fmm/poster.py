@@ -19,7 +19,7 @@ LOG = ROOT / "content" / "posted.json"  # committed, so cloud runs remember what
 
 def env():
     """Local: .env file. Cloud (GitHub Actions): environment variables from repository secrets."""
-    e = {k: os.environ[k] for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "IG_USER_ID") if os.environ.get(k)}
+    e = {k: os.environ[k] for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "IG_USER_ID", "TELEGRAM_BOT_TOKEN") if os.environ.get(k)}
     f = ROOT / ".env"
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
@@ -299,6 +299,7 @@ def post_carousel(paths, caption, ctype=None):
     if not done:
         raise RuntimeError(f"all platforms failed: {errors}")
     log({"kind": "carousel", "file": str(paths[0]), **({"type": ctype} if ctype else {}), "caption": caption[:300], **done})
+    tell_telegram("carousel", paths, caption, ctype)
     return done
 
 
@@ -407,6 +408,15 @@ def fb_caption(caption):
     return "\n\n".join(parts[:1] + tags)
 
 
+def tell_telegram(kind, files, caption, ctype):
+    """Fan channel (owner 31 Dec): codes, new cards, Top 10s. Never blocks or repeats the post."""
+    try:
+        from fmm import telegram
+        telegram.share(kind, files, caption, ctype)
+    except Exception as ex:
+        print("telegram skipped:", str(ex)[:120])
+
+
 def cta_comment(done):
     """Same line as the first comment under the new post (Instagram + Facebook). Never blocks the post."""
     for platform, edge in (("instagram", "comments"),):  # 3 Dec: not on Facebook (comment bait)
@@ -504,6 +514,7 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
         raise RuntimeError(f"all platforms failed: {errors}")
     log({"kind": kind, "file": media, **({"type": ctype} if ctype else {}), **(extra or {}), "caption": caption[:300], **done})  # caption: MONITOR.gs compares it with the video
     cta_comment(done)
+    tell_telegram(kind, [media], caption, ctype)
     if pair:  # the photo's Reel on Facebook, Instagram and YouTube Shorts
         # not the same text twice in a row on the Page (FB treats it like spam): Reel gets the hook + hashtags only
         parts = [p for p in caption.split("\n\n") if p.strip()]

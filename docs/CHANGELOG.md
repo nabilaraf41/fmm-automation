@@ -26,6 +26,8 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **PC space (owner):** pack work files and AI models moved from C: to `D:\FMM Data`, old paths linked, every file compared, tools tested. The cloud is not affected.
 - **Telegram (owner):** new account @fc_fmm and public fan channel t.me/fcmobilemania with our name, logo and text. Not done: nothing posts there automatically yet.
 - **Chat export (owner):** `fmm/export_chat.py` has a `SKIP` list; chat 4682857a is never exported again. Don't remove it. Other chats export as before.
+- **Telegram fan channel posts by itself (owner):** bot @fcmobilemania_bot (admin of t.me/fcmobilemania only, post rights only), `fmm/telegram.py`, called at the end of `poster.post` / `post_carousel`. Sends codes, new cards, Top 10s (photos + swipe posts; no Reel copies, no hashtags, no "Comment CODES"). A Telegram failure never touches the main post. Key = GitHub Secret + .env `TELEGRAM_BOT_TOKEN`. Workflow "FMM Telegram codes" (by hand) sends the working-codes list.
+- **Telegram link** on nabilaraf41.github.io and the codes page. The codes page repo is public, edit `codespage.py`, not index.html.
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026
