@@ -21,6 +21,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Long videos exactly at 8 PM** (`ready.py`): the 30 Dec one went out at 8:41 PM, because a cloud run starts only every ~55 min. The run before 8 PM now waits for the time.
 - **Thursday green screen** (`greenscreen.py`): it called an old card "just dropped" when no new card came that week. Old card = "What's in the box?" now.
 - **CHK:** photo types, Prime, Card vs real life, VS, formation and green screen test-built, all OK. Group counts saved as stats_31dec.
+- **Thursday packs + Flow credits (owner):** he uploads pack recordings every Thursday. I tell him the Flow balance and ask before spending. 132 credits now, reset 9 Jan. Max 80 on 7 Jan, then 160 a week, 200 for TOTY, 210 reserve (docs/memory/fmm-flow-weekly-credits.md).
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026
