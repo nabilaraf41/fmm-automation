@@ -209,6 +209,12 @@
    "code": "RECHECK27",
    "reward": "x",
    "date": "2026-12-27 10:58:52"
+  },
+  "FOOTBALLDROP": {
+   "first_seen": "2026-12-31",
+   "code": "FOOTBALLDROP",
+   "reward": "1x Draft Voucher",
+   "date": "31st December"
   }
  },
  "roundups": [
