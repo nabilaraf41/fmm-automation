@@ -25,6 +25,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Rule (owner):** always follow every creator / partner we talk with. Instagram follows start again 9 Jan, max 2 a day. Replied to eafc.uzbekistan (already followed).
 - **PC space (owner):** pack work files and AI models moved from C: to `D:\FMM Data`, old paths linked, every file compared, tools tested. The cloud is not affected.
 - **Telegram (owner):** new account @fc_fmm and public fan channel t.me/fcmobilemania with our name, logo and text. Not done: nothing posts there automatically yet.
+- **Chat export (owner):** `fmm/export_chat.py` has a `SKIP` list; chat 4682857a is never exported again. Don't remove it. Other chats export as before.
 - **Not done:** no new Instagram DMs or follows (pause until 9 Jan); no slot, group or partner dropped.
 
 ## 30 Dec 2026

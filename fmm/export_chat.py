@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHATS = Path.home() / ".claude" / "projects" / "E--Claude-FMM"
+SKIP = ("4682857a",)  # owner 31 Dec: never export these chats
 SECRET = (r"EAA[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|ya29\.[A-Za-z0-9_-]{20,}"
           r"|1//[A-Za-z0-9_-]{30,}|GOCSPX-[A-Za-z0-9_-]{10,}"
           r"|\"(?:refresh_token|client_secret|access_token|token)\"\s*:\s*\"[^\"]{12,}\"")
@@ -16,6 +17,8 @@ SECRET = (r"EAA[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,
 
 def export(src):
     src = Path(src)
+    if src.name.startswith(SKIP):
+        raise SystemExit(f"{src.name[:8]} is on the skip list, not exported")
     out, first, last = [], "", ""
     for line in open(src, encoding="utf-8"):
         try:
@@ -48,7 +51,7 @@ def export(src):
 
 
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else max(CHATS.glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
+    src = sys.argv[1] if len(sys.argv) > 1 else max((p for p in CHATS.glob("*.jsonl") if not p.name.startswith(SKIP)), key=lambda p: p.stat().st_mtime)
     dst, n = export(src)
     assert not re.search(SECRET, dst.read_text(encoding="utf-8")), "secret left in export"  # self-check
     print("saved", dst, "| secrets removed:", n)
