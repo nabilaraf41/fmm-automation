@@ -215,6 +215,12 @@
    "code": "FOOTBALLDROP",
    "reward": "1x Draft Voucher",
    "date": "31st December"
+  },
+  "GOALSETTER": {
+   "first_seen": "2027-01-01",
+   "code": "GOALSETTER",
+   "reward": "118-120 OVR Winter Wonders Player",
+   "date": "1st January"
   }
  },
  "roundups": [
