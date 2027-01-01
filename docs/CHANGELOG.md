@@ -16,6 +16,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Checked:** every other post since 30 Dec is there on its platforms; the Top 10 and the GOALSETTER code reached Telegram by themselves, once each. TOTY votes / concepts test-build fine.
 - **Emails + DMs:** nothing to answer. vexora_pm asked to collaborate, but the profile no longer exists.
 - **Numbers:** IG 4,150, FB 3,742, YT 2,560. Draft E Short: 5,098 on Instagram, 3x the usual pack Short.
+- **GRP:** TOTY CDM vote photo in 34 groups, Star Shards formation Reel in the 6 video groups. Facebook refused the saved helper (`new Function`), so its code was pasted directly; note added in fmm/grp.js.
 - **Not done:** no slot, group or partner dropped.
 
 ## 31 Dec 2026

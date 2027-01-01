@@ -2,6 +2,7 @@
 // sessionStorage.fmm = JSON {done:[group names already posted today], photo:url, video:url, ok:["name" of every group in content/fb_groups.json], caps:[..], vcaps:[..], g:<this file>}
 // On each group page: const S=JSON.parse(sessionStorage.fmm);window.R=null;new Function('S','a','return (async()=>{'+S.g+'})()')(S,{kind:'photo'|'video',cap}).then(x=>window.R=x,e=>window.R='ERR '+e)
 // then read window.R. The pane must be on this tab: take 2 tiny screenshots ~15 s after start, or the group list never draws (28 Dec). Photo = host + 9 groups; list can load for 30 s. Good hosts: eafc24, fcmobilevn, 1573453493082183, 1690727485089667.
+// 1 Jan: Facebook can refuse new Function (EvalError, CSP). Then paste this file's code straight into the javascript tool, wrapped in (async()=>{...})() with S and a set above it.
 const w=ms=>new Promise(r=>setTimeout(r,ms)),lab=x=>(x.getAttribute('aria-label')||x.innerText||'').trim();
 const dlg=()=>[...document.querySelectorAll('[role=dialog]')].find(x=>x.innerText.startsWith('Create post'));
 const host=()=>document.title.replace(/\(\d+\+?\) /,'').split('|')[0].trim();
