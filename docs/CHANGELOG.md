@@ -11,6 +11,13 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 1 Jan 2027
+- **Long video missed 8 PM (fixed):** Draft F long was refused by YouTube twice: its own tags + our standard long-video tags passed YouTube's 500-character limit. `youtube.fit_tags` now cuts the list at 480. Without it the 349-draft (3 Jan) and Draft B (5 Jan) longs would have failed too. The missed one posts by itself in the next cloud run (ready.py keeps trying for 24 h).
+- **Checked:** every other post since 30 Dec is there on its platforms; the Top 10 and the GOALSETTER code reached Telegram by themselves, once each. TOTY votes / concepts test-build fine.
+- **Emails + DMs:** nothing to answer. vexora_pm asked to collaborate, but the profile no longer exists.
+- **Numbers:** IG 4,150, FB 3,742, YT 2,560. Draft E Short: 5,098 on Instagram, 3x the usual pack Short.
+- **Not done:** no slot, group or partner dropped.
+
 ## 31 Dec 2026
 - **3 new pack recordings (owner's DM):** Draft E (230 drafts for Čech 124: 4x Rémy 122, De Jong 123), Draft F (190 drafts, Theo 124 in the last pack), Winter Sale Special B (140 drafts, limit reached: Shevchenko 123, Lampard 123). Every recording gets one Short + one long, all before Thu 7 Jan.
 - **Pack schedule:** Shorts: E today 1 PM, F today 10 PM (best one), A moved to 1 Jan 10 PM, S 2 Jan 10 PM, B 4 Jan 10 PM. Longs at 8 PM (instead of the 7 PM stop game): F 1 Jan, E 2 Jan, 349 drafts 3 Jan, B 5 Jan. The normal post runs by itself if a file is missing.
