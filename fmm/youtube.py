@@ -110,6 +110,16 @@ def latest_long():
     return ids[-1] if ids else None
 
 
+def fit_tags(tags, limit=480):
+    """YouTube refuses the whole video above 500 characters of tags (a tag with a space counts 2 extra, plus commas)."""
+    out, size, seen = [], 0, set()
+    for t in tags:
+        n = len(t) + (2 if " " in t else 0) + 1
+        if t.lower() not in seen and size + n <= limit:
+            out.append(t); seen.add(t.lower()); size += n
+    return out
+
+
 def upload(path, caption, privacy="public", short=True, tags=None):
     from googleapiclient.http import MediaFileUpload
     title, desc = title_and_description(caption, short)
@@ -118,7 +128,7 @@ def upload(path, caption, privacy="public", short=True, tags=None):
     if short and (lv := latest_long()):  # every Short points to the newest full match (watch hours for YPP)
         desc = desc.replace("\n\n#Shorts", f"\n\nFull video: https://youtu.be/{lv}\n\n#Shorts")
     body = {"snippet": {"title": title, "description": desc, "categoryId": "20",  # Gaming
-                        "tags": (tags or []) + ([] if short else LONG_TAGS) + ["FC Mobile", "FC Mobile 27", "EA Sports FC Mobile", "FMM", "FC Mobile Mania"]},
+                        "tags": fit_tags((tags or []) + ["FC Mobile", "FC Mobile 27", "EA Sports FC Mobile", "FMM", "FC Mobile Mania"] + ([] if short else LONG_TAGS))},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
     req = service().videos().insert(part="snippet,status", body=body,
                                     media_body=MediaFileUpload(str(path), chunksize=-1, resumable=True))
