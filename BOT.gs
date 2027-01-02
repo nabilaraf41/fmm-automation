@@ -30,8 +30,15 @@ function say(text, keys, inline) {
   else if (keys) m.reply_markup = { keyboard: keys, resize_keyboard: true, is_persistent: true };
   return tg('sendMessage', m);
 }
-function tellOwner(text) {  // used by mail() in MONITOR.gs: every alert also comes here
-  try { if (prop('TELEGRAM_BOT_TOKEN') && prop('OWNER_ID')) say(text); } catch (ex) { Logger.log('telegram skipped'); }
+function tellOwner(text, problems) {  // used by mail() in MONITOR.gs: every alert also comes here
+  try {
+    if (!prop('TELEGRAM_BOT_TOKEN') || !prop('OWNER_ID')) return;
+    say(text);
+    if (!problems) return;  // a real alert is also a job for Claude: the next "Final" fixes it
+    var lock = LockService.getScriptLock(), mine = !lock.hasLock();
+    if (mine) lock.waitLock(20000);
+    try { var s = botState(); addNote(s, 'ALERT ' + problems); prop('BOT', JSON.stringify(s)); } finally { if (mine) lock.releaseLock(); }
+  } catch (ex) { Logger.log('telegram skipped'); }
 }
 function isOwner(u) {
   if (!u || u.is_bot) return false;

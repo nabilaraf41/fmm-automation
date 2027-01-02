@@ -7,6 +7,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - BOT.gs (2nd file of the "FMM Monitor" Apps Script project): buttons Go, STATS, Preview, CMT, Skip, Pause / Resume, Note, CHK, BU, IG, RADAR, Add code, Jobs; YT, GRP, GRPS, DM, CYCLE, SPON, SAVE, Start, All, Final are saved as jobs for Claude. Free text = Gemini answers from our own numbers. Answers only the owner's account.
 - fmm/botlink.py: the cloud reads skip / pause / codes before every post and again right before it goes out; 7 AM, 1 PM, 4 PM, 10 PM posts are sent to his phone as a preview with a Skip button. Bot not reachable = everything posts as planned.
 - MONITOR.gs: alerts also go to Telegram; no "missed" alarm for skipped or paused posts.
+- "Final" is now the one word he types each day: it reads the date and runs what is due (jobs and alerts from the phone first), then reports Updates / Change or improve / Your task. Every alert is also saved as a job for Claude. The bot itself is not switched on yet (needs his key + yes to the web address).
 - Not done: the bot does not replace Gemini (video checks, comment answers stay as they are); stop games and long videos get no preview (they can be skipped).
 
 ## 2 Jan 2027 (night): card wall Reel built, NOT live yet

@@ -228,7 +228,7 @@ function check() {
 function mail(subject, body, problems) {  // problems -> a box to copy into Claude
   var prompt = problems && 'CHK. My FMM monitor found this:\n' + problems + '\nFind the real cause, fix it, test it, push it, and tell me in simple words.';
   var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>'); };
-  if (typeof tellOwner == 'function') tellOwner(subject + '\n\n' + body);  // BOT.gs
+  if (typeof tellOwner == 'function') tellOwner(subject + '\n\n' + body, problems);  // BOT.gs
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body + (prompt ? '\n\nCOPY THIS TO CLAUDE:\n\n' + prompt : ''), {
     htmlBody: esc(body) + (prompt ? '<br><br><b>Copy this to Claude:</b><div style="background:#111;color:#fff;padding:14px;border-radius:8px;font-family:monospace">' +
       esc(prompt) + '</div>' : '') });
