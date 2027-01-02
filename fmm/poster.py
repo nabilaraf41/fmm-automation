@@ -486,8 +486,8 @@ def post(kind, media, caption, where="both", ctype=None, reel=True, extra=None, 
         steps.append(("instagram", lambda: (ig_photo if kind == "photo" else ig_reel)(media, caption)))
     if kind == "reel" and where == "both":  # Reels also go to YouTube Shorts
         def yt():
-            from fmm import youtube
-            vid = youtube.upload(media, caption.replace("\n\n" + CTA, "") + yt_mentions())[0]  # no DMs on YouTube
+            from fmm import describe, youtube
+            vid = youtube.upload(media, describe.yt_text(caption).replace("\n\n" + CTA, "") + yt_mentions())[0]  # no DMs on YouTube
             try:
                 youtube.add_to_playlist(vid, ctype)
             except Exception as ex:  # older login without playlist permission: the upload still counts

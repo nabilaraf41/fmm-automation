@@ -286,3 +286,11 @@ Sample = search sorted by views, so it shows what winners look like, not an aver
 - **Caption / tags:** 25 of 32 Shorts have an EMPTY description, half of the 60 have no tags, 3 hashtags is the median: #fcmobile (31 of 32), #fifamobile, #packopening. Tags do not make the views.
 - **Ours before (31 Oct - 6 Dec):** 16 pack Reels, median ~1,250 on YouTube, best 4,823; fell as the clips repeated.
 - **Rule for the new ones:** new recording every time, counter always on screen, best pull teased in the first second and shown last, 25-60 s, no repeat of a recording.
+
+## Pack opening texts (study 2 Jan 2027: 120 pack videos, 32 channels, last 75 days, YouTube API; + Instagram captions of @vishyfc, @addon_fcm, @renderz.app)
+- Shorts titles: short (middle value 37 characters without hashtags), one simple story: goal + number ("I HAD 50 DRAFTS AND NEEDED R9"), event first ("Black Friday Drafts are here"), or a question ("Can I PACK a 124 OVR in 400 DRAFTS?!", 11,376 likes on Instagram).
+- Naming the event / pack: 5.2x the channel's normal views, without 3.9x (Shorts); long videos 2.3x vs 1.9x. Player name: long 2.3x vs 1.9x; only 6 Shorts had one (2.4x vs 6.1x), too few to judge.
+- Questions were strong (Shorts 6.8x vs 4.6x, long 5.5x vs 2.0x) but rare (8 and 3 videos): a hint, no proof. These are all top videos, so channel size still plays a part.
+- Hashtags: 2-3 on Shorts (#fcmobile 62 of 72, #packopening 22), 3-4 on long. Shorts descriptions: 53 of 72 are empty, so the title does the work.
+- Long: title about 70 characters with number + pack + player; description = what happens, pack, players, chapters; about 20 search tags.
+- FMM rule (owner): every pack video names the pack and the players ("📦 Pack" + "⭐ Players" lines; fmm/describe.py does it by itself).

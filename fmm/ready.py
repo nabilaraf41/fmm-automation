@@ -44,31 +44,46 @@ Tell me your pick and why 👇
 70 Stellar Capricorn drafts for Vidić 124, and one pack changed everything 👀
 Is Capricorn worth your drafts? 👇
 
-{TAGS}"""),
+📦 Pack: Stellar Capricorn Draft
+⭐ Players: Vidić 124 CB (the goal)
+
+{TAGS} #Vidic"""),
          "2027-01-04-2200": ("draft_b_short", "pack", f"""140 DRAFTS for PELÉ 124... then the game said STOP 😭
 
 Shevchenko 123 and Lampard 123 came, but no Pelé, no Kempes, no Kahn, no Iniesta. Winter Sale Special Draft B, limit reached 💔
 Shevchenko or Lampard: who are you keeping? 👇
 
-{TAGS}"""),
+📦 Pack: Winter Sale Special Draft B
+⭐ Players: Pelé 124, Shevchenko 123, Lampard 123, Iniesta 124, Kahn 124, Kempes 124
+
+{TAGS} #Pele #Shevchenko"""),
          "2027-01-06-2200": ("box_hamsik_short", "pack", f"""24,050 FC POINTS for HAMŠÍK 124 😳
 
 First reward free, the last one 7,400. I claimed every single reward in Winter Wonders Box C until only Hamšík was left 👀
 Would you go all the way or stop early? 👇
 
-{TAGS}"""),
+📦 Pack: Winter Wonders Box C
+⭐ Players: Hamšík 124 CM, Toney 120 ST
+
+{TAGS} #Hamsik #WinterWonders"""),
          "2027-01-09-2200": ("box_ronaldinho_short", "pack", f"""32,000 FC POINTS... and I already OWN all 5 legends 😭
 
 Ballon d'Or board: Zidane, van Basten, Rivaldo, Ronaldinho or Kaká 124, pick 1. So I took Ronaldinho AGAIN 👀
 Which one would you pick? 👇
 
-{TAGS}"""),
+📦 Pack: Ballon d'Or 124 pick
+⭐ Players: Ronaldinho 124 LW, Zidane 124 CM, van Basten 124 ST, Rivaldo 124 LW, Kaká 124 CAM
+
+{TAGS} #Ronaldinho #BallonDor"""),
          "2027-01-12-2200": ("box_varane_short", "pack", f"""This is the real price of VARANE 124 😳
 
 12 rewards in Winter Wonders Box B, every one costs more than the last: 24,050 FC Points to clear it all 👀
 Is Varane worth it at CB? 👇
 
-{TAGS}""")}
+📦 Pack: Winter Wonders Box B
+⭐ Players: Varane 124 CB, Diogo Dalot 120 RB
+
+{TAGS} #Varane #WinterWonders""")}
 LONGS = {"2026-12-29-2000": ("draft_d_long", f"""I Opened 110 Winter Wonders Drafts for 124 HYYPIÄ 😱 | FC Mobile 27
 
 110 drafts from Winter Wonders Draft D in FC Mobile 27, all in one go. 2x Baines 123, 4x De Gea 122... and Hyypiä?
@@ -119,7 +134,10 @@ I opened 230 packs of the new Winter Wonders Draft E for one card: Petr Čech 12
 2:28 180 drafts
 2:55 The last 10 drafts
 
-{TAGS}""", ["fc mobile pack opening", "petr cech 124", "cech fc mobile", "de jong 123", "remy 122", "winter wonders draft e", "winter wonders fc mobile",
+📦 Pack: Winter Wonders Draft E
+⭐ Players: Čech 124, De Jong 123, Rémy 122
+
+{TAGS} #Cech #WinterWonders""", ["fc mobile pack opening", "petr cech 124", "cech fc mobile", "de jong 123", "remy 122", "winter wonders draft e", "winter wonders fc mobile",
             "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
          "2027-01-03-2000": ("pack_349_long", f"""I Opened 349 Drafts in FC Mobile 27... Was It WORTH IT? 😱
 
@@ -132,7 +150,10 @@ Which draft gave the best cards? Tell me below 👇
 2:56 39 Winter Sale drafts, pick 1 of 3
 5:18 130 drafts for Shearer 123
 
-{TAGS}""", ["fc mobile pack opening", "349 drafts fc mobile", "winter wonders fc mobile", "stellar capricorn fc mobile", "hyypia fc mobile",
+📦 Pack: Winter Wonders Draft D + Draft C, Stellar Capricorn, Winter Sale
+⭐ Players: Hyypiä 124, Vidić 124, Shearer 123
+
+{TAGS} #WinterWonders #WinterSale""", ["fc mobile pack opening", "349 drafts fc mobile", "winter wonders fc mobile", "stellar capricorn fc mobile", "hyypia fc mobile",
             "vidic 124", "shearer 123", "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
          "2027-01-05-2000": ("draft_b_long", f"""140 Drafts for PELÉ 124... I Hit The LIMIT 😱 | FC Mobile 27
 
@@ -144,7 +165,10 @@ Was it worth it? Tell me below 👇
 1:20 Lampard 123 walkout
 1:48 The last 10 drafts
 
-{TAGS}""", ["fc mobile pack opening", "pele 124", "pele fc mobile", "shevchenko 123", "lampard 123", "iniesta 124", "kahn 124", "winter sale special fc mobile",
+📦 Pack: Winter Sale Special Draft B
+⭐ Players: Pelé 124, Iniesta 124, Kahn 124, Kempes 124, Shevchenko 123, Lampard 123
+
+{TAGS} #Pele #WinterSale""", ["fc mobile pack opening", "pele 124", "pele fc mobile", "shevchenko 123", "lampard 123", "iniesta 124", "kahn 124", "winter sale special fc mobile",
             "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
          "2027-01-08-2000": ("box_80100_long", f"""I Spent 80,100 FC Points on 3 Legends 😱 | FC Mobile 27
 
@@ -155,7 +179,10 @@ Which one was worth it? Tell me below 👇
 1:49 Hamšík 124: 24,050 FC Points
 3:16 Ballon d'Or, pick 1 from 5: 32,000 FC Points
 
-{TAGS}""", ["fc mobile pack opening", "hamsik 124", "varane 124", "ronaldinho 124", "ballon d'or fc mobile", "winter wonders fc mobile", "fc points fc mobile",
+📦 Pack: Winter Wonders Box B + Box C, Ballon d'Or 124 pick
+⭐ Players: Varane 124 CB, Hamšík 124 CM, Ronaldinho 124 LW, Zidane, van Basten, Rivaldo, Kaká
+
+{TAGS} #Varane #BallonDor""", ["fc mobile pack opening", "hamsik 124", "varane 124", "ronaldinho 124", "ballon d'or fc mobile", "winter wonders fc mobile", "fc points fc mobile",
             "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
 
 

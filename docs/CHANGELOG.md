@@ -32,6 +32,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **3 new recordings (reward boards, silent) -> 3 Shorts + 1 long, 0 Flow credits:** Hamsik 124 (24,050 FC Points), Varane 124 (24,050), Ballon d'Or pick 1 of 5 (32,000; he already owned all 5, took Ronaldinho again). Counter = FC Points spent (`packrec` jh, jv, jr, jall). Posts: 6 Jan 10 PM Hamsik, 8 Jan 8 PM long, 9 Jan 10 PM Ronaldinho, 12 Jan 10 PM Varane. TOTY concepts moved: left wing 20 Jan, Icons 2 21 Jan, attack 2 22 Jan.
 - Kimmich concept picture (0 bytes) repaired.
 - **Drive caption writer (owner DM prompt, 2 Jan):** `fmm/describe.py` + "FMM Drive captions" (cloud, every 2 h): each new Drive video is watched by Gemini -> title, caption, description, hashtags in `content/drive_notes.json`. Numbers must match what is on screen, otherwise it is asked again, then marked "check". Posts nothing by itself; `slots.build_pack` uses the caption. First test: all three totals equal to the hand count.
+- **Pack texts like the top creators (owner, 2 Jan evening):** 120 pack videos studied (docs/CREATOR_PLAYBOOK.md). `describe.py`: shorter titles in their shapes, #PackOpening, and "📦 Pack" + "⭐ Players" lines written by code from the facts; YouTube also gets the search sentences (`yt_text`). Same lines added to the 9 finished pack videos still to post. Titles of those 9 not changed.
 - **Not done:** no new Flow clips, no extra posts a day (the new videos replace 10 PM posts).
 
 ## 1 Jan 2027
