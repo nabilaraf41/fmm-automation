@@ -14,20 +14,27 @@ ROWS = [(214, 40, 90), (230, 170, 20), (200, 30, 40)]  # pink, gold, red like th
 # famous real attacks (club, trio) -> each player's best FC Mobile card on FC Mobile Forum; 3 rows per post, rotates weekly
 TRIOS = [("BARCELONA MSN", ["Messi", "Suárez", "Neymar Jr"]), ("ARSENAL 2004", ["Henry", "Bergkamp", "Pires"]),
          ("REAL MADRID 2002", ["Luís Figo", "Raúl", "Ronaldo"]), ("INTER 2010", ["Milito", "Eto'o", "Sneijder"]),
-         ("BARCELONA NOW", ["Lamine Yamal", "Raphinha", "Lewandowski"]), ("JUVENTUS", ["Del Piero", "Trezeguet", "Nedvěd"]),
+         ("BARCELONA NOW", ["Lamine Yamal", "Raphinha", "Lewandowski"]), ("JUVENTUS", ["Del Piero", "Zidane", "Nedvěd"]),
          ("REAL MADRID NOW", ["Mbappé", "Vini Jr.", "Bellingham"]), ("AC MILAN 1990", ["van Basten", "Gullit", "Rijkaard"]),
-         ("MAN UNITED 2008", ["Rooney", "Tévez", "Owen"]), ("BRAZIL 2002", ["Ronaldo", "Rivaldo", "Ronaldinho"]),
+         ("MAN UNITED 2008", ["Rooney", "Tévez", "C. Ronaldo"]), ("BRAZIL 2002", ["Ronaldo", "Rivaldo", "Ronaldinho"]),
          ("CHELSEA", ["Drogba", "Lampard", "Hazard"]), ("BAYERN", ["Ribéry", "Lewandowski", "Musiala"]),
-         ("FRANCE 1998", ["Zidane", "Henry", "Trezeguet"]), ("MAN CITY", ["Haaland", "Foden", "De Bruyne"]),
+         ("FRANCE 1998", ["Zidane", "Henry", "Pires"]), ("MAN CITY", ["Haaland", "Foden", "De Bruyne"]),
          ("BARCELONA 2006", ["Ronaldinho", "Eto'o", "Messi"]), ("ITALY", ["Baggio", "Totti", "Del Piero"]),
          ("LIVERPOOL 2014", ["Suárez", "Sturridge", "Gerrard"]), ("GERMANY 2014", ["Müller", "Klose", "Götze"]),
-         ("PSG", ["Mbappé", "Neymar Jr", "Messi"]), ("SPAIN 2010", ["Torres", "Iniesta", "Xavi"]),
-         ("AC MILAN 2007", ["Kaká", "Shevchenko", "Ibrahimović"]), ("ARGENTINA", ["Messi", "Agüero", "Di María"]),
-         ("BARCELONA 1994", ["Stoichkov", "Laudrup", "Kluivert"]), ("AFRICA LEGENDS", ["Drogba", "Eto'o", "Weah"]),
+         ("PSG", ["Mbappé", "Neymar Jr", "Messi"]), ("SPAIN 2010", ["Fernando Torres", "Iniesta", "Xavi"]),
+         ("AC MILAN", ["Kaká", "Shevchenko", "Ibrahimović"]), ("ARGENTINA", ["Messi", "Agüero", "Di María"]),
+         ("BARCELONA 90s", ["Stoichkov", "Laudrup", "Kluivert"]), ("AFRICA LEGENDS", ["Drogba", "Eto'o", "Okocha"]),
          ("PORTUGAL", ["Eusébio", "Luís Figo", "Rui Costa"]), ("ENGLAND", ["Kane", "Saka", "Owen"]),
          ("SERIE A LEGENDS", ["Batistuta", "Totti", "Baggio"]), ("GOAT TRIO", ["Pelé", "Maradona", "Cruyff"]),
          ("REAL MADRID 2000s", ["Raúl", "Morientes", "Guti"]), ("BRAZIL LEGENDS", ["Pelé", "Garrincha", "Ronaldinho"]),
          ("REAL MADRID BBC", ["Bale", "Benzema", "C. Ronaldo"])]
+
+
+ONLY = {"Müller": "24"}  # two players share this name: ids 24... = playing now (Thomas), 309... = icon (Gerd); 2 Jan
+
+
+def trio_cards(names, cards):
+    return [card_for(n, [c for c in cards if str(c["id"]).startswith(ONLY.get(n, ""))]) for n in names]
 
 
 def card_for(name, cards):
@@ -92,7 +99,7 @@ def build(outdir, week=None):
     for club, names in order:
         if set(names) & {p["name"] for _, cs in rows for p in cs}:
             continue  # one player once per post
-        got = [card_for(n, cards) for n in names]
+        got = trio_cards(names, cards)
         if all(got):
             rows.append((club, got))
         if len(rows) == 3:
@@ -134,7 +141,7 @@ def row_slide(title, sub, cards, out, color=(200, 255, 0), labels=None):
 # Sunday 17:00 "Legends vs Legends" (owner 22 Nov upgrade; FC Beast "Madrid Legends VS Barca Legends" 4.5M)
 VS = [("REAL MADRID 2002", "BARCELONA 2006"), ("AC MILAN 1990", "INTER 2010"), ("BRAZIL 2002", "FRANCE 1998"),
       ("BARCELONA MSN", "REAL MADRID BBC"), ("ARSENAL 2004", "MAN UNITED 2008"), ("ITALY", "GERMANY 2014"), ("BARCELONA MSN", "REAL MADRID NOW"),
-      ("JUVENTUS", "AC MILAN 2007"), ("BARCELONA NOW", "PSG"), ("ARGENTINA", "PORTUGAL"),
+      ("JUVENTUS", "AC MILAN"), ("BARCELONA NOW", "PSG"), ("ARGENTINA", "PORTUGAL"),
       ("CHELSEA", "LIVERPOOL 2014"), ("MAN CITY", "BAYERN"), ("GOAT TRIO", "SERIE A LEGENDS")]
 
 
@@ -144,7 +151,7 @@ def build_vs(outdir, n=None):
     n = n if n is not None else (dt.date.today() - dt.date(2026, 11, 29)).days // 7
     for k in range(len(VS)):
         a, b = VS[(n + k) % len(VS)]
-        rows = [(c, [card_for(x, cards) for x in trio[c]]) for c in (a, b)]
+        rows = [(c, trio_cards(trio[c], cards)) for c in (a, b)]
         if all(all(cs) for _, cs in rows):
             break
     else:

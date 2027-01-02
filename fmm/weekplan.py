@@ -89,7 +89,7 @@ def describe(ctype, players, st, day):
             v = toty.VOTES.get(k) or toty.CONCEPTS[k]
             return f"TOTY {'vote' if k in toty.VOTES else '27 concept'}: {v[0]} " + " / ".join(n for n, _ in v[2])
         g = [["CB", "LB", "RB"], ["ST", "LW", "RW"], ["CM", "CAM", "CDM"]][day.toordinal() % 3]
-        return f"Choose 1: four 122+ {g[(day.toordinal() // 3) % 3]} cards"
+        return f"Choose 1: three 122+ {g[(day.toordinal() // 3) % 3]} cards"
     if ctype == "versus":
         return "Stats battle: " + " vs ".join(f"{x.get('ovr')} {x.get('name')}" for x in players[:2])
     return {"countdown": "Countdown Reel: this week's best new cards", "tierlist": "Tier list Reel: this week's cards",

@@ -35,6 +35,9 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Pack texts like the top creators (owner, 2 Jan evening):** 120 pack videos studied (docs/CREATOR_PLAYBOOK.md). `describe.py`: shorter titles in their shapes, #PackOpening, and "📦 Pack" + "⭐ Players" lines written by code from the facts; YouTube also gets the search sentences (`yt_text`). Same lines added to the 9 finished pack videos still to post. Titles of those 9 not changed.
 - **Faster cloud (owner, 2 Jan evening):** comment, caption and Telegram jobs download only `fmm` + `content` (3 s, was 1 min 35 s for 3.8 GB); caption job installs ffmpeg only when there is a new video and watches up to 3 videos side by side; `fmm/dm.py` remembers DMs Meta refuses for good (the same ~50 were asked again every hour, ~3.5 min a run). NOT changed: the posting job (codes.yml) still downloads everything, it needs the 2,945 MB of card pictures (assets/cards/rz) when it builds a post.
 - **Drive captions:** the pack line always carries the event name too ("Ballon d'Or Selectable Box", was only "Selectable Box").
+- **Owner said yes** to the new caption style: it is the standard for every new Drive video.
+- **Wrong players in the trio posts (fixed, `attacks.py`):** same surname, other person. Gerd Müller in Germany 2014 (would have posted 3 Jan, 4 PM), Colombia's Torres in Spain 2010, Timothy Weah in Africa Legends, Egypt's Trezeguet in Juventus / France 1998. Also wrong years: Owen in Man United 2008 (now C. Ronaldo), Barcelona 1994 -> 90s, AC Milan 2007 -> AC Milan. All 31 trios looked at by eye. New trio: check the face, not only the name.
+- **CHK (evening):** all posts of the last 24 h there, self-tests + next week's photo formats test-built.
 - **Not done:** no new Flow clips, no extra posts a day (the new videos replace 10 PM posts).
 
 ## 1 Jan 2027
