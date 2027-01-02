@@ -79,7 +79,10 @@ def info(a):
         n = str(c.get("name", "")).strip()
         best.setdefault(n.lower(), f"{n.title() if n.isupper() else n} {c['ovr']} {c.get('pos', '')}".strip())
     names = ", ".join([v for k, v in best.items() if k][:8])
-    return "\n".join(x for x in (f"📦 Pack: {f.get('pack') or f.get('event')}" if opening(a) and (f.get("pack") or f.get("event")) else "",
+    pack, event = str(f.get("pack") or ""), str(f.get("event") or "")
+    if event.lower() not in pack.lower():  # "Selectable Box" alone says nothing: "Ballon d'Or Selectable Box"
+        pack = f"{event} {pack}".strip()
+    return "\n".join(x for x in (f"📦 Pack: {pack}" if opening(a) and pack else "",
                                  f"⭐ Players: {names}" if names else "") if x)
 
 
@@ -160,6 +163,7 @@ if __name__ == "__main__":
         assert len(problems({**a, "title": "7 tokens", "caption": "ok?", "facts": {**a["facts"], "kind": "reward_board", "pack": "B"}})) == 2
         p = {**a, "facts": {"kind": "reward_board", "pack": "Winter Wonders Box B", "cards": [{"name": "DALOT", "ovr": 120, "pos": "RB"}, {"name": "Varane", "ovr": 124, "pos": "CB"}]}}
         assert info(p) == "📦 Pack: Winter Wonders Box B\n⭐ Players: Varane 124 CB, Dalot 120 RB" and "#PackOpening" in tags(p) and info(a) == "⭐ Players: Varane 124"
+        assert "📦 Pack: Ballon d'Or Selectable Box" in info({"facts": {"kind": "pack", "event": "Ballon d'Or", "pack": "Selectable Box", "cards": []}})
         assert "the name of the pack is missing in the facts" in problems({**p, "facts": {"kind": "pack", "cards": [{"name": "X"}]}})
         load = lambda: {"1": {"status": "ok", "caption": "Hook\n\nQ?\n\n#FMM", "description": "Search text.\n\n#FMM"}}
         assert yt_text("Hook\n\nQ?\n\n#FMM\n\nx") == "Hook\n\nQ?\n\nSearch text.\n\n#FMM\n\nx" and yt_text("other") == "other"
