@@ -414,7 +414,8 @@ def build_pack(got=None, title=None, caption=None):
         ov.unlink(missing_ok=True); frame.unlink(missing_ok=True)
         from fmm import motion
         motion.lead_with_cover(OUT / "slot.mp4", OUT / "slot_cover.jpg")  # final card + ATB face in frame 0
-        caption = caption or PACK_CAPTION.read_text(encoding="utf-8").replace("{title}", title.title())
+        from fmm import describe
+        caption = caption or describe.caption_for(f["id"]) or PACK_CAPTION.read_text(encoding="utf-8").replace("{title}", title.title())
         inbox.mark_pack(f)
         finish("2200", "reel", "pack", OUT / "slot.mp4", caption, [], load_state())
         return True

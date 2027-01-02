@@ -29,16 +29,13 @@ def clean(ans, dur):
     return [] if close or score != [int(x) for x in ans["final"]] else out
 
 
-def find(video):
-    key = os.environ.get("GEMINI_KEY")
-    if not key:
-        return []
+def watch(video, ask, scale="scale=-2:360,fps=5", part=None, config=None):
+    """Gemini watches a small copy of the video and answers `ask` -> dict. Raises on any problem."""
+    key = os.environ["GEMINI_KEY"]
     h, small = {"x-goog-api-key": key}, Path(video).with_name("goals_small.mp4")
     name = None
     try:
-        from fmm import clips
-        dur = clips.duration(video)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", "scale=-2:360,fps=5", "-c:v", "libx264", "-preset", "veryfast",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", scale, "-c:v", "libx264", "-preset", "veryfast",
                         "-crf", "30", "-ac", "1", "-b:a", "32k", str(small)], check=True)
         size = small.stat().st_size
         r = requests.post(f"{API}/upload/v1beta/files", headers={**h, "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
@@ -60,19 +57,13 @@ def find(video):
             if k and k % len(MODELS) == 0:
                 time.sleep(30 * k)
             r = requests.post(f"{API}/v1beta/models/{m}:generateContent", headers=h, timeout=600, json={
-                "contents": [{"parts": [{"file_data": {"mime_type": "video/mp4", "file_uri": f["uri"]}}, {"text": ASK}]}],
-                "generationConfig": {"responseMimeType": "application/json"}})
+                "contents": [{"parts": [{"file_data": {"mime_type": "video/mp4", "file_uri": f["uri"]}, **(part or {})}, {"text": ask}]}],
+                "generationConfig": {"responseMimeType": "application/json", **(config or {})}})
             if r.status_code not in (404, 429, 500, 503):
                 break
         r.raise_for_status()
         txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-        ans = json.loads(re.search(r"\{.*\}", txt, re.S)[0])
-        got = clean(ans, dur)
-        print("gemini goals:", got, "| raw:", json.dumps(ans)[:300])
-        return got
-    except Exception as ex:  # type only: never print a request that could hold the key
-        print("gemini goals skipped:", type(ex).__name__, getattr(getattr(ex, "response", None), "status_code", ""))
-        return []
+        return json.loads(re.search(r"\{.*\}", txt, re.S)[0])
     finally:
         small.unlink(missing_ok=True)
         if name:
@@ -80,6 +71,20 @@ def find(video):
                 requests.delete(f"{API}/v1beta/{name}", headers=h, timeout=30)
             except Exception:
                 pass
+
+
+def find(video):
+    if not os.environ.get("GEMINI_KEY"):
+        return []
+    try:
+        from fmm import clips
+        ans = watch(video, ASK)
+        got = clean(ans, clips.duration(video))
+        print("gemini goals:", got, "| raw:", json.dumps(ans)[:300])
+        return got
+    except Exception as ex:  # type only: never print a request that could hold the key
+        print("gemini goals skipped:", type(ex).__name__, getattr(getattr(ex, "response", None), "status_code", ""))
+        return []
 
 
 if __name__ == "__main__":
