@@ -82,7 +82,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   due today, no questions, each source read only once, skip what is not due or already ran in the last ~6 hours (say so). Ask only for risky actions, at the end, after all other work.
   1. Every day: `git pull`, changelog, `python -m fmm.botlink` (jobs + alerts saved from his phone, do / fix each, then `done`), CHK and fix what is broken, the dated jobs under "Start" (missed days too),
      inboxes once (ligadobd Gmail -> Instagram DMs incl. his prompts -> Facebook Page inbox = DM + SPON), GRP, BU only to check the next days build. Comments run in the cloud: CMT only if its last cloud run failed.
-  2. By date: CYCLE + YT every 3rd day (next 5 Jan, 8 Jan, 11 Jan ...; one Studio visit, Shorts 24 h to 4 days old, max 10 invites each, partner sheet); GRPS Mon + Thu, before GRP;
+  2. By date: CYCLE + YT every 3rd day (next 8 Jan, 11 Jan ...; one Studio visit, Shorts 24 h to 4 days old, max 10 invites each, partner sheet); GRPS Mon + Thu, before GRP;
      STATS + IG + RADAR Sun; new packs + full BU Thu.
   3. End: fix, changelog, SAVE, push. Then ONE report in bullets, in this order: **Updates** (what was done, what is new, key numbers) · **Change or improve** (max 3, with the number behind each) ·
      **Your task** (max 3, click by click; "nothing" if nothing) · what tomorrow's Final does. A job that could not be done (login gone, browser closed) is named, never hidden.
