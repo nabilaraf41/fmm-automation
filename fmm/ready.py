@@ -220,6 +220,9 @@ def post_long(now):
     f = fetch(name, ROOT / "output" / "ready", name)
     t = next(dt.datetime.strptime(k, "%Y-%m-%d-%H%M") for k, v in LONGS.items() if v[0] == name)
     time.sleep(max(0, (t - dt.datetime.now(now.tzinfo).replace(tzinfo=None)).total_seconds()))
+    from fmm import botlink
+    if botlink.stopped(f"{t:%Y-%m-%d-%H%M}"):  # owner tapped Skip or Pause while it waited
+        return None
     vid = youtube.upload(f, cap, short=False, tags=tags)[0]
     fb = None
     try:

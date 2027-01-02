@@ -87,6 +87,9 @@ def run(dry=False):
     rejected = state.setdefault("rejected", {})
     # 28 Dec: RECHECK27 (reward "x") was the site's own test entry, it never worked and is gone from the page: no real reward text = wait
     active = [c for c in active if c["code"] not in rejected and len(re.findall(r"[^\W_]", c["reward"])) >= 3]
+    from fmm import botlink  # codes the owner sent and confirmed in his Telegram bot (2 Jan)
+    have = {c["code"] for c in active} | set(rejected) | set(state["seen"])
+    active += [{"code": c["code"], "reward": c["reward"], "date": ""} for c in botlink.control().get("codes", []) if c["code"] not in have]
     new = [c for c in active if c["code"] not in state["seen"]]
     print("active:", [c["code"] for c in active], "| new:", [c["code"] for c in new])
     if dry:

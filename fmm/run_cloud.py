@@ -85,6 +85,16 @@ def may_post_extra(t, log, done):
     return s - t >= dt.timedelta(minutes=40)
 
 
+def stopped_slot(key, why):
+    """Skip = done for good; pause = no try used up (the bot marks posts missed during a pause as skipped on Resume)."""
+    st = slots.load_state()
+    st.get("slot_tries", {}).pop(key, None)
+    if why == "skip":
+        st.setdefault("done_slots", {})[key] = "skipped by the owner"
+    slots.STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("slot", key, "stopped by the owner:", why)
+
+
 def run_slot(now):
     st = slots.load_state()
     done = st.setdefault("done_slots", {})
@@ -100,6 +110,9 @@ def run_slot(now):
         return
     st["slot_tries"][key] = tries + 1
     slots.STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
+    from fmm import botlink
+    if stop := botlink.stopped(key):  # owner's Telegram bot (2 Jan)
+        return stopped_slot(key, stop)
     print("posting slot", key)
     if slots.build(slot) == "skip":  # weak Reel slot: nothing posts, marked done so later runs don't retry it
         st = slots.load_state()
@@ -110,8 +123,13 @@ def run_slot(now):
     t = dt.datetime.combine(dt.date.fromisoformat(key[:10]), dt.time(int(slot[:2]), int(slot[2:])), BDT)
     wait = (t - dt.datetime.now(BDT)).total_seconds()
     if wait > 0:  # built early: hold it until the exact slot time
+        m = json.loads((slots.OUT / "manifest.json").read_text(encoding="utf-8"))
+        botlink.preview(slots.OUT / m["media"], (slots.OUT / "caption.txt").read_text(encoding="utf-8"), key)
+        wait = max(0, (t - dt.datetime.now(BDT)).total_seconds())
         print(f"built, waiting {wait / 60:.0f} min for {slot}")
         time.sleep(wait)
+        if stop := botlink.stopped(key):  # he tapped Skip or Pause after the preview
+            return stopped_slot(key, stop)
     slots.post()
     st = slots.load_state()  # build() updated the state file
     st.setdefault("done_slots", {})[key] = now.isoformat(timespec="minutes")
@@ -142,6 +160,12 @@ if __name__ == "__main__":
     if os.environ.get("GITHUB_ACTIONS") != "true":
         sys.exit("run_cloud posts for real: it only runs on GitHub Actions (owner rule: never post from the PC)")
     now = dt.datetime.now(BDT)
+    from fmm import botlink
+    ctl = botlink.control()
+    if ctl.get("paused"):
+        print("paused by the owner (Telegram bot): nothing posts")
+        sys.exit(0)
+    skipped = lambda hhmm: f"{now:%Y-%m-%d}-{hhmm}" in ctl.get("skip", [])
     # long video first: run_slot may wait up to an hour for the next slot, and the job has a 100-minute limit
     try:  # one long YouTube video a day from Drive 'long …' files (watch hours for the Partner Program)
         from fmm import inbox
@@ -149,7 +173,7 @@ if __name__ == "__main__":
         if v:
             print("long video uploaded:", v)
         from fmm import ready
-        v = ready.post_long(now)  # owner 28 Dec: finished pack videos made on the PC, on their date
+        v = None if skipped("2000") else ready.post_long(now)  # owner 28 Dec: finished pack videos made on the PC, on their date
         if v:
             print("ready long video uploaded:", v)
         v = inbox.post_full()
@@ -212,7 +236,8 @@ if __name__ == "__main__":
         print("atb meme skipped:", str(ex)[:150])
     try:  # 22 Nov: 2 extra YouTube-only stop-game Shorts a day (10:00 + 15:00) for the 10M Shorts views goal
         from fmm import ytextra
-        y = ytextra.post_due(now) if quiet() or ytextra.night_window(now) else None  # 12 Dec: quiet() blocked the US slot
+        w = {"eu": "0100", "us": "0400", "usa": "1000", "eve": "1900"}.get(ytextra.night_window(now))
+        y = ytextra.post_due(now) if (quiet() or w) and not skipped(w) else None  # 12 Dec: quiet() blocked the US slot
         if y:
             print("youtube extra short:", y)
     except Exception as ex:
@@ -226,7 +251,7 @@ if __name__ == "__main__":
         print("family concept skipped:", str(ex)[:150])
     try:  # owner 9 Dec: green-screen meme Reel with a card, 20:00 BDT daily (Thursday = box reveal of the new card)
         from fmm import greenscreen
-        gs = greenscreen.post_due(now) if quiet() and now.weekday() == 3 else None  # owner 12 Dec: fewer posts -> Thursday box reveal only
+        gs = greenscreen.post_due(now) if quiet() and now.weekday() == 3 and not skipped("2000") else None  # owner 12 Dec: fewer posts -> Thursday box reveal only
         if gs:
             print("green screen posted:", gs)
     except Exception as ex:
@@ -242,6 +267,9 @@ if __name__ == "__main__":
         run_slot(now)
     except Exception as ex:
         print("slot failed (next hourly run retries):", str(ex)[:200])
+    if botlink.control().get("paused"):  # paused while the slot was waiting
+        print("paused by the owner (Telegram bot)")
+        sys.exit(0)
     try:  # comment 🙌 -> DM with the codes page (our own ManyChat); before replies so DMs go first
         from fmm import dm
         dm.run()

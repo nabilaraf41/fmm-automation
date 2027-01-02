@@ -211,6 +211,11 @@ function check() {
         }
       }
     });
+  var bot = typeof botState == 'function' ? botState() : { skip: [] };  // BOT.gs: a skipped or paused post is no problem
+  bad = bad.filter(function (b) {
+    var h = (b.key.match(/^\d{4}-\d\d-\d\dm(\d+)$/) || [])[1];
+    return !(h && (bot.paused || bot.skip.indexOf(day + '-' + ('0' + h).slice(-2) + '00') >= 0)) && !(bot.paused && /gap$/.test(b.key));
+  });
   bad = bad.filter(function (b) { return st.sent.indexOf(b.key) < 0; });
   if (bad.length) {
     mail('🚨 FMM: ' + bad[0].text.slice(0, 80), bad.map(function (b) { return '• ' + b.text; }).join('\n\n'), bad.map(function (b) { return '- ' + b.text; }).join('\n'));
@@ -223,6 +228,7 @@ function check() {
 function mail(subject, body, problems) {  // problems -> a box to copy into Claude
   var prompt = problems && 'CHK. My FMM monitor found this:\n' + problems + '\nFind the real cause, fix it, test it, push it, and tell me in simple words.';
   var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>'); };
+  if (typeof tellOwner == 'function') tellOwner(subject + '\n\n' + body);  // BOT.gs
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body + (prompt ? '\n\nCOPY THIS TO CLAUDE:\n\n' + prompt : ''), {
     htmlBody: esc(body) + (prompt ? '<br><br><b>Copy this to Claude:</b><div style="background:#111;color:#fff;padding:14px;border-radius:8px;font-family:monospace">' +
       esc(prompt) + '</div>' : '') });

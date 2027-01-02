@@ -65,6 +65,7 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   (owner has exams until 17 Dec: keep his part small until then).
 - **"Start"** (owner 12 Dec) = he comes every day ~7:30 PM BDT and types only this; he does not remember dates. Look up today's
   date (BDT) and do that day's jobs, no questions, each as defined here, then ONE short report (+ what tomorrow's Start does):
+  - Every day, first: `python -m fmm.botlink` = jobs the owner saved in his Telegram bot; do each one as if typed here (risky actions still confirmed here), then `python -m fmm.botlink done <ids> "short result"`.
   - Every day: CHK + GRP + DM (yes from a waiting partner in docs/collab_candidates.md -> collaborators.json rotate; NO new cold DMs or follows on Instagram until 9 Jan, then max 2 a day: Instagram locked the account on 26 Dec right after 2). GRPS Mon + Thu; CYCLE every 3rd day (next 8 Jan, 11 Jan ...); STATS + IG Sun; CMT runs in the cloud.
   - 25 Dec evening: did the first Prime edit (Messi, 4 PM) post on all 3 platforms? Views vs a normal VS.
   - 26 Dec: first TOTY vote (7 AM, ST) + first Card vs real life (4 PM) posted? TOTY votes until 6 Jan (fmm/toty.py) replace the slot by themselves; use the same picture for GRP.

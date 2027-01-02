@@ -3,6 +3,12 @@
 One block per day: what changed, why, and what was decided NOT to do. Newest first.
 Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a day (first message of the day) before suggesting anything.
 
+## 2 Jan 2027 (late night): private Telegram control bot (owner: "build it")
+- BOT.gs (2nd file of the "FMM Monitor" Apps Script project): buttons Go, STATS, Preview, CMT, Skip, Pause / Resume, Note, CHK, BU, IG, RADAR, Add code, Jobs; YT, GRP, GRPS, DM, CYCLE, SPON, SAVE, Start, All, Final are saved as jobs for Claude. Free text = Gemini answers from our own numbers. Answers only the owner's account.
+- fmm/botlink.py: the cloud reads skip / pause / codes before every post and again right before it goes out; 7 AM, 1 PM, 4 PM, 10 PM posts are sent to his phone as a preview with a Skip button. Bot not reachable = everything posts as planned.
+- MONITOR.gs: alerts also go to Telegram; no "missed" alarm for skipped or paused posts.
+- Not done: the bot does not replace Gemini (video checks, comment answers stay as they are); stop games and long videos get no preview (they can be skipped).
+
 ## 2 Jan 2027 (night): card wall Reel built, NOT live yet
 - New format `fmm/cardwall.py` from the views study: 12 cards across the full width, name + shard price under each, all visible on frame 1, ATB below, 7 seconds. Lists: goalkeepers, strikers under 30K, centre backs under 30K, Finesse Shot, Trickster, under 5,000 shards, cheapest 124.
 - Title = 4 player names, description = all 12 prices. Prices come from FC Mobile Forum.
