@@ -24,6 +24,10 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Goalkeeper Short (RADAR):** next legend duel is Kahn 124 vs Cech 124 (Wed 6 Jan, 4 PM; `vs.py` LEGENDS, van Basten vs Shevchenko moves one back). A test: Buffon vs Cech made 1,480 views, normal for a duel.
 - **Hearts** on 10 new YouTube comments.
 - **Targets, checked today:** 4M views in 30 days (17 Dec - 16 Jan): about 720k after 16 days (IG 341k, YouTube ~260k, Facebook 120k), ~45k a day, heading for ~1.35M. YouTube money: 2,579 subscribers (1,000 needed, done), 464k of 10M qualified Shorts views in 90 days (267k on 30 Nov), 3 of 4,000 watch hours.
+- **Website, first 20 features live (owner: "do this 2", planned for 6 Jan):** reward icons, NEW badge, copy + open EA, "I used this" tick, redeem guide, help, share, "checked X ago", visitor counter, works offline, and a new Players and Cards page (card of the day, new cards, cheap under 5,000 shards, best by position, weekly Top 10, compare two cards, FMM reviews). Repo fmm-codes: edit `codespage.py` / `cardspage.py`, never index.html. Tested at phone + computer size and offline.
+- **Website refresh:** GitHub's timer ran only every ~6 h, so update.yml now waits 40 min, checks, and starts the next run itself. Card data comes from this repo's content/; shard prices stay from the last PC save (31 Dec). The counter uses a free outside service (abacus.jasoncameron.dev).
+- **CYCLE, second round today:** 20 more invites: 10 on the Cha Bum Kun Short (fhZx1Zb7d2s), 10 on Dalglish (UVoYPr_G830). The 9 from this afternoon are still pending, no partner mails. Sheet updated. This was the 5 Jan round, done early: next CYCLE 8 Jan.
+- **Not done:** the other 19 website features (13 Jan).
 
 ## 1 Jan 2027
 - **Long video missed 8 PM (fixed):** Draft F long was refused by YouTube twice: its own tags + our standard long-video tags passed YouTube's 500-character limit. `youtube.fit_tags` now cuts the list at 480. Without it the 349-draft (3 Jan) and Draft B (5 Jan) longs would have failed too. The missed one posts by itself in the next cloud run (ready.py keeps trying for 24 h).

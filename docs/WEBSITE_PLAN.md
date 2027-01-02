@@ -1,7 +1,7 @@
 # Codes page plan (owner's picks, 31 Dec 2026)
 
-**Two Wednesdays (owner, 31 Dec), not before (low credits this week):**
-- **Wed 6 Jan 2027, first 20:** 1, 2, 3, 5, 6, 7, 9, 10, 17, 47, 48, 49, 50, then 21-27
+**Two rounds (owner, 31 Dec):**
+- **DONE 2 Jan 2027 (owner asked for it early), first 20:** 1, 2, 3, 5, 6, 7, 9, 10, 17, 47, 48, 49, 50, then 21-27
 - **Wed 13 Jan 2027, the other 19:** 28-46
 
 Only site: nabilaraf41.github.io/fmm-codes (repo `fmm-codes`, edit `codespage.py`). Keep it compact.
