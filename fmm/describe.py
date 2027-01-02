@@ -16,6 +16,10 @@ cards: every important player card that is clearly readable (name, ovr, pos). pa
 currency: what was paid with. moments: 3-6 things that happen, each with "t" (MM:SS) and "what". best: the strongest or funniest moment in one sentence
 (look for a surprise: a duplicate marked OWNED, a very high price, bad luck, a last-second goal).
 
+Game words: a reward board or box is paid with FC Points, each step is a "claim" (never "spin" or "token"); 124 is the OVR; packs are "opened", drafts "drafted".
+Add up paid carefully: when it is over 1,000, that TOTAL is the strongest fact and belongs in the title or the hook, written like 24,050.
+Do not call it luck or bad luck unless the game shows a random draw.
+
 STEP 2, texts built ONLY on those facts. Never invent a name, rating, price or result; never promise anything; no links; no "tag a friend" or "like if".
 title: max 60 characters, starts with the shock (number, name or contradiction), 1 emoji, never the whole ending if it is a surprise.
 caption: first line = the hook (max 9 words, 1 emoji), empty line, 1-2 short sentences that tell the story like a friend, empty line, one real question about
@@ -36,6 +40,10 @@ def problems(a):
     paid = [float(x) for x in f.get("paid", [])]
     ok = nums(json.dumps(f, ensure_ascii=False)) | {int(sum(paid)), len(paid), len(f.get("cards", []))} | set(range(13)) | {26, 27}
     out = [f"number {n} is not in the facts" for n in sorted(nums(text) - ok)]
+    if sum(paid) > 1000 and int(sum(paid)) not in nums(a["title"] + "\n" + a["caption"]):
+        out.append(f"the total paid, {int(sum(paid)):,}, is missing in title and caption")
+    if f.get("kind") == "reward_board" and re.search(r"\b(spins?|tokens?)\b", a["title"] + "\n" + a["caption"], re.I):
+        out.append("say claim and FC Points, not spin or token")
     if len(a["title"]) > 70:
         out.append("title is longer than 60 characters")
     if re.search(r"https?://|www\.|tag (a|your) friend|like if", text, re.I):
@@ -98,6 +106,7 @@ if __name__ == "__main__":
              "caption": "24.050 FC Points 😳\n\nWorth it? 👇", "description": "FC Mobile 27.", "hashtags": ["Varane", "#Winter Wonders"]}
         assert problems(a) == [] and tags(a).split()[-3:] == ["#Varane", "#WinterWonders", "#FMM"]
         assert problems({**a, "title": "I paid 30,000"}) == ["number 30000 is not in the facts"]
+        assert len(problems({**a, "title": "7 tokens", "caption": "ok?", "facts": {**a["facts"], "kind": "reward_board"}})) == 2
         assert problems({**a, "caption": "Tag a friend"}) == ["link or engagement bait", "caption has no question"]
         print("describe selftest: ok")
     else:
