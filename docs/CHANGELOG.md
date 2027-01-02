@@ -20,7 +20,10 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **GRP:** TOTY goalkeeper vote in 34 groups, Cech 124 stop game in the 6 video groups.
 - **Checked:** all posts of the last 24 h present on their platforms; emails, DMs and Page inbox have nothing to answer, no shop replies.
 - **Numbers:** IG 4,151, FB 3,743, YT 2,570.
-- **Not done:** no slot, group or partner dropped; no cold DMs or follows (from 9 Jan); hearts on new YouTube comments.
+- **Not done:** no slot, group or partner dropped; no cold DMs or follows (from 9 Jan).
+- **Goalkeeper Short (RADAR):** next legend duel is Kahn 124 vs Cech 124 (Wed 6 Jan, 4 PM; `vs.py` LEGENDS, van Basten vs Shevchenko moves one back). A test: Buffon vs Cech made 1,480 views, normal for a duel.
+- **Hearts** on 10 new YouTube comments.
+- **Targets, checked today:** 4M views in 30 days (17 Dec - 16 Jan): about 720k after 16 days (IG 341k, YouTube ~260k, Facebook 120k), ~45k a day, heading for ~1.35M. YouTube money: 2,579 subscribers (1,000 needed, done), 464k of 10M qualified Shorts views in 90 days (267k on 30 Nov), 3 of 4,000 watch hours.
 
 ## 1 Jan 2027
 - **Long video missed 8 PM (fixed):** Draft F long was refused by YouTube twice: its own tags + our standard long-video tags passed YouTube's 500-character limit. `youtube.fit_tags` now cuts the list at 480. Without it the 349-draft (3 Jan) and Draft B (5 Jan) longs would have failed too. The missed one posts by itself in the next cloud run (ready.py keeps trying for 24 h).

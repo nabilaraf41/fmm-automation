@@ -57,7 +57,7 @@ def build(outdir):
 LEGENDS = [("Maldini", "Beckenbauer", "defender"), ("Buffon", "Čech", "goalkeeper"), ("Cafu", "Lahm", "right-back"),
            ("Pelé", "Maradona", "player"), ("Zidane", "Ronaldinho", "playmaker"), ("Henry", "Ronaldo", "striker"),
            ("Pirlo", "Xavi", "midfielder"), ("Kaká", "Zico", "number 10"),
-           ("van Basten", "Shevchenko", "striker"), ("Nesta", "Cannavaro", "centre-back"), ("Gerrard", "Lampard", "midfielder")]
+           ("Kahn", "Čech", "goalkeeper"), ("van Basten", "Shevchenko", "striker"), ("Nesta", "Cannavaro", "centre-back"), ("Gerrard", "Lampard", "midfielder")]
 
 
 def build_legend(outdir):
