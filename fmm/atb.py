@@ -92,6 +92,7 @@ VOICE.update({
     "real": _F("real_1", "real_2"),
     "budgetteam": _F("build_cheap", "shards_save"),  # fmm/formation.py BUDGET
     "formation": _F("top10_surprised", "podium_1"),  # countdown to number 1 (fmm/formation.py)
+    "cardwall": _F("shards_price", "shard_1", "shard_2", "shard_3", "shard_4", "shard_5", "top10_surprised"),  # fmm/cardwall.py
     "toty": _F("toty_out"),  # release day only (fmm/newplayers.py)
 })
 

@@ -67,6 +67,9 @@ def describe(ctype, players, st, day):
     if ctype == "formation":
         from fmm import formation
         return "Formation Reel: " + formation.MODES[formation.PLAN[f"{day.isoformat()}-{slots.slot_now()}"]][0].title()
+    if ctype == "cardwall":
+        from fmm import cardwall
+        return "Card wall Reel: " + cardwall.THEMES[cardwall.PLAN[f"{day.isoformat()}-{slots.slot_now()}"]][0].title()
     if ctype in ("prime", "real"):
         return "Prime legend edit Reel" if ctype == "prime" else "Card vs real life Reel (3 legends)"
     if ctype == "legendvs":

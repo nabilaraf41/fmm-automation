@@ -189,9 +189,9 @@ def weak_reel(p, this_week, heat):
 
 def pick(kind, fresh, db, state):
     """The slot's post; a format with 3 flops in a row (growth.flops, weekly) is replaced by the stat Top 10."""
-    from fmm import formation  # here, not at the top: formation -> edits -> slots
+    from fmm import cardwall, formation  # here, not at the top: formation -> edits -> slots
     got = _pick(kind, fresh, db, state)
-    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}") or toty.due(f"{dt.date.today().isoformat()}-{slot_now()}") or formation.PLAN.get(f"{dt.date.today().isoformat()}-{slot_now()}")
+    forced = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}") or toty.due(f"{dt.date.today().isoformat()}-{slot_now()}") or formation.PLAN.get(f"{dt.date.today().isoformat()}-{slot_now()}") or cardwall.PLAN.get(f"{dt.date.today().isoformat()}-{slot_now()}")
     if not forced and got[0] != "statrank" and got[0] in (state.get("flops") or "").split(","):
         print(got[0], "dropped after 3 flops: Top 10 instead")
         return "statrank", list(fresh.values()), got[2]
@@ -199,7 +199,7 @@ def pick(kind, fresh, db, state):
 
 
 def _pick(kind, fresh, db, state):
-    from fmm import formation
+    from fmm import cardwall, formation
     pool = list(db.values())
     hot = trend_boost()
     from fmm.versions import FOCUS  # CR7, Messi, Neymar, Kane, BD & Indian players: always near the front
@@ -217,6 +217,8 @@ def _pick(kind, fresh, db, state):
     force = state.get("force", {}).get(f"{dt.date.today().isoformat()}-{slot_now()}")
     if force is None and f"{dt.date.today().isoformat()}-{slot_now()}" in formation.PLAN:  # 25 Dec: H2H / VSA / Manager Mode formation Reels
         return "formation", list(fresh.values()), pool
+    if force is None and f"{dt.date.today().isoformat()}-{slot_now()}" in cardwall.PLAN:  # 2 Jan: full-width card list test
+        return "cardwall", list(fresh.values()), pool
     if force is None and toty.due(f"{dt.date.today().isoformat()}-{slot_now()}"):  # 25 Dec: TOTY vote days
         return "choose", list(fresh.values()), pool
     if force in ("countdown", "tierlist") and this_week:
@@ -487,9 +489,12 @@ def build(slot):
             return finish(slot, "reel", got[1], ready.fetch(got[0], OUT, "slot"), got[2], [], state)
         except Exception as ex:  # never an empty slot
             print("ready video failed, normal post instead:", str(ex)[:150])
-    if ctype in ("prime", "real", "formation"):
+    if ctype in ("prime", "real", "formation", "cardwall"):
         try:
-            from fmm import edits, formation
+            from fmm import cardwall, edits, formation
+            if ctype == "cardwall":
+                media, caption, used = cardwall.build(cardwall.PLAN[f"{dt.date.today().isoformat()}-{slot_now()}"], OUT)
+                return finish(slot, kind, ctype, media, caption, used, state)
             if ctype == "formation":
                 media, caption, used = formation.build(formation.PLAN[f"{dt.date.today().isoformat()}-{slot_now()}"], OUT)
                 return finish(slot, kind, ctype, media, caption, used, state)

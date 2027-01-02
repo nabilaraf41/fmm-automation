@@ -3,6 +3,12 @@
 One block per day: what changed, why, and what was decided NOT to do. Newest first.
 Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a day (first message of the day) before suggesting anything.
 
+## 2 Jan 2027 (night): card wall Reel built, NOT live yet
+- New format `fmm/cardwall.py` from the views study: 12 cards across the full width, name + shard price under each, all visible on frame 1, ATB below, 7 seconds. Lists: goalkeepers, strikers under 30K, centre backs under 30K, Finesse Shot, Trickster, under 5,000 shards, cheapest 124.
+- Title = 4 player names, description = all 12 prices. Prices come from FC Mobile Forum.
+- Switched off: `cardwall.PLAN` is empty, so nothing posts until the owner has seen the samples and said yes. Then: one week against the stat Top 10.
+- NOT done: no slot or format was dropped; stop-game and PlayStyle ideas from the study are still only ideas.
+
 ## Switched OFF (don't suggest these again without new numbers)
 - ATB meme (9 Dec: ~430 views, 0 follows) · teaser (9 Dec: 92 views) · old cards battles (11 Dec: median 760)
 - Weekly recap (11 Dec: 4 views) · pack-opening Reels at 22:00 (11 Dec: median 564; owner brings packs back 28 Dec with NEW recordings)
