@@ -10,6 +10,12 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - "Final" is now the one word he types each day: it reads the date and runs what is due (jobs and alerts from the phone first), then reports Updates / Change or improve / Your task. Every alert is also saved as a job for Claude. The bot itself is not switched on yet (needs his key + yes to the web address).
 - Not done: the bot does not replace Gemini (video checks, comment answers stay as they are); stop games and long videos get no preview (they can be skipped).
 
+## 2 Jan 2027 (11 PM): Telegram bot switched ON, prompts go there now
+- Live and locked to the owner. Any typed message, photo, voice or file = a job for Claude (up to 30, full length); ends with ? = Gemini answers, with a "Give it to Claude" button. Every saved job has a Delete button. Forwarded messages are marked as someone else's words.
+- CHK no longer fails when GitHub does not answer: it looks at the cloud's own last save.
+- Fixed: daily views were not saved from midnight to 2 PM (Instagram gives no number for today before 2 PM and that dropped the whole day), so morning numbers were yesterday's.
+- NOT done: voice is not turned into text by the bot (Claude gets the sound file); files over 20 MB stay on Google Drive.
+
 ## 2 Jan 2027 (night): card wall Reel built, NOT live yet
 - New format `fmm/cardwall.py` from the views study: 12 cards across the full width, name + shard price under each, all visible on frame 1, ATB below, 7 seconds. Lists: goalkeepers, strikers under 30K, centre backs under 30K, Finesse Shot, Trickster, under 5,000 shards, cheapest 124.
 - Title = 4 player names, description = all 12 prices. Prices come from FC Mobile Forum.

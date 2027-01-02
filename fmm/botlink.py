@@ -46,6 +46,20 @@ def stopped(slot_key):
     return "pause" if c.get("paused") else "skip" if slot_key in c.get("skip", []) else None
 
 
+def fetch(note):
+    """The photo / voice / file of a job -> output/bot/ (gitignored)."""
+    path = telegram.call("getFile", {"file_id": note["file"]})["file_path"]
+    out = Path(__file__).resolve().parent.parent / "output" / "bot" / f"job{note['id']}{Path(path).suffix}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        r = requests.get(f"https://api.telegram.org/file/bot{telegram.token()}/{path}", timeout=90)
+        r.raise_for_status()
+    except requests.RequestException as ex:  # its text holds the key
+        raise RuntimeError(type(ex).__name__) from None
+    out.write_bytes(r.content)
+    return out
+
+
 def preview(media, caption, slot_key):
     """The finished post goes to the owner's phone, silently, with a Skip button. Never stops the post itself."""
     try:
@@ -80,3 +94,8 @@ if __name__ == "__main__":
         print("paused" if r.get("paused") else "running", "| skip:", r.get("skip"), "| codes:", [c["code"] for c in r.get("codes", [])], "| owner locked:", bool(r.get("owner")))
         for n in r.get("notes", []):
             print(f"{n['id']}. [{n['at']}] {n['text']}")
+            if n.get("file"):
+                try:
+                    print("   file:", fetch(n))
+                except RuntimeError as ex:
+                    print("   file not loaded:", str(ex)[:80])

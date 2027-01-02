@@ -47,7 +47,8 @@ def save_daily_views():
     yt = youtube.service().channels().list(mine=True, part="statistics").execute()["items"][0]["statistics"]
     p = slots.ROOT / "content" / "daily_views.json"
     d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    d[t.date().isoformat()] = {"ig": ig["data"][0]["total_value"]["value"], "fb": fbv["value"], "fb_day": fbv["end_time"][:10],
+    d[t.date().isoformat()] = {"ig": ig["data"][0]["total_value"]["value"] if ig["data"] else 0,  # Instagram gives no number for today before 14:00 BDT
+                               "fb": fbv["value"], "fb_day": fbv["end_time"][:10],
                                "yt_total": int(yt["viewCount"]), "at": t.strftime("%H:%M")}
     p.write_text(json.dumps(dict(sorted(d.items())[-15:]), indent=1), encoding="utf-8")
 

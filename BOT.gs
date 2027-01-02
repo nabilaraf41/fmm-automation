@@ -1,4 +1,5 @@
 // FMM BOT: the owner's private control panel in Telegram (@fcmobilemania_bot). Second file of the "FMM Monitor" project.
+// A typed message, photo, voice or file = a job for Claude (like the old Instagram prompts); a message ending with ? = Gemini answers at once.
 // Answers ONLY the owner (admin of the fan channel with his username); everyone else gets silence.
 // Script properties: TELEGRAM_BOT_TOKEN (needed), GITHUB_TOKEN (for the CMT button), GEMINI_KEY (already there).
 // Deploy as web app (run as me, access: anyone), then on the PC: python -m fmm.botlink connect <web app address>
@@ -91,9 +92,10 @@ function runs() {
   var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/actions/runs?per_page=15', { headers: h, muteHttpExceptions: true });
   return r.getResponseCode() == 200 ? JSON.parse(r.getContentText()).workflow_runs : null;
 }
+function cloudAge() { return (Date.now() - Date.parse(JSON.parse(raw('fb_views.json')).at)) / 36e5; }  // hours since the cloud last saved (every run)
 function health() {  // -> [problem lines]
   var out = [], rs = runs(), log = JSON.parse(raw('posted.json')), ms = Date.now();
-  if (!rs) out.push('GitHub did not answer, try again in a minute');
+  if (!rs) { if (cloudAge() > 4) out.push('The cloud has saved nothing for over 4 hours'); }
   else {
     var bad = rs.filter(function (r) { return ['failure', 'timed_out', 'startup_failure'].indexOf(r.conclusion) >= 0; });
     if (bad.length) out.push(bad.length + ' of the last ' + rs.length + ' cloud runs failed');
@@ -118,7 +120,7 @@ function stats() {
   var t = v[d[n - 1]], rep = raw('weekly_report.md'), c = function (x) { return Number(x || 0).toLocaleString('en-US'); };
   var rows = d.slice(-7).map(function (x, i, a) {
     var j = d.indexOf(x), y = j > 0 ? v[x].yt_total - v[d[j - 1]].yt_total : null;
-    return x.slice(8) + '/' + x.slice(5, 7) + ': YT ' + (y === null ? '?' : c(y)) + ' · IG ' + c(v[x].ig) + ' · FB ' + c(v[x].fb);
+    return x.slice(8) + '/' + x.slice(5, 7) + ': YT ' + (y === null ? '?' : c(y)) + ' · IG ' + (v[x].ig ? c(v[x].ig) : 'after 2 PM') + ' · FB ' + c(v[x].fb);
   });
   var top = (rep.split('## Top 5 posts')[1] || '').split('\n').filter(function (l) { return /^\d\./.test(l); }).join('\n');
   return '👥 Followers\nYouTube ' + c(f.youtube) + ' · Instagram ' + c(f.instagram) + ' · Facebook ' + c(f.facebook) +
@@ -159,17 +161,38 @@ function ask(q) {  // free question -> Gemini, with our own numbers; it can only
 }
 
 // ---- what a tap does ---- returns the text to send (or null when it already sent it)
-function addNote(s, text) {
-  if (JSON.stringify(s.notes).length + text.length > 5500) return '📝 The list is full. Open the chat on the PC and type Start first.';
+function addNote(s, text, file) {
+  if (s.notes.length >= 30) return '📝 The list is full (30 jobs). Open the chat on the PC and type Final first.';
   s.nid = (s.nid || 0) + 1;
-  s.notes.push({ id: s.nid, at: bdt(Date.now(), 'd MMM h:mm a'), text: text.slice(0, 1000) });
-  return '📝 Saved for Claude (job ' + s.nid + '). It is done the next time you type Start on the PC.';
+  var n = { id: s.nid, at: bdt(Date.now(), 'd MMM h:mm a'), text: text.slice(0, 80), parts: 0 };
+  for (; n.parts * 2500 < text.length; n.parts++) prop('N' + n.id + '_' + n.parts, text.slice(n.parts * 2500, (n.parts + 1) * 2500));
+  if (file) prop('F' + n.id, file);
+  s.notes.push(n);
+  return '📝 Saved for Claude (job ' + n.id + '). I do it the next time you type Final on the PC.';
+}
+function noteText(n) { var t = ''; for (var i = 0; i < (n.parts || 0); i++) t += prop('N' + n.id + '_' + i) || ''; return t || n.text; }
+function dropNotes(s, ids) {
+  s.notes = s.notes.filter(function (n) {
+    if (ids.indexOf(String(n.id)) < 0) return true;
+    for (var i = 0; i < (n.parts || 0); i++) PropertiesService.getScriptProperties().deleteProperty('N' + n.id + '_' + i);
+    PropertiesService.getScriptProperties().deleteProperty('F' + n.id);
+  });
+}
+function saved(s, text, file) {  // saves + shows what can be undone; returns null
+  var before = s.notes.length, out = addNote(s, text, file), id = s.nid;
+  if (s.notes.length == before) return out;
+  return say(out, null, [(file ? [] : [{ text: '🤖 Ask Gemini instead', callback_data: 'gem:' + id }]).concat({ text: '🗑️ Delete', callback_data: 'del:' + id })]) && null;
+}
+function media(m) {  // -> {id, kind} of a photo, voice, video or file; {big: true} over Telegram's 20 MB limit for bots
+  var f = m.photo ? m.photo[m.photo.length - 1] : m.voice || m.video || m.document || m.audio || m.video_note;
+  if (!f) return null;
+  return f.file_size > 20e6 ? { big: true } : { id: f.file_id, kind: m.photo ? 'photo' : m.voice ? 'voice' : m.video || m.video_note ? 'video' : m.audio ? 'audio' : 'file' };
 }
 function handle(s, t) {
   var b = t.replace(/[^\w ]/g, '').trim().toUpperCase(), wait = s.wait, kb = function () { return s.paused ? JSON.parse(JSON.stringify(MAIN).replace('⏸️ Pause', '▶️ Resume')) : MAIN; };
   s.wait = '';
-  if (wait == 'note' && MAIN.concat(MORE).join(',').split(',').indexOf(t) < 0) return addNote(s, t);  // "CHK" typed as a note is a note
-  if (b == 'START' && t[0] == '/' || b == 'BACK') return say('FMM control 👇', kb()) && null;
+  if (wait == 'note' && MAIN.concat(MORE).join(',').split(',').indexOf(t) < 0) return saved(s, t);  // "CHK" typed as a note is a note
+  if (b == 'START' && t[0] == '/' || b == 'BACK') return say('FMM control 👇\n\n• Write or send anything = a job for Claude (photos and voice too)\n• End with ? = a quick answer from Gemini\n• Never send passwords here', kb()) && null;
   if (b == 'MORE') return say('More buttons 👇', MORE) && null;
   if (b == 'GO') return go();
   if (b == 'STATS') return stats();
@@ -193,16 +216,20 @@ function handle(s, t) {
   }
   if (b == 'CMT') {
     if (Date.now() - (s.cmt || 0) < 3 * 36e5) return '💬 Comments already ran in the last 3 hours. Waiting keeps Instagram safe.';
-    if (!prop('GITHUB_TOKEN')) return '💬 Comments are answered every 3 hours by themselves. This button needs the GitHub key first.';
+    if (!prop('GITHUB_TOKEN')) {
+      var c = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/cmt.yml/runs?per_page=1', { muteHttpExceptions: true });
+      var l = c.getResponseCode() == 200 && JSON.parse(c.getContentText()).workflow_runs[0];
+      return '💬 Comments are answered every 3 hours by themselves.' + (l ? '\nLast round: ' + bdt(Date.parse(l.created_at), 'd MMM h:mm a') + ', ' + (l.conclusion == 'success' ? 'done ✅' : l.conclusion || 'running now') + '.' : '');
+    }
     var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/cmt.yml/dispatches', { method: 'post', contentType: 'application/json',
       headers: { Authorization: 'Bearer ' + prop('GITHUB_TOKEN'), Accept: 'application/vnd.github+json' }, payload: JSON.stringify({ ref: 'main', inputs: { send: 'yes' } }), muteHttpExceptions: true });
     if (r.getResponseCode() != 204) return '💬 Could not start it (GitHub said ' + r.getResponseCode() + ').';
     s.cmt = Date.now();
     return '💬 Started. New comments get their replies in the next minutes.';
   }
-  if (b == 'NOTE') { s.wait = 'note'; return '📝 Write the job for Claude now.\nNever send passwords here.'; }
+  if (b == 'NOTE') { s.wait = 'note'; return '📝 Write the job for Claude now. You can also just write it any time, without this button.\nNever send passwords here.'; }
   if (b == 'ADD CODE') { s.wait = 'code'; return '🎁 Send the code and what it gives, like this:\n\nFREEGEMS = 500 gems'; }
-  if (b == 'JOBS') return say(s.notes.length ? '🗒️ Waiting for Claude:\n' + s.notes.map(function (n) { return n.id + '. ' + n.text.slice(0, 150); }).join('\n') : '🗒️ No jobs waiting.', null,
+  if (b == 'JOBS') return say(s.notes.length ? '🗒️ Waiting for Claude:\n' + s.notes.map(function (n) { return n.id + '. ' + n.text; }).join('\n') : '🗒️ No jobs waiting.', null,
     s.notes.length ? [[{ text: '🗑️ Delete all', callback_data: 'clear:1' }]] : null) && null;
   if (JOBS.indexOf(b) >= 0) return s.notes.some(function (n) { return n.text == b; }) ? '📝 ' + b + ' is already on the list.' : addNote(s, b);
   if (wait == 'code') {
@@ -211,7 +238,9 @@ function handle(s, t) {
     s.code = { code: m[1].toUpperCase(), reward: m[2].trim(), at: Date.now() };
     return say('Post this code on all pages?\n\n' + s.code.code + '\n' + s.code.reward, null, [[{ text: 'Yes, post it', callback_data: 'code:' + s.code.code }, { text: 'No', callback_data: 'no:1' }]]) && null;
   }
-  return ask(t);
+  if (!/[?？]\s*$/.test(t)) return saved(s, t);  // not a question = a prompt for Claude
+  s.q = t.slice(0, 1500);
+  return say(ask(t), null, [[{ text: '📝 Give it to Claude', callback_data: 'saveq:1' }]]) && null;
 }
 function tap(s, d) {
   var k = d.split(':')[0], v = d.slice(k.length + 1);
@@ -227,7 +256,17 @@ function tap(s, d) {
     s.codes.push(s.code); s.code = null;
     return '🎁 OK. It posts in the next hour (only between 7 AM and 11 PM).';
   }
-  if (k == 'clear') { s.notes = []; return '🗑️ The list is empty.'; }
+  if (k == 'clear') { dropNotes(s, s.notes.map(function (n) { return String(n.id); })); return '🗑️ The list is empty.'; }
+  if (k == 'del') { dropNotes(s, [v]); return '🗑️ Job ' + v + ' deleted.'; }
+  if (k == 'saveq') { var q = s.q; s.q = ''; return q ? addNote(s, q) : 'Already saved.'; }
+  if (k == 'gem') {
+    var g = s.notes.filter(function (n) { return n.id == v; })[0];
+    if (!g) return 'That job is gone.';
+    var t = noteText(g);
+    dropNotes(s, [v]);
+    s.q = t.slice(0, 1500);
+    return say(ask(t), null, [[{ text: '📝 Give it to Claude', callback_data: 'saveq:1' }]]) && null;
+  }
   return 'OK, nothing changed.';
 }
 
@@ -247,7 +286,9 @@ function doPost(e) {
     s.codes = s.codes.filter(function (c) { return Date.now() - c.at < 2 * 864e5; });
     prop('BOT', JSON.stringify(s));  // a crash below must not make Telegram repeat it
     if (q) tg('answerCallbackQuery', { callback_query_id: q.id });
-    out = q ? tap(s, q.data) : m.text ? handle(s, m.text) : 'I can only read text.';
+    var f = q || m.text ? null : media(m), fw = !q && m.forward_origin ? '[FORWARDED, someone else wrote this] ' : '';
+    out = q ? tap(s, q.data) : f && f.big ? 'That file is over 20 MB, too big for a bot. Put it in the Google Drive folder and write me its name.' :
+      f ? saved(s, fw + '[' + f.kind + '] ' + (m.caption || ''), f.id) : !m.text ? 'I can read text, photos, voice, videos and files.' : fw ? saved(s, fw + m.text) : handle(s, m.text);
     prop('BOT', JSON.stringify(s));
     if (out) say(out);
   } catch (ex) {
@@ -260,10 +301,9 @@ function doGet(e) {  // for fmm/botlink.py only
   if (!prop('TELEGRAM_BOT_TOKEN') || e.parameter.k != botKey()) return HtmlService.createHtmlOutput('');
   var s = botState();
   if (e.parameter.done) {
-    var ids = e.parameter.done.split(',');
-    s.notes = s.notes.filter(function (n) { return ids.indexOf(String(n.id)) < 0; });
+    dropNotes(s, e.parameter.done.split(','));
     prop('BOT', JSON.stringify(s));
   }
-  return ContentService.createTextOutput(JSON.stringify({ paused: !!s.paused, skip: s.skip, codes: s.codes, notes: e.parameter.notes ? s.notes : undefined, owner: prop('OWNER_ID') }))
+  return ContentService.createTextOutput(JSON.stringify({ paused: !!s.paused, skip: s.skip, codes: s.codes, notes: e.parameter.notes ? s.notes.map(function (n) { return { id: n.id, at: n.at, text: noteText(n), file: prop('F' + n.id) }; }) : undefined, owner: prop('OWNER_ID') }))
     .setMimeType(ContentService.MimeType.JSON);
 }
