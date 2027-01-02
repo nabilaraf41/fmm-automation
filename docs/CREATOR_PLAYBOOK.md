@@ -294,3 +294,13 @@ Sample = search sorted by views, so it shows what winners look like, not an aver
 - Hashtags: 2-3 on Shorts (#fcmobile 62 of 72, #packopening 22), 3-4 on long. Shorts descriptions: 53 of 72 are empty, so the title does the work.
 - Long: title about 70 characters with number + pack + player; description = what happens, pack, players, chapters; about 20 search tags.
 - FMM rule (owner): every pack video names the pack and the players ("📦 Pack" + "⭐ Players" lines; fmm/describe.py does it by itself).
+
+## Views study 2 Jan 2027 (our last 28 days + two channels with OUR kind of posts)
+- **Ours, YouTube 5 Dec - 1 Jan:** 481k views, 51.7% stayed (55.5% in 24 Nov - 21 Dec), 84.8% new viewers, 0.0% regular, search 10.4%, TV 42.7% of watch time. Weekly median 2,831 (W47) -> 1,417 (W53).
+- **Stop games** lead, but the median fell from 3,264 (22-28 Dec) to 1,756 (29 Dec - 1 Jan). Dare text started 30 Dec: possible cause, not proven.
+- **Best held (top-50 list):** front three with a shard budget 60-63% stayed, 149-169% watched; best attack 58-62%, 129-138%. Budget + many cards on one screen holds people better than most stop games.
+- **Instagram:** longer watch time goes with more views: about 4 s -> 1,404 median, 6 s -> 2,180, 8 s -> 2,881. Photos 400-2,000, Reels about 2,200. Code posts are the top two of our best three.
+- **JonfQ (36.7k subs):** card lists, no face, 6 s, 2 a day (5:40 + 9:50 PM BDT), median of last 40 = 114,636. **Fc insider (2,320 subs, smaller than us):** 1 a day at 6:30 PM BDT, 5-11 s lists + jokes, median 6,948, best 5.4M + 3.6M (real training clips with card names on the people).
+- **What their screens do:** 9-20 cards across the full width, all visible on frame 1, shard price under each, moving clip in the lower half, one question ("Who's in your squad??"). Ours: small picture on a blurred background, a lot of empty screen.
+- **Their topics:** by PlayStyle (finesse, bruiser, power shot, trickster, anticipate), cheap under 15K, cheapest 124 / 126 team, cheap by event, best GK with prices, leaks. Player names in brackets in the title; full price list in the description.
+- Their lower-half clips belong to others: never copy them. We use ATB or the owner's own gameplay.

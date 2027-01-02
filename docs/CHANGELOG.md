@@ -38,6 +38,7 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - **Owner said yes** to the new caption style: it is the standard for every new Drive video.
 - **Wrong players in the trio posts (fixed, `attacks.py`):** same surname, other person. Gerd Müller in Germany 2014 (would have posted 3 Jan, 4 PM), Colombia's Torres in Spain 2010, Timothy Weah in Africa Legends, Egypt's Trezeguet in Juventus / France 1998. Also wrong years: Owen in Man United 2008 (now C. Ronaldo), Barcelona 1994 -> 90s, AC Milan 2007 -> AC Milan. All 31 trios looked at by eye. New trio: check the face, not only the name.
 - **CHK (evening):** all posts of the last 24 h there, self-tests + next week's photo formats test-built.
+- **Views study (owner asked):** docs/CREATOR_PLAYBOOK.md, last section. Main idea: "card wall" lists (full width, prices, 6-7 s) instead of our small Top 10 picture. Proposed only, nothing changed yet.
 - **Not done:** no new Flow clips, no extra posts a day (the new videos replace 10 PM posts).
 
 ## 1 Jan 2027
