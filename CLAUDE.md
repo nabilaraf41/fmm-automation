@@ -73,8 +73,8 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   - 29 Dec: judge the 4 groups with 0 approved posts (content/fb_groups.json stats_25dec); leave, join replacements (never FCMBD/FMBD).
   - Wed 13 Jan: build the other 19 website features (docs/WEBSITE_PLAN.md; the first 20 went live 2 Jan).
   - 6 Jan: stop games again, 1 / 4 / 10 AM medians vs the dropped 10 PM one (its last post made 9,247 views): bring it back only if it wins.
-  - TOTY release (EA has not announced a date; EA's vote closes 8 Jan 11:59 PM): new-player drop posts by itself with its own TOTY title, cover and voice; check it, then spend the ~220 Flow credits on TOTY clips.
-  - Every Thursday (from 7 Jan): new pack recordings in Drive -> read the Google Flow balance, tell the owner the balance + this week's need, wait for his yes, then make the clips and videos (budget: docs/memory/fmm-flow-weekly-credits.md).
+  - TOTY release (EA has not announced a date; EA's vote closes 8 Jan 11:59 PM): new-player drop posts by itself with its own TOTY title, cover and voice; check it, then tell him the plan for the TOTY clips (all 1,050 Flow credits are saved for this) and wait for his yes.
+  - Google Flow (owner 2 Jan): after the reset on 9 Jan, 1:56 PM, ALL credits are for TOTY only, nothing else. Before that: tell him balance + need, wait for his yes. New pack recordings (Thursdays) from 9 Jan reuse the clips we have.
   - 15 Jan: judge Prime + Card vs real life after 3 weeks against stop games.
   - Owner recordings: docs/RECORDING_SCRIPT.md, optional (formation Reels are made without him).
   Missed a day: do that day's special job (not its GRP) together with today's. Job already done today: don't repeat it.

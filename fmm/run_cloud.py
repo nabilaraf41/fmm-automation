@@ -52,6 +52,21 @@ def save_daily_views():
     p.write_text(json.dumps(dict(sorted(d.items())[-15:]), indent=1), encoding="utf-8")
 
 
+def save_social():
+    """content/social.json for the website: follower counts + the latest Instagram posts with their public links."""
+    import requests
+    from fmm import youtube
+    g, k = "https://graph.facebook.com/v21.0/", poster.E["META_PAGE_TOKEN"]
+    get = lambda path, **p: requests.get(g + path, timeout=30, params={**p, "access_token": k}).json()
+    ig = get(poster.E["IG_USER_ID"], fields="followers_count")["followers_count"]
+    fb = get(poster.E["META_PAGE_ID"], fields="followers_count")["followers_count"]
+    yt = int(youtube.service().channels().list(mine=True, part="statistics").execute()["items"][0]["statistics"]["subscriberCount"])
+    posts = [{"id": m["id"], "url": m["permalink"], "text": (m.get("caption") or "").split("\n")[0][:90]}
+             for m in get(poster.E["IG_USER_ID"] + "/media", fields="id,permalink,caption", limit=12)["data"]]
+    (slots.ROOT / "content" / "social.json").write_text(json.dumps(
+        {"followers": {"instagram": ig, "facebook": fb, "youtube": yt}, "instagram": posts}, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 EXTRA_HOURS = (20,)  # owner 17 Dec: 3-hour grid; 10:00 is the US stop game, 15:00 is too close to 16:00
 
 
@@ -257,6 +272,10 @@ if __name__ == "__main__":
         save_daily_views()
     except Exception as ex:
         print("daily views skipped:", str(ex).split("access_token")[0][:150])
+    try:  # 2 Jan: follower counts + latest Instagram posts for the website
+        save_social()
+    except Exception as ex:
+        print("social skipped:", str(ex).split("access_token")[0][:150])
     try:  # Tuesday night: weekly growth report + more of what works
         from fmm import growth
         growth.run()
