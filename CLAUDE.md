@@ -71,7 +71,6 @@ Revert content/clips_state.json + featured.json afterwards (`git checkout -- con
   - 26 Dec: views of the H2H formation Reel (25 Dec 1 PM) + first TOTY 27 concept (25 Dec 10 PM). Both strong after VSA (27 Dec) + Manager (29 Dec) -> more formation Reels. TOTY concepts run daily at 10 PM until 14 Jan; if EA has not released by 12 Jan, add more.
   - @fc_fmm unlocked 26 Dec, 4 AM. 2 Jan: CMT_IG_CAP in cmt.yml back to "5" if there was no new warning.
   - 29 Dec: judge the 4 groups with 0 approved posts (content/fb_groups.json stats_25dec); leave, join replacements (never FCMBD/FMBD).
-  - Wed 13 Jan: build the other 19 website features (docs/WEBSITE_PLAN.md; the first 20 went live 2 Jan).
   - 6 Jan: stop games again, 1 / 4 / 10 AM medians vs the dropped 10 PM one (its last post made 9,247 views): bring it back only if it wins.
   - TOTY release (EA has not announced a date; EA's vote closes 8 Jan 11:59 PM): new-player drop posts by itself with its own TOTY title, cover and voice; check it, then tell him the plan for the TOTY clips (all 1,050 Flow credits are saved for this) and wait for his yes.
   - Google Flow (owner 2 Jan): after the reset on 9 Jan, 1:56 PM, ALL credits are for TOTY only, nothing else. Before that: tell him balance + need, wait for his yes. New pack recordings (Thursdays) from 9 Jan reuse the clips we have.

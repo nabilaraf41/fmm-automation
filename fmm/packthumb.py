@@ -76,8 +76,9 @@ def tall():
     w, h = 1080, 1920; img = bg(w, h)
     place(img, 640 if len(KEYS) == 3 else 760, w // 2, 610, 44)
     f = face(1060); glow(img, f, 10, 1190, W_, 12, 2.5)
-    t = big_text(T1, 260, Y, stroke=20, max_w=980); img.alpha_composite(t, ((w - t.width) // 2, 235))
-    t = big_text(T2, 170, W_, stroke=16, max_w=860); img.alpha_composite(t, ((w - t.width) // 2, 460))
+    low = "," in T1  # a comma hangs under the line: smaller, or line 2 covers it
+    t = big_text(T1, 205 if low else 260, Y, stroke=20, max_w=980); img.alpha_composite(t, ((w - t.width) // 2, 200 if low else 235))
+    t = big_text(T2, 140 if low else 170, W_, stroke=16, max_w=860); img.alpha_composite(t, ((w - t.width) // 2, 425 if low else 460))
     return img
 
 

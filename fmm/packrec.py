@@ -174,6 +174,65 @@ LONG_B = [(34.3, "p_046", 2.1, 3.6, ["SHEVCHENKO 123! NO WAY!"]), (51.4, "nothin
 COUNT_B = [(A_B, 0, 0), (8.0, 10, 0), (19.0, 20, 0), (25.0, 30, 0), (33.6, 40, 1), (45.0, 50, 1), (51.0, 60, 1), (57.0, 70, 1), (62.8, 80, 1), (68.0, 90, 1), (74.0, 100, 1), (87.0, 110, 2),
            (98.0, 120, 2), (103.7, 130, 2), (111.0, 140, 2)]
 
+# --- 2 Jan: reward boards ("each reward can only be claimed once", every claim costs more). The counter shows FC Points spent (TOTAL=0).
+JN = Path("D:/FMM Data/fmm_packs/jan2")
+CROP_J = {"menu": (189, 0, 1836, 986), "board": (722, 150, 1490, 800), "item": (620, 60, 1080, 580), "page": (680, 90, 1040, 558), "walk": (250, 60, 1706, 916)}
+CROP_R = {"menu": (174, 0, 1839, 988), "board": (500, 40, 1676, 900), "item": (640, 100, 1000, 537), "page": (620, 100, 1030, 553), "pick": (200, 0, 1839, 988)}
+
+
+def _claims(rows, last="last"):
+    """(start of the item, points spent so far, got[, captions]) -> short rows of 1.25 s, quiet ATB faces in turn."""
+    face = [("last", 0.0), ("degea", 0.0), ("last", .9), ("degea", 1.2), ("nothing", 0.0), ("degea", 2.2)]
+    return [(t, t + .6, 1, c, *face[i % 6], 0, n, 0, 1.25, caps) for i, (t, c, n, caps) in enumerate(rows)]
+
+
+SHORT_JH = [
+    (65.3, 65.7, 1, "board", "p_042", 3.6, 1, 16650, 0, 2.3, [("7,400 FOR ONE CLAIM?!", 0, 1.1), ("ARE YOU KIDDING ME?!", 1.1, 2.3)]),
+    (0.3, 1.7, 1, "walk", "last", 0.3, 0, 0, 0, 2.0, [("THE FIRST ONE IS FREE...", 0, 2)]),
+    *_claims([(4.3, "item", 0, [("FREE", 0, 1.25)]), (11.5, "item", 50, []), (17.8, "item", 150, []), (22.5, "item", 450, [("120-124 PACK!", 0, 1.25)])]),
+    (28.2, 29.3, 1, "walk", "two", 0.0, 0, 450, 0, 1.3, [("ENGLAND...", 0, 1.3)]), (29.5, 30.3, 1, "page", "degea", 5.8, 1, 450, 0, 1.7, [("TONEY 120...", 0, .8), ("BRO, SERIOUSLY?", .8, 1.7)]),
+    *_claims([(33.7, "item", 950, []), (38.3, "item", 1750, []), (43.0, "item", 3050, []), (48.9, "item", 5050, [("5,000 ALREADY?!", 0, 1.25)])]),
+    (50.8, 51.5, 1, "board", "last", 0.9, 0, 5050, 0, 1.6, [("2,800 FOR THE NEXT ONE", 0, 1.6)]), *_claims([(53.5, "item", 7850, []), (58.3, "item", 11650, []), (63.3, "item", 16650, [])]),
+    (65.3, 65.7, 1, "board", "last", 4.5, 1, 16650, 0, 2.0, [("LAST ONE: 7,400", 0, .9), ("COME ON, PLEASE!", .9, 2)]),
+    (74.6, 81.0, 1.15, "walk", "two", 0.0, 0, 24050, 0, 0, [("SLOVAKIA...", .2, 1.5), ("CM...", 1.9, 2.8), ("A HERO!", 3.1, 4.3)]),
+    (81.1, 81.65, 1, "walk", "p_044", 2.9, 1, 24050, 1, 2.75, [("HAMŠÍK 124!", 0, 1.3), ("LET'S GO!", 1.3, 3)]),
+    (84.0, 85.2, 1, "board", "last", 0.3, 0, 24050, 1, 2.6, [("24,050 FC POINTS", 0, 1.3), ("WORTH IT?", 1.3, 2.6)]),
+]
+SHORT_JV = [
+    (101.9, 102.6, 1, "board", "p_046", 2.1, 1, 24050, 0, 1.5, [("EVERYTHING CLAIMED!", 0, 1.5)]),
+    (0.2, 1.3, 1, "walk", "last", 0.3, 0, 0, 0, 2.0, [("HOW MUCH FOR VARANE 124?", 0, 2)]),
+    *_claims([(4.1, "item", 0, [("FREE", 0, 1.25)]), (10.1, "item", 50, [("120-124 PACK!", 0, 1.25)])]),
+    (15.75, 16.3, 1, "page", "nothing", 2.6, 1, 50, 0, 3.1, [("DALOT 120...", 0, 1.3), ("ABSOLUTELY NOTHING!", 1.3, 3.1)]),
+    *_claims([(22.1, "item", 150, []), (29.4, "item", 450, []), (38.1, "item", 950, []), (46.7, "item", 1750, []), (51.5, "item", 3050, [])]),
+    (53.6, 53.9, 1, "board", "last", 0.9, 0, 3050, 0, 1.5, [("NEXT ONE: 2,000", 0, 1.5)]), *_claims([(57.3, "item", 5050, []), (63.5, "item", 7850, []), (70.1, "item", 11650, []), (76.1, "item", 16650, [])]),
+    (78.4, 79.9, 1, "board", "p_042", 3.6, 1, 16650, 0, 2.3, [("7,400 FOR THE LAST ONE", 0, 1.1), ("ARE YOU KIDDING ME?!", 1.1, 2.3)]),
+    (82.6, 83.7, 1, "menu", "last", 1.0, 0, 16650, 0, 1.1, []),
+    (90.1, 96.65, 1.15, "walk", "two", 0.0, 0, 24050, 0, 0, [("FRANCE...", .2, 1.5), ("CB...", 1.9, 2.8), ("AN ICON!", 3.1, 4.3)]),
+    (96.8, 99.5, 1, "walk", "p_044", 2.9, 1, 24050, 1, 2.75, [("VARANE 124!", 0, 1.3), ("LET'S GO!", 1.3, 3)]),
+    (102.0, 102.7, 1, "board", "last", 0.3, 0, 24050, 1, 2.6, [("24,050 FC POINTS", 0, 1.3), ("WORTH IT?", 1.3, 2.6)]),
+]
+SHORT_JR = [
+    (127.4, 129.0, 1, "pick", "two", 1.35, 1, 32000, 0, 1.9, [("32,000 FC POINTS...", 0, .9), ("I OWN ALL 5?!", .9, 1.9)]),
+    (0.2, 1.9, 1, "menu", "last", 0.3, 0, 0, 0, 2.0, [("PICK 1 FROM 5 LEGENDS", 0, 2)]),
+    *_claims([(6.0, "item", 0, [("FREE", 0, 1.25)]), (12.0, "item", 0, [("FREE AGAIN", 0, 1.25)]), (20.0, "item", 50, []), (27.4, "item", 150, []), (33.5, "item", 350, [])]),
+    (41.3, 42.0, 1, "menu", "p_046", 2.1, 1, 750, 0, 1.3, [("NO WAY!", 0, 1.3)]), *_claims([(45.1, "item", 750, []), (52.6, "item", 1500, []), (58.5, "item", 2600, []), (65.9, "item", 4200, []), (75.1, "item", 6400, [])]),
+    (80.9, 81.6, 1, "item", "last", 0.9, 0, 9200, 0, 1.4, [("118-121 PLAYER", 0, 1.4)]), *_claims([(90.6, "item", 13000, []), (96.8, "item", 18000, []), (103.5, "item", 24000, [])]),
+    (108.0, 108.25, 1, "board", "p_042", 3.6, 1, 24000, 0, 2.3, [("8,000 FOR THE LAST ONE", 0, 1.1), ("ARE YOU KIDDING ME?!", 1.1, 2.3)]),
+    (111.6, 113.9, 1.1, "menu", "two", 0.0, 0, 32000, 0, 0, []),
+    (126.9, 130.2, 1.1, "pick", "degea", 5.8, 1, 32000, 0, 3.0, [("OWNED. ALL 5.", 0, 1.5), ("WHO DO I TAKE AGAIN?", 1.5, 3)]),
+    (130.35, 131.1, 1, "pick", "last", 0.3, 0, 32000, 0, 1.3, []),
+    (132.9, 134.3, 1, "page", "p_044", 2.9, 1, 32000, 1, 2.75, [("RONALDINHO 124!", 0, 1.3), ("LET'S GO!", 1.3, 3)]),
+    (136.0, 137.8, 1, "board", "last", 0.3, 0, 32000, 1, 2.6, [("32,000 FC POINTS", 0, 1.3), ("WORTH IT?", 1.3, 2.6)]),
+]
+LONG_JH = [(29.4, "degea", 5.8, 7.5, ["BRO, SERIOUSLY?"]), (65.3, "p_042", 3.6, 5.9, ["7,400 FC POINTS?!", "ARE YOU KIDDING ME?!"]), (81.1, "p_044", 2.9, 5.65, ["HAMŠÍK 124!", "LET'S GO!"])]
+LONG_JV = [(15.8, "nothing", 2.6, 5.8, ["DALOT 120...", "ABSOLUTELY NOTHING!"]), (78.4, "last", 4.5, 6.4, ["LAST ONE: 7,400", "COME ON, PLEASE!"]), (96.8, "p_044", 2.9, 5.65, ["VARANE 124!", "LET'S GO!"])]
+LONG_JR = [(41.6, "p_046", 2.1, 3.6, ["NO WAY!"]), (106.0, "p_042", 3.6, 5.9, ["8,000 FC POINTS?!", "ARE YOU KIDDING ME?!"]), (127.0, "degea", 5.8, 7.5, ["I OWN ALL 5?!"]), (132.8, "p_044", 2.9, 5.65, ["RONALDINHO 124!", "LET'S GO!"])]
+COUNT_JH = [(0.0, 0, 0), (11.0, 50, 0), (17.4, 150, 0), (22.1, 450, 0), (33.2, 950, 0), (37.9, 1750, 0), (42.6, 3050, 0), (48.2, 5050, 0), (53.3, 7850, 0), (58.0, 11650, 0), (62.9, 16650, 0), (68.4, 24050, 0), (81.0, 24050, 1)]
+COUNT_JV = [(0.0, 0, 0), (9.6, 50, 0), (21.6, 150, 0), (28.9, 450, 0), (37.5, 950, 0), (46.1, 1750, 0), (50.9, 3050, 0), (56.7, 5050, 0), (63.0, 7850, 0), (69.5, 11650, 0), (75.6, 16650, 0), (84.1, 24050, 0), (96.7, 24050, 1)]
+COUNT_JR = [(0.0, 0, 0), (19.5, 50, 0), (26.9, 150, 0), (33.0, 350, 0), (44.5, 750, 0), (52.2, 1500, 0), (57.9, 2600, 0), (65.1, 4200, 0), (74.5, 6400, 0), (80.3, 9200, 0), (90.3, 13000, 0), (96.3, 18000, 0), (103.0, 24000, 0), (117.2, 32000, 0), (132.6, 32000, 1)]
+_J = dict(CARD={"H": RZ / "f30925110.png", "V": RZ / "f30925144.png", "R": RZ / "f30922854.png"}, PULLS="", TOTAL=0, SILENT=True, LABEL="FC POINTS SPENT", STAMP=1.3, SUB=(600, "FC POINTS SPENT", 84), CROP=CROP_J, A=0.0,
+          OPEN=("two", 1.35, 2.7, ["80,100 FC POINTS"]), CLOSE=("last", 0.0, 2.5, ["80,100 FC POINTS", "WORTH IT?"]))
+
 # covers: big text, second text, card letters, card treatment (x = crossed out, ? = hidden)
 _BIG = {"R": RZ / "f24056304.png", "S": RZ / "f30925130.png", "V": RZ / "f30924902.png", "J": RZ / "f24056110.png",
         "T": RZ / "24053844.png", "B": PK / "debast.png", "W": RZ / "f24055404.png"}
@@ -201,5 +260,9 @@ REC = {
     "b": dict(OUT=CP / "b", RAW=CP / "B30.mp4", SRC=CP / "B30s.mp4", CARD={"S": RZ / "f30922818.png", "L": RZ / "f30924014.png", "P": RZ / "f30924048.png"}, PULLS="SL", WANT="P", CROP=CROP_B, SHORT=SHORT_B,
               LONG=LONG_B, COUNT=COUNT_B, A=A_B, B=B_B, TOTAL=140, STAMP=1.0, SUB=None, HEAD=[(len(SHORT_B) - 3, "140 DRAFTS FOR PELÉ", W_), (99, "NO PELÉ", R)],
               OPEN=("last", 4.5, 6.4, ["140 DRAFTS", "PELÉ 124, PLEASE!"]), CLOSE=("last", 0.0, 2.5, ["140 DRAFTS", "WORTH IT?"]), COVER=("140 DRAFTS", "NO PELÉ?!", "P", "x")),
-    "all": dict(OUT=PK / "all", CARD=_BIG, COVER=("349 DRAFTS", "WORTH IT?!", "JSR", "")),  # one long video of all four (owner 28 Dec: yes)
+    "jh": dict(_J, OUT=JN / "jh", RAW=JN / "J330.mp4", SRC=JN / "J3s.mp4", WANT="H", SHORT=SHORT_JH, LONG=LONG_JH, COUNT=COUNT_JH, B=85.0, HEAD=[(99, "CLAIMING EVERYTHING", W_)], COVER=("24,050", "FC POINTS?!", "H", "")),
+    "jv": dict(_J, OUT=JN / "jv", RAW=JN / "J230.mp4", SRC=JN / "J2s.mp4", WANT="V", SHORT=SHORT_JV, LONG=LONG_JV, COUNT=COUNT_JV, B=102.7, HEAD=[(99, "THE PRICE OF VARANE", W_)], COVER=("24,050", "ON VARANE?!", "V", "")),
+    "jr": dict(_J, OUT=JN / "jr", RAW=JN / "J130.mp4", SRC=JN / "J1s.mp4", WANT="R", SHORT=SHORT_JR, LONG=LONG_JR, COUNT=COUNT_JR, B=138.0, CROP=CROP_R, HEAD=[(99, "5 LEGENDS, PICK 1", W_)], COVER=("32,000", "I HAD HIM?!", "R", "")),
+    "jall": dict(_J, OUT=JN / "jall", COVER=("80,100", "WORTH IT?!", "VRH", "")),
+    "all": dict(OUT=PK / "all", TOTAL=349, CARD=_BIG, COVER=("349 DRAFTS", "WORTH IT?!", "JSR", "")),  # one long video of all four (owner 28 Dec: yes)
 }

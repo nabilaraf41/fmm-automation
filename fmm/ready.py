@@ -50,6 +50,24 @@ Is Capricorn worth your drafts? 👇
 Shevchenko 123 and Lampard 123 came, but no Pelé, no Kempes, no Kahn, no Iniesta. Winter Sale Special Draft B, limit reached 💔
 Shevchenko or Lampard: who are you keeping? 👇
 
+{TAGS}"""),
+         "2027-01-06-2200": ("box_hamsik_short", "pack", f"""24,050 FC POINTS for HAMŠÍK 124 😳
+
+First reward free, the last one 7,400. I claimed every single reward in Winter Wonders Box C until only Hamšík was left 👀
+Would you go all the way or stop early? 👇
+
+{TAGS}"""),
+         "2027-01-09-2200": ("box_ronaldinho_short", "pack", f"""32,000 FC POINTS... and I already OWN all 5 legends 😭
+
+Ballon d'Or board: Zidane, van Basten, Rivaldo, Ronaldinho or Kaká 124, pick 1. So I took Ronaldinho AGAIN 👀
+Which one would you pick? 👇
+
+{TAGS}"""),
+         "2027-01-12-2200": ("box_varane_short", "pack", f"""This is the real price of VARANE 124 😳
+
+12 rewards in Winter Wonders Box B, every one costs more than the last: 24,050 FC Points to clear it all 👀
+Is Varane worth it at CB? 👇
+
 {TAGS}""")}
 LONGS = {"2026-12-29-2000": ("draft_d_long", f"""I Opened 110 Winter Wonders Drafts for 124 HYYPIÄ 😱 | FC Mobile 27
 
@@ -127,6 +145,17 @@ Was it worth it? Tell me below 👇
 1:48 The last 10 drafts
 
 {TAGS}""", ["fc mobile pack opening", "pele 124", "pele fc mobile", "shevchenko 123", "lampard 123", "iniesta 124", "kahn 124", "winter sale special fc mobile",
+            "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"]),
+         "2027-01-08-2000": ("box_80100_long", f"""I Spent 80,100 FC Points on 3 Legends 😱 | FC Mobile 27
+
+Three reward boards, every claim costs more than the last one. I claimed EVERYTHING to get Varane 124, Hamšík 124 and a Ballon d'Or legend... and then the game said OWNED 😭
+Which one was worth it? Tell me below 👇
+
+0:00 Varane 124: 24,050 FC Points
+1:49 Hamšík 124: 24,050 FC Points
+3:16 Ballon d'Or, pick 1 from 5: 32,000 FC Points
+
+{TAGS}""", ["fc mobile pack opening", "hamsik 124", "varane 124", "ronaldinho 124", "ballon d'or fc mobile", "winter wonders fc mobile", "fc points fc mobile",
             "fc mobile 27", "buka pack fc mobile", "abrindo packs fc mobile", "abriendo sobres fc mobile"])}
 
 

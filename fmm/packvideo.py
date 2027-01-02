@@ -12,6 +12,8 @@ from fmm.thumb import big_text
 ROOT = Path(__file__).resolve().parent.parent
 CL = ROOT / "assets" / "flow_new" / "pack28"
 RZ = ROOT / "assets" / "cards" / "rz"
+LABEL = "DRAFTS OPENED"
+SILENT = False                                              # recording without game sound: louder effects + music
 BASE = 0                                                    # drafts opened before this recording ("all" keeps one counter)
 MUSIC = ROOT / "assets" / "music" / "Racecar - The Grey Room _ Density & Time.mp3"
 Y, W_, R = (255, 225, 0), (255, 255, 255), (255, 60, 60)
@@ -94,7 +96,7 @@ def short_seg(k):
     f = font("Anton-Regular.ttf", 66)
     head, col = next((h, c) for upto, h, c in HEAD if k <= upto)
     d.text((30, 680), head, font=f, fill=col, anchor="lm")
-    d.text((1050, 680), f"{n}/{TOTAL}" if n <= TOTAL else f"{n}!", font=font("Anton-Regular.ttf", 84), fill=Y, anchor="rm")
+    d.text((1050, 680), f"{n:,}" if not TOTAL else f"{n}/{TOTAL}" if n <= TOTAL else f"{n}!", font=font("Anton-Regular.ttf", 84), fill=Y, anchor="rm")
     if SUB:
         d.text((SUB[0], 800), SUB[1], font=font("Anton-Regular.ttf", SUB[2]), fill=Y, anchor="mm")
     slots(img, 24, 737, 124, got, 150)
@@ -118,9 +120,9 @@ def join(parts, out, sfx, video=("-c:v", "copy")):
     lst = OUT / f"{out.stem}.txt"; lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts))
     S = ROOT / "assets" / "sfx"; ins, fl, names = [], "", ""
     for i, (nm, t) in enumerate(sfx):
-        ins += ["-i", S / f"{nm}.wav"]; fl += f"[{i + 2}:a]aresample=48000,adelay={int(t * 1000)}:all=1,volume=0.35[x{i}];"; names += f"[x{i}]"
+        ins += ["-i", S / f"{nm}.wav"]; fl += f"[{i + 2}:a]aresample=48000,adelay={int(t * 1000)}:all=1,volume={.9 if SILENT else .35}[x{i}];"; names += f"[x{i}]"
     ff("-f", "concat", "-safe", 0, "-i", lst, "-stream_loop", -1, "-ss", 15, "-i", MUSIC, *ins, "-filter_complex",
-       f"[1:a]loudnorm=I=-31:TP=-6,aresample=48000[m];{fl}[0:a][m]{names}amix=inputs={2 + len(sfx)}:normalize=0:duration=first,loudnorm=I=-15:TP=-2,aresample=48000,alimiter=limit=0.8:level=0[a]",
+       f"[1:a]loudnorm=I={-25 if SILENT else -31}:TP=-6,aresample=48000[m];{fl}[0:a][m]{names}amix=inputs={2 + len(sfx)}:normalize=0:duration=first,loudnorm=I=-15:TP=-2,aresample=48000,alimiter=limit=0.8:level=0[a]",
        "-map", "0:v", "-map", "[a]", *video, "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out)
 
 
@@ -129,7 +131,7 @@ def short():
         durs = list(ex.map(short_seg, range(len(SHORT))))
     t, fx = 0, []
     for s, d_ in zip(SHORT, durs):
-        if s[3] in ("cards", "top", "page"):
+        if s[3] in ("cards", "top", "page", "item") or s[8]:
             fx.append(("impact" if s[6] and s[8] else "pop", t))
         t += d_
     fx.append(("stamp", t - durs[-1] + STAMP))
@@ -166,8 +168,8 @@ def long_main():
     bars = []
     for j, (t, n, got) in enumerate(COUNT):
         img = Image.new("RGBA", (1920, 175), (8, 10, 24, 255)); d = ImageDraw.Draw(img); d.rectangle((0, 0, 1920, 6), fill=Y)
-        d.text((40, 92), "DRAFTS OPENED", font=font("Anton-Regular.ttf", 56), fill=W_, anchor="lm")
-        d.text((400, 90), f"{n + BASE}/{TOTAL}" if n <= TOTAL else f"{n} (+{n - TOTAL})", font=font("Anton-Regular.ttf", 96), fill=Y, anchor="lm")
+        d.text((40, 92), LABEL, font=font("Anton-Regular.ttf", 56), fill=W_, anchor="lm")
+        d.text((440 if not TOTAL else 400, 90), f"{n + BASE:,}" if not TOTAL else f"{n + BASE}/{TOTAL}" if n <= TOTAL else f"{n} (+{n - TOTAL})", font=font("Anton-Regular.ttf", 96), fill=Y, anchor="lm")
         d.text((800, 92), "BEST PULLS", font=font("Anton-Regular.ttf", 48), fill=W_, anchor="lm")
         slots(img, 1030, 22, 138, got, 126)
         q = OUT / f"bar{j}.png"; img.convert("RGB").save(q)
@@ -190,20 +192,27 @@ def long():
     print("long ok")
 
 
-def all_part(name, base):
+def all_part(name, base, group="all"):
     """One recording of the long video, counter going on from the one before."""
-    out = ROOT / "output" / "packs" / "all"
-    use(name); globals().update(OUT=out / f"w_{name}", BASE=int(base), TOTAL=349); OUT.mkdir(parents=True, exist_ok=True)
+    out = packrec.REC[group]["OUT"]
+    use(name); globals().update(OUT=out / f"w_{name}", BASE=int(base), TOTAL=packrec.REC[group]["TOTAL"]); OUT.mkdir(parents=True, exist_ok=True)
     long_main(); (OUT / "l1.mp4").replace(out / f"{name}.mp4")
 
 
-def all_long():
-    """All four recordings as one 7-minute video: cold open, each draft with an ATB line before it, the Shearer pack last."""
-    out = ROOT / "output" / "packs" / "all"; out.mkdir(parents=True, exist_ok=True)
-    plan = [("cold", ("two", 1.35, 2.7, ["349 DRAFTS"])), ("i_d", ("need", 2.4, 6.75, ["FIRST: 100 DRAFTS", "AND I NEED HYYPIÄ!"])), ("d", 0),
+# one long video from several recordings: an ATB line before each, one counter going on, the best ending last
+PLANS = {
+    "all": [("cold", ("two", 1.35, 2.7, ["349 DRAFTS"])), ("i_d", ("need", 2.4, 6.75, ["FIRST: 100 DRAFTS", "AND I NEED HYYPIÄ!"])), ("d", 0),
             ("i_s", ("last", 0.0, 2.5, ["NEXT: CAPRICORN", "70 DRAFTS FOR VIDIĆ"])), ("s", 110), ("i_a", ("last", 0.0, 2.5, ["NEXT: WINTER SALE", "PICK 1 OF 3!"])), ("a", 180),
-            ("i_c", ("last", 0.0, 2.5, ["LAST ONE: 130 DRAFTS", "FOR SHEARER!"])), ("c", 219), ("end", ("last", 0.0, 2.5, ["349 DRAFTS", "WORTH IT?"]))]
-    todo = [subprocess.Popen([sys.executable, "-m", "fmm.packvideo", "part", n, str(x)]) for n, x in plan if isinstance(x, int) and not (out / f"{n}.mp4").exists()]
+            ("i_c", ("last", 0.0, 2.5, ["LAST ONE: 130 DRAFTS", "FOR SHEARER!"])), ("c", 219), ("end", ("last", 0.0, 2.5, ["349 DRAFTS", "WORTH IT?"]))],
+    "jall": [("cold", ("two", 1.35, 2.7, ["80,100 FC POINTS"])), ("i_v", ("last", 0.0, 2.5, ["3 BOARDS, 3 LEGENDS", "FIRST: VARANE 124"])), ("jv", 0),
+             ("i_h", ("last", 0.0, 2.5, ["24,050 GONE", "NEXT: HAMŠÍK 124"])), ("jh", 24050), ("i_r", ("last", 0.0, 2.5, ["48,100 GONE", "LAST: PICK 1 FROM 5"])), ("jr", 48100),
+             ("end", ("last", 0.0, 2.5, ["80,100 FC POINTS", "WORTH IT?"]))],
+}
+
+
+def all_long(group="all"):
+    out = packrec.REC[group]["OUT"]; out.mkdir(parents=True, exist_ok=True); plan = PLANS[group]
+    todo = [subprocess.Popen([sys.executable, "-m", "fmm.packvideo", "part", n, str(x), group]) for n, x in plan if isinstance(x, int) and not (out / f"{n}.mp4").exists()]
     if any([q.wait() for q in todo]):
         raise RuntimeError("a part failed")
     t, fx, parts = 0, [], []
@@ -216,13 +225,15 @@ def all_long():
             fx += [("impact" if g > (COUNT[i - 1][2] if i else 0) else "pop", t + c - A) for i, (c, n, g) in enumerate(COUNT) if n]
             print(name, "starts", f"{int(t // 60)}:{int(t % 60):02d}", flush=True); dur = B - A
         parts.append(p); t += dur
-    use("all"); join(parts, out / "draft_long.mp4", fx, UNIFORM)
+    use(group); join(parts, out / "draft_long.mp4", fx, UNIFORM)
     print("all ok", round(t, 1))
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "all":
         sys.exit(all_long())
+    if sys.argv[1] == "jall":
+        sys.exit(all_long("jall"))
     if sys.argv[1] == "part":
         sys.exit(all_part(*sys.argv[2:]))
     use(sys.argv[1])
