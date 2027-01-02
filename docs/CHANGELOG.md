@@ -11,6 +11,17 @@ Read this (plus HANDOVER.md) instead of old chat history. Claude reads it once a
 - 22 Dec: long videos (~48 views) · 8 PM extras (leaks, shard cost) · father vs son · hidden gem · pick one of 3
 - 23 Dec: 7 PM slot (worst: median 1,122 YT / 1,654 IG, 12-21 Dec) · 10 PM stop game (weakest stop game) · extra VS on Thu + Sun
 
+## 2 Jan 2027
+- **New shortcut "Final" (owner):** every shortcut in one run, each source read once, one report (order in CLAUDE.md). First run done today.
+- **Instagram replies back to 5 per cloud run** (`cmt.yml`): no new warning since 26 Dec. About 320 Instagram comments wait from the pause; the cloud works through them.
+- **CMT by hand:** 1 YouTube + 5 Instagram replies, 0 failed.
+- **YT / CYCLE:** 27 new collab invites (9 partners on Eto'o stop game, formation Short, Cech pack Short). The 14 from 31 Dec are all still pending. Sheet updated. Next CYCLE 5 Jan.
+- **GRPS:** published in nearly every group since 30 Dec. Nothing newly approved in GRUPO FC MOBILE 2026, FC MOBILE Arab-27, Ea Sports FC Mobile Community: judge again 7 Jan. Counts are now read from each group's page (background reading stopped working).
+- **GRP:** TOTY goalkeeper vote in 34 groups, Cech 124 stop game in the 6 video groups.
+- **Checked:** all posts of the last 24 h present on their platforms; emails, DMs and Page inbox have nothing to answer, no shop replies.
+- **Numbers:** IG 4,151, FB 3,743, YT 2,570.
+- **Not done:** no slot, group or partner dropped; no cold DMs or follows (from 9 Jan); hearts on new YouTube comments.
+
 ## 1 Jan 2027
 - **Long video missed 8 PM (fixed):** Draft F long was refused by YouTube twice: its own tags + our standard long-video tags passed YouTube's 500-character limit. `youtube.fit_tags` now cuts the list at 480. Without it the 349-draft (3 Jan) and Draft B (5 Jan) longs would have failed too. The missed one posts by itself in the next cloud run (ready.py keeps trying for 24 h).
 - **Checked:** every other post since 30 Dec is there on its platforms; the Top 10 and the GOALSETTER code reached Telegram by themselves, once each. TOTY votes / concepts test-build fine.

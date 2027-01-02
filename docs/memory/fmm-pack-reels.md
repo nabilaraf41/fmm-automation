@@ -12,3 +12,6 @@ save exact cuts in content/pack_trims.json; never cut before the final card; dro
 (version may differ); cover from the last second (final card). Pack clips with ATB voice: assets/atb_pack (voice once, game audio kept).
 ATB clips rotate least-recently-used (clips_state atb_used). Flow blocks real player names in prompts.
 Links: [[fmm-atb-host]] [[fmm-covers]]
+
+**29 Dec (owner):** pack long video "extremely good", but ATB must shout "LET'S GO!", never "Let us go", with IShowSpeed-like energy (style only).
+**Why:** Flow voices read lines flat. **How to apply:** listen to every clip (speech check) before using it; voice rules in docs/CREATOR_PLAYBOOK.md; next pack video = new Google Flow clips.

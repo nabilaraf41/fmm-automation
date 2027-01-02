@@ -1091,10 +1091,17 @@
    "photo": "TOTY left wing vote (Vini Jr/Kvaratskhelia/Barcola), 30 groups",
    "video": "Osimhen 122 stop game (6 video_groups)"
   },
-  "2027-01-01": {"photo": "TOTY CDM vote (Rodri/Rice/Kimmich), 34 groups", "video": "Star Shards formation Reel (6 video_groups)"},
+  "2027-01-01": {
+   "photo": "TOTY CDM vote (Rodri/Rice/Kimmich), 34 groups",
+   "video": "Star Shards formation Reel (6 video_groups)"
+  },
   "2026-12-30": {
    "photo": "TOTY defender vote (van Dijk/Saliba/Pacho), 30 groups",
    "video": "Beckenbauer 124 stop game (6 video_groups)"
+  },
+  "2027-01-02": {
+   "photo": "TOTY GK vote (Unai Simon/Courtois/Kobel), 34 groups",
+   "video": "Cech 124 stop game (6 video_groups)"
   }
  },
  "pending_join": [
@@ -1290,6 +1297,44 @@
     "565611679100205": 0
    },
    "note": "0 new since 28 Dec in 639920336725031 2400346843672275 477921515415665 1749405299012029 482971584470894 2030217120860756 574895201544603 551386157414215 352290947235724 565611679100205: the Add groups picker never reached them (it took ~10 groups the Page has not joined). grp.js now ticks only S.ok names; post to these first."
+  },
+  "2027-01-02": {
+   "format": "published/pending/declined/removed (all time), read before the 2 Jan GRP",
+   "groups": {
+    "frannkfifa": "50+/20/0/0",
+    "2624821117667745": "50+/23/0/0",
+    "2159166074385025": "28/0/2/4",
+    "1021405025361587": "50+/10/2/4",
+    "princessmaharaqueenofdubai": "50+/14/0/0",
+    "520325568637220": "43/34/0/0",
+    "eafc24": "50+/6/0/0",
+    "639920336725031": "47/27/0/0",
+    "1657237897956113": "50+/29/0/0",
+    "2734589486736971": "18/5/0/0",
+    "150539068987462": "46/5/0/0",
+    "mahamudfc": "25/0/0/0",
+    "1917146832481904": "27/0/0/0",
+    "851564840332387": "19/0/0/0",
+    "1100378175366027": "19/0/0/0",
+    "easportsfcmobilelatam": "50+/11/0/0",
+    "265034412144914": "15/8/0/0",
+    "2400346843672275": "10/0/0/0",
+    "1573453493082183": "11/6/0/0",
+    "1690727485089667": "12/5/0/0",
+    "477921515415665": "10/0/0/0",
+    "1103787051317030": "50+/2/0/0",
+    "1749405299012029": "7/0/0/0",
+    "482971584470894": "7/0/0/0",
+    "2030217120860756": "10/0/0/0",
+    "313032009067850": "50+/11/0/0",
+    "574895201544603": "7/0/0/0",
+    "551386157414215": "6/0/0/0",
+    "352290947235724": "1/4/0/0",
+    "565611679100205": "20/15/0/0",
+    "193885691061314": "4/2/0/0",
+    "fcmobilenextlevel": "7/0/0/0"
+   },
+   "note": "0 newly published since 30 Dec: 639920336725031, 352290947235724, 565611679100205. Method: background fetch no longer has the counts, open /groups/<id>/my_pending_content and read leftrail_item_body from the page source."
   }
  },
  "position_plan": {
