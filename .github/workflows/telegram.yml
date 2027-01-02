@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with: {sparse-checkout: "fmm\ncontent"}  # only code + data: the whole repo is 3.8 GB (1 min 35 s)
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q requests

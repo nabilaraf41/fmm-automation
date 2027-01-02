@@ -1,8 +1,9 @@
 """Owner 2 Jan: every new video in the Drive folder gets its title, caption, description and hashtags by itself.
 Gemini watches the video and first writes down FACTS (names, prices, scores it can read), then the texts. A text with a number that is
 not in the facts is refused once and asked again; still wrong -> status "check" (nobody uses it). Nothing is posted from here.
-Saved in content/drive_notes.json; pack Reels (slots.build_pack) use the caption.   python -m fmm.describe [selftest]"""
-import json, re, sys
+Saved in content/drive_notes.json; pack Reels (slots.build_pack) use the caption.   python -m fmm.describe [selftest | new]"""
+import json, re, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 NOTES = Path(__file__).resolve().parent.parent / "content" / "drive_notes.json"
@@ -117,21 +118,37 @@ def yt_text(caption):
     return caption
 
 
-def run(most=4):
+def waiting(most=4):
     from fmm import inbox
     notes = load()
-    new = [f for f in inbox.videos(inbox.drive()) if f["createdTime"] >= SINCE and f["id"] not in notes][:most]
-    print("new Drive videos:", len(new))
-    for f in new:
+    return [f for f in inbox.videos(inbox.drive()) if f["createdTime"] >= SINCE and f["id"] not in notes][:most]
+
+
+def one(f):
+    from fmm import inbox
+    t, local = time.time(), None
+    try:
         local = inbox.download(f)
-        try:
-            notes[f["id"]] = describe(local, f["name"])
-            print(json.dumps(notes[f["id"]], ensure_ascii=False, indent=1))
-            NOTES.write_text(json.dumps(notes, indent=1, ensure_ascii=False), encoding="utf-8")
-        except Exception as ex:  # type only: a request could hold the key; tried again in the next run
-            print("skipped:", type(ex).__name__, getattr(getattr(ex, "response", None), "status_code", ""))
-        finally:
+        t1 = time.time()
+        n = describe(local, f["name"])
+        print(f"{f['name'][:50]}: download {t1 - t:.0f} s, watch {time.time() - t1:.0f} s")
+        return n
+    except Exception as ex:  # type only: a request could hold the key; tried again in the next run
+        print("skipped:", type(ex).__name__, getattr(getattr(ex, "response", None), "status_code", ""))
+    finally:
+        if local:
             local.unlink(missing_ok=True)
+
+
+def run():
+    notes, new = load(), waiting()
+    print("new Drive videos:", len(new))
+    with ThreadPoolExecutor(3) as pool:  # 2 Jan: side by side, one after the other took 10 min for 3 videos
+        for f, n in zip(new, pool.map(one, new)):
+            if n:
+                notes[f["id"]] = n
+                print(json.dumps(n, ensure_ascii=False, indent=1))
+    NOTES.write_text(json.dumps(notes, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -148,5 +165,7 @@ if __name__ == "__main__":
         assert yt_text("Hook\n\nQ?\n\n#FMM\n\nx") == "Hook\n\nQ?\n\nSearch text.\n\n#FMM\n\nx" and yt_text("other") == "other"
         assert problems({**a, "caption": "Tag a friend"}) == ["link or engagement bait", "caption has no question"]
         print("describe selftest: ok")
+    elif "new" in sys.argv:
+        print(f"new={len(waiting())}")
     else:
         run()

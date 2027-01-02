@@ -32,7 +32,7 @@ def clean(ans, dur):
 def watch(video, ask, scale="scale=-2:360,fps=5", part=None, config=None):
     """Gemini watches a small copy of the video and answers `ask` -> dict. Raises on any problem."""
     key = os.environ["GEMINI_KEY"]
-    h, small = {"x-goog-api-key": key}, Path(video).with_name("goals_small.mp4")
+    h, small = {"x-goog-api-key": key}, Path(video).with_name(Path(video).stem + "_small.mp4")  # own name: several videos at once
     name = None
     try:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", scale, "-c:v", "libx264", "-preset", "veryfast",

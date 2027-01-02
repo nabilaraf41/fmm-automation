@@ -40,12 +40,14 @@ def get(path, **params):
 
 
 def private_reply(comment_id):
-    """True = sent (or Meta says it already has one: counts as done)."""
+    """True = sent (or Meta says it already has one: counts as done), None = refused for good, False = try again."""
     r = requests.post(f"https://graph.facebook.com/v21.0/{poster.PAGE}/messages", params={"access_token": os.environ.get("META_DM_TOKEN") or poster.TOKEN},
                       json={"recipient": {"comment_id": comment_id}, "message": {"text": DM}}, timeout=60)
     # done for good: replied already, or the person archived/deleted the chat (retrying spammed 44 errors/run)
     if r.ok or "already has a reply" in r.text or "archived or deleted" in r.text or "does not exist" in r.text:
         return True
+    if "invalid for a private reply" in r.text:  # final answer from Meta; 2 Jan: the same ~50 were asked again every hour (3.5 min a run)
+        return None
     print("dm failed:", r.text[:200])
     return False
 
@@ -99,14 +101,18 @@ def run():
     done = st.setdefault("done", {})
     me = {"fc_fmm", "nabilaraf41_bot", poster.PAGE}
     cutoff = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(time.time() - DAYS * 86400))
-    sent = 0
+    sent = refused = 0
     for platform, mid in keyword_posts(st):
         for cid, text, who, ts in comments(platform, mid):
             if cid in done or who in me or ts[:16] < cutoff or not KEY.search(text or ""):
                 continue
             if sent >= MAX_RUN:
                 break
-            if private_reply(cid):
+            ok = private_reply(cid)
+            if ok is None:
+                done[cid] = time.strftime("%Y-%m-%d") + " refused"  # no public "Sent you a DM" either
+                refused += 1
+            if ok:
                 done[cid] = time.strftime("%Y-%m-%d %H:%M")
                 sent += 1
                 try:  # public proof under the comment (people see it works and comment too)
@@ -116,7 +122,7 @@ def run():
                     print("public reply skipped:", str(ex)[:100])
             time.sleep(2)
     save(st)
-    print(f"dm: {sent} sent")
+    print(f"dm: {sent} sent, {refused} refused for good")
     return sent
 
 
